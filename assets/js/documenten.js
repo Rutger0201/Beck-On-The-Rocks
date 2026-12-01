@@ -12,7 +12,7 @@
   /* ================= Instellingen ================= */
   const STANDAARD = {
     naam: 'Beck on the Rocks', contact: 'Rutger', adres: '', plaats: '', tel: '', email: 'info@beckontherocks.nl', web: 'beckontherocks.nl',
-    kvk: '42212414', iban: '', btw: '21', btwnr: 'NL005588229B27', review: window.BECK_CONFIG?.google?.review || 'https://g.page/r/CdSRBk_6B5glEBI/review',
+    kvk: '42212414', iban: 'NL35 KNAB 0801 0359 45', btw: '21', btwnr: 'NL005588229B27', review: window.BECK_CONFIG?.google?.review || 'https://g.page/r/CdSRBk_6B5glEBI/review',
     uur: 45, prep: 1, menu: 75, fruitpers: 20, menuFp: 99, km: 0.25, glas: 0.5, spoed: 25, annul: 20, betaal: 14
   };
   // Tarieven van de website (tarieven.json → assets/js/tarieven.js) gaan voor
@@ -39,6 +39,9 @@
   if (ins.tel === '06 39 65 86 62') ins.tel = '';  // telefoonnummer staat niet meer op documenten
   if (!ins.kvk) ins.kvk = STANDAARD.kvk;
   if (!ins.btwnr) ins.btwnr = STANDAARD.btwnr;
+  if (!ins.iban) ins.iban = STANDAARD.iban;  // zakelijke rekening, alleen voor Beck on the Rocks
+  // Alleen een postcode ingevuld (bijv. "1312NJ")? Dan netjes zetten en de plaats erachter
+  { const pc = (ins.plaats || '').trim().match(/^(\d{4})\s*([a-z]{2})$/i); if (pc) ins.plaats = `${pc[1]} ${pc[2].toUpperCase()} Almere`; }
   if (!ins.review || ins.review === OUDE_REVIEW) ins.review = STANDAARD.review;
   // Tarieven die een document bij opslaan vastlegt (zie bewaar)
   const TARIEF = ['uur', 'prep', 'menu', 'fruitpers', 'menuFp', 'km', 'glas', 'spoed', 'annul', 'btw', 'betaal'];
@@ -131,7 +134,12 @@
   // Tarieven van het geopende document (vastgelegd bij opslaan); null = actuele instellingen.
   // tariefBron: dezelfde, zoals geopend, gemaakt of opgeslagen (vóór een btw-omzetting)
   let tarief = null, tariefBron = null;
-  const tarievenVan = d => d.tarief ? { ...ins, ...d.tarief } : ins;
+  // De KOR geldt vanaf 1 januari 2027: een feest vanaf die datum krijgt geen btw, wat de instelling ook zegt
+  const KOR_VANAF = '2027-01-01';
+  const tarievenVan = d => {
+    const t = d.tarief ? { ...ins, ...d.tarief } : ins;
+    return t.btw !== 'kor' && d['f-datum'] && d['f-datum'] >= KOR_VANAF ? { ...t, btw: 'kor', korOud: undefined } : t;
+  };
   // Btw per instelling: 'incl' = 21% zit in de bedragen, '21' = 21% komt erbovenop, 'kor' = vrijgesteld (KOR)
   function btwVan(modus, sub) {
     if (modus === 'incl') {
@@ -271,7 +279,7 @@
     let sub = regels.reduce((t, r) => t + r.bedrag, 0);
     if (spoed) {
       const s = sub * ins.spoed / 100;
-      regels.push({ oms: `Spoedtoeslag ${ins.spoed}%`, sub: 'Geboekt binnen 1 maand voor het feest', aantal: 1, eenheid: '', prijs: s, bedrag: s });
+      regels.push({ oms: `Spoedtoeslag ${ins.spoed}%`, sub: `${getal(ins.spoed)}% over ${euro(sub)}, geboekt binnen 1 maand voor het feest`, aantal: 1, eenheid: '', prijs: s, bedrag: s });
       sub += s;
     }
     if (d.type === 'annulering') {
@@ -371,8 +379,10 @@
           <li>Annuleren kan kosteloos tot ${ANNUL_DAGEN} dagen voor het feest. Daarna reken ik ${t.annul}% van het afgesproken bedrag.</li>
           <li>Deze offerte is geldig tot ${lang(tot) || '…'}. Akkoord? Stuur hem getekend terug of laat het me weten per mail, dan staat je datum vast.</li>
         </ul>
+        <p class="slot">Ik kijk ernaar uit om op jullie feest achter de bar te staan. Vragen? Mail me gerust.</p>
         <div class="akkoord">
           <h3>Voor akkoord</h3>
+          <p class="akkoord__zin">Met mijn handtekening ga ik akkoord met deze offerte en de afspraken hierboven.</p>
           <div class="akkoord__lijnen"><span>Naam</span><span>Datum</span><span>Handtekening</span></div>
         </div>`;
     } else {
