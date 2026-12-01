@@ -82,6 +82,24 @@ input[type=date], input[type=time] { color-scheme: light; }
 #app-al { color: var(--gold); font-size: .85rem; margin: 0; }
 
 /* Opgeslagen + overzichtknop */
+/* Snel aanpassen: uren, km, korting en regels met één tik */
+.snel { border: 1px solid var(--line); border-radius: 2px; padding: .8rem .9rem .9rem; margin-bottom: 1rem; background: var(--paper); }
+.snel__kop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .5rem; }
+.snel__kop h2 { margin: 0; font: 400 1.2rem var(--serif); }
+.snel__kop strong { font: 500 1.15rem var(--serif); }
+.snel__rij { display: grid; gap: .35rem; align-items: center; margin-top: .4rem; }
+.snel__rij--uren { grid-template-columns: 4.6rem repeat(4, minmax(0, 1fr)); }
+.snel__rij--km { grid-template-columns: 4.6rem 2.5rem minmax(0, 1fr) 2.5rem; }
+.snel__rij--korting { grid-template-columns: 4.6rem minmax(0, 1fr) 4rem; }
+.snel__rij--regel { grid-template-columns: 4.6rem minmax(0, 1fr); }
+.snel__lbl { font-size: .78rem; color: var(--muted); }
+.snel button { min-height: 40px; background: none; border: 1px solid var(--line); border-radius: 2px; color: var(--text); font: 500 .9rem var(--sans); cursor: pointer; }
+.snel button:hover { border-color: var(--gold); }
+.snel output { font-weight: 500; font-size: .9rem; line-height: 1.25; color: var(--text); }
+.snel output small { display: block; font-weight: 400; font-size: .72rem; color: var(--muted); }
+.snel input, .snel select { min-height: 40px; min-width: 0; text-align: center; }
+.snel .snel__plus { padding: 0 .8rem; color: var(--gold); }
+.snel__info { margin: .6rem 0 0; font-size: .78rem; color: var(--spoed); }
 .row--knop { display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: end; }
 
 /* Versturen */

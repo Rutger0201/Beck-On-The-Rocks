@@ -60,6 +60,31 @@
     <button type="button" class="btn btn--ghost btn--small" id="open-overzicht">📋 Overzicht</button>
   </div>
 
+  <section class="snel" id="snel" aria-label="Snel aanpassen">
+    <div class="snel__kop"><h2>Snel aanpassen</h2><strong id="snel-totaal"></strong></div>
+    <div class="snel__rij snel__rij--uren">
+      <output class="snel__lbl" id="snel-uren"></output>
+      <button type="button" data-uur="-60" aria-label="1 uur korter">−1</button><button type="button" data-uur="-30" aria-label="half uur korter">−½</button>
+      <button type="button" data-uur="30" aria-label="half uur langer">+½</button><button type="button" data-uur="60" aria-label="1 uur langer">+1</button>
+    </div>
+    <div class="snel__rij snel__rij--km">
+      <span class="snel__lbl">Km</span>
+      <button type="button" data-km="-10">−10</button>
+      <input id="snel-km" type="number" min="0" step="1" inputmode="numeric" aria-label="Reiskosten in km, heen en terug">
+      <button type="button" data-km="10">+10</button>
+    </div>
+    <div class="snel__rij snel__rij--korting">
+      <span class="snel__lbl">Korting</span>
+      <input id="korting" type="number" min="0" step="1" inputmode="decimal" placeholder="0" aria-label="Korting">
+      <select id="korting-soort" aria-label="Korting in procent of euro"><option value="%">%</option><option value="€">€</option></select>
+    </div>
+    <div class="snel__rij snel__rij--regel">
+      <span class="snel__lbl">Regel</span>
+      <button type="button" class="snel__plus" id="snel-regel">+ Regel toevoegen</button>
+    </div>
+    <p class="snel__info" id="snel-info" aria-live="polite" hidden></p>
+  </section>
+
   <details open>
     <summary>Document</summary>
     <div class="grid">
