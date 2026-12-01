@@ -11,7 +11,7 @@
 
   /* ================= Instellingen ================= */
   const STANDAARD = {
-    naam: 'Beck on the Rocks', contact: 'Rutger', adres: '', plaats: '', tel: '', email: 'info@beckontherocks.nl', web: 'beckontherocks.nl',
+    naam: 'Beck on the Rocks', contact: 'Rutger Beck', adres: '', plaats: '', tel: '', email: 'info@beckontherocks.nl', web: 'beckontherocks.nl',
     kvk: '42212414', iban: 'NL35 KNAB 0801 0359 45', btw: '21', btwnr: 'NL005588229B27', review: window.BECK_CONFIG?.google?.review || 'https://g.page/r/CdSRBk_6B5glEBI/review',
     uur: 45, prep: 1, menu: 75, fruitpers: 20, menuFp: 99, km: 0.25, glas: 0.5, spoed: 25, annul: 20, betaal: 14
   };
@@ -40,6 +40,7 @@
   if (!ins.kvk) ins.kvk = STANDAARD.kvk;
   if (!ins.btwnr) ins.btwnr = STANDAARD.btwnr;
   if (!ins.iban) ins.iban = STANDAARD.iban;  // zakelijke rekening, alleen voor Beck on the Rocks
+  if (!ins.contact || ins.contact.trim() === 'Rutger') ins.contact = STANDAARD.contact;  // met achternaam
   // Alleen een postcode ingevuld (bijv. "1312NJ")? Dan netjes zetten en de plaats erachter
   { const pc = (ins.plaats || '').trim().match(/^(\d{4})\s*([a-z]{2})$/i); if (pc) ins.plaats = `${pc[1]} ${pc[2].toUpperCase()} Almere`; }
   if (!ins.review || ins.review === OUDE_REVIEW) ins.review = STANDAARD.review;
