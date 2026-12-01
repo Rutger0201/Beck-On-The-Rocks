@@ -11,7 +11,7 @@
 
   /* ================= Instellingen ================= */
   const STANDAARD = {
-    naam: 'Beck on the Rocks', contact: 'Rutger', adres: '', plaats: '', tel: '', email: 'info@beckontherocks.nl', web: 'beckontherocks.nl',
+    naam: 'Beck on the Rocks', contact: 'Rutger Beck', adres: '', plaats: '', tel: '', email: 'info@beckontherocks.nl', web: 'beckontherocks.nl',
     kvk: '42212414', iban: 'NL35 KNAB 0801 0359 45', btw: '21', btwnr: 'NL005588229B27', review: window.BECK_CONFIG?.google?.review || 'https://g.page/r/CdSRBk_6B5glEBI/review',
     uur: 45, prep: 1, menu: 75, fruitpers: 20, menuFp: 99, km: 0.25, glas: 0.5, spoed: 25, annul: 20, betaal: 14
   };
@@ -40,6 +40,7 @@
   if (!ins.kvk) ins.kvk = STANDAARD.kvk;
   if (!ins.btwnr) ins.btwnr = STANDAARD.btwnr;
   if (!ins.iban) ins.iban = STANDAARD.iban;  // zakelijke rekening, alleen voor Beck on the Rocks
+  if (!ins.contact || ins.contact.trim() === 'Rutger') ins.contact = STANDAARD.contact;  // met achternaam
   // Alleen een postcode ingevuld (bijv. "1312NJ")? Dan netjes zetten en de plaats erachter
   { const pc = (ins.plaats || '').trim().match(/^(\d{4})\s*([a-z]{2})$/i); if (pc) ins.plaats = `${pc[1]} ${pc[2].toUpperCase()} Almere`; }
   if (!ins.review || ins.review === OUDE_REVIEW) ins.review = STANDAARD.review;
@@ -107,7 +108,7 @@
   });
 
   /* ================= Hulpjes ================= */
-  const euro = n => '€ ' + (Math.round(n * 100) / 100).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const euro = n => (n < -0.004 ? '− € ' : '€ ') + (Math.round(Math.abs(n) * 100) / 100).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const isoVan = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const vandaag = () => isoVan(new Date());
   const plusDagen = (iso, n) => { const d = new Date(iso + 'T00:00'); d.setDate(d.getDate() + n); return isoVan(d); };
@@ -129,7 +130,7 @@
 
   /* ================= Documentstatus ================= */
   const VELDEN = ['nummer', 'datum', 'termijn', 'referentie', 'k-naam', 'k-bedrijf', 'k-adres', 'k-plaats', 'k-email', 'k-tel',
-    'f-datum', 'f-soort', 'f-van', 'f-tot', 'f-gasten', 'f-locatie', 'f-cocktails', 'f-km', 'f-glazen', 'opmerking', 'status'];
+    'f-datum', 'f-soort', 'f-van', 'f-tot', 'f-gasten', 'f-locatie', 'f-cocktails', 'f-km', 'f-glazen', 'korting', 'korting-soort', 'opmerking', 'status'];
   let type = 'offerte', extra = [];
   // Tarieven van het geopende document (vastgelegd bij opslaan); null = actuele instellingen.
   // tariefBron: dezelfde, zoals geopend, gemaakt of opgeslagen (vóór een btw-omzetting)
@@ -190,6 +191,7 @@
     $('#spoed-hand').checked = !!d.spoedHand;
     $('#f-fruitpers').checked = !!d.fruitpers;
     if (!d['f-cocktails']) $('#f-cocktails').value = '3';
+    if (!d['korting-soort']) $('#korting-soort').value = '%';
     if (!d.status) $('#status').value = 'concept';
     blZet(d.bl);
     extra = (d.extra || []).map(r => ({ ...r }));
@@ -200,7 +202,7 @@
     VELDEN.forEach(id => { $('#' + id).value = ''; });
     $('#f-van').value = '20:00'; $('#f-tot').value = '00:00'; $('#f-soort').selectedIndex = 0;
     $('#spoed-auto').checked = true; $('#spoed-hand').checked = false;
-    $('#f-fruitpers').checked = false; $('#f-cocktails').value = '3';
+    $('#f-fruitpers').checked = false; $('#f-cocktails').value = '3'; $('#korting-soort').value = '%';
     blZet(null); toonLijst(false);
     extra = []; tekenExtra();
     zetType(t, true);
@@ -282,6 +284,14 @@
       regels.push({ oms: `Spoedtoeslag ${ins.spoed}%`, sub: `${getal(ins.spoed)}% over ${euro(sub)}, geboekt binnen 1 maand voor het feest`, aantal: 1, eenheid: '', prijs: s, bedrag: s });
       sub += s;
     }
+    // Korting over het totaal (na een eventuele spoedtoeslag)
+    const kw = Math.max(0, +String(d.korting || '').replace(',', '.') || 0);
+    if (kw > 0 && sub > 0) {
+      const pct = d['korting-soort'] !== '€';
+      const k = Math.min(sub, pct ? sub * kw / 100 : kw);
+      regels.push({ oms: pct ? `Korting ${getal(kw)}%` : 'Korting', sub: pct ? `${getal(kw)}% over ${euro(sub)}` : '', aantal: 1, eenheid: '', prijs: -k, bedrag: -k });
+      sub -= k;
+    }
     if (d.type === 'annulering') {
       const a = sub * ins.annul / 100;
       return {
@@ -301,6 +311,7 @@
     const btw = t.btw === '21' || t.btw === 'incl';
     const { btw: btwBedrag, excl, totaal } = btwVan(t.btw, b.sub);
     const mt = $('#m-totaal'); if (mt) mt.textContent = 'Totaal ' + euro(totaal); // alleen zichtbaar op mobiel
+    snelTeken(d, b, totaal);
     const factuur = type !== 'offerte';
     const termijn = +d.termijn || (factuur ? t.betaal : 14);
     const tot = d.datum ? plusDagen(d.datum, termijn) : '';
@@ -980,6 +991,69 @@
       .then(() => navigator.serviceWorker.register('sw.js', { scope: 'documenten.html' }))
       .catch(() => {});
   }
+
+  /* ================= Snel aanpassen ================= */
+  // Knoppen voor wat je het vaakst wijzigt. Is het document al verstuurd (of akkoord/betaald), dan blijft dat
+  // bewaard en wordt de wijziging een nieuwe versie: offerte O-2026-008 → O-2026-008-2, een factuur krijgt een
+  // nieuw factuurnummer met het oude als referentie (een verstuurde factuur wijzig je niet).
+  function snelTeken(d, b, totaal) {
+    $('#snel-totaal').textContent = euro(totaal);
+    $('#snel-uren').innerHTML = d['f-van'] && d['f-tot'] ? `${getal(b.u)} uur<small>${esc(d['f-van'])}–${esc(d['f-tot'])}</small>` : '<small>vul tijden in</small>';
+    if (document.activeElement !== $('#snel-km')) $('#snel-km').value = d['f-km'] || '';
+  }
+  let snelMelding = '';
+  function toonSnelInfo() { $('#snel-info').hidden = !snelMelding; $('#snel-info').textContent = snelMelding; }
+  function nieuweVersie() {
+    const n = $('#nummer').value, docs = alleDocs(), oud = docs[n];
+    if (!oud || !oud.status || oud.status === 'concept') return;
+    const zetSpoed = spoedVastzetten();  // spoed blijft zoals op het origineel, ook met de nieuwe datum
+    let nieuwNr;
+    if (type === 'offerte') {
+      const basis = n.replace(/^([A-Z]-\d{4}-\d+)-\d+$/, '$1');
+      let v = 2; while (docs[`${basis}-${v}`]) v++;
+      nieuwNr = `${basis}-${v}`;
+    } else {
+      nieuwNr = volgendNummer(type);
+      $('#referentie').value = n;
+    }
+    zetSpoed();
+    $('#nummer').value = nieuwNr;
+    $('#status').value = 'concept';
+    $('#datum').value = vandaag();
+    $('#opgeslagen').value = '';
+    snelMelding = `Nieuwe versie ${nieuwNr}. ${n} blijft bewaard zoals verstuurd. Bewaren gaat met "Opslaan & printen".`;
+    toonSnelInfo();
+  }
+  const zetVeld = (id, waarde) => { const el = $('#' + id); el.value = waarde; el.dispatchEvent(new Event('input', { bubbles: true })); };
+  const minuten = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const tijd = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  $('#snel').addEventListener('click', e => {
+    const k = e.target.closest('button'); if (!k) return;
+    if (k.dataset.uur) {
+      const van = $('#f-van').value, tot = $('#f-tot').value;
+      if (!van || !tot) { $('#f-van').focus(); return; }
+      const duur = uren(van, tot) * 60 + +k.dataset.uur;
+      if (duur < 30 || duur > 1440) return;
+      nieuweVersie(); zetVeld('f-tot', tijd(minuten(van) + duur));
+    } else if (k.dataset.km) {
+      nieuweVersie(); zetVeld('f-km', String(Math.max(0, (+$('#f-km').value || 0) + +k.dataset.km)));
+    } else if (k.id === 'snel-regel') {
+      nieuweVersie();
+      extra.push({ oms: '', aantal: '1', prijs: '' }); tekenExtra(); teken(); bewaarConcept();
+      $('#extra').closest('details').open = true;
+      const veld = $$('#extra .extra-row input[data-k="oms"]').pop();
+      veld.scrollIntoView({ block: 'center', behavior: 'smooth' }); veld.focus({ preventScroll: true });
+    }
+  });
+  // Direct typen in km of korting: eerst de nieuwe versie, daarna rekent de rest van de editor mee
+  $('#snel').addEventListener('input', e => {
+    nieuweVersie();
+    if (e.target.id === 'snel-km') zetVeld('f-km', e.target.value);
+  }, true);
+  $('#snel').addEventListener('change', e => { if (e.target.id === 'korting-soort') { nieuweVersie(); teken(); bewaarConcept(); } });
+  // Ander document geopend of nieuw begonnen: melding weg
+  $('#opgeslagen').addEventListener('change', () => { snelMelding = ''; toonSnelInfo(); });
+  $('#nieuw').addEventListener('click', () => { snelMelding = ''; toonSnelInfo(); });
 
   /* ================= Start ================= */
   tekenLijst();
