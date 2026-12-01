@@ -177,8 +177,10 @@ input[type=date], input[type=time] { color-scheme: light; }
 .doc__terms ul { margin: 0; padding-left: 1.1em; columns: 2; column-gap: 8mm; }
 .doc__terms li { break-inside: avoid; }
 .doc__terms li { margin-bottom: 2px; }
-.akkoord { margin-top: 5mm; }
-.akkoord__lijnen { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8mm; margin-top: 9mm; }
+.slot { margin: 5mm 0 0; font-style: italic; color: var(--ink); }
+.akkoord { margin-top: 6mm; }
+.akkoord__zin { margin: 0; }
+.akkoord__lijnen { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8mm; margin-top: 16mm; }
 .akkoord__lijnen span { border-top: 1px solid #b9ae9c; padding-top: 4px; font-size: 7.5pt; color: #6f6658; letter-spacing: .1em; text-transform: uppercase; }
 .doc__terms .pay { font-size: 10pt; color: var(--ink); margin: 0 0 4mm; }
 .doc__foot { margin-top: auto; padding-top: 4mm; border-top: 1px solid #e8dfcf; display: flex; justify-content: space-between; font-size: 8pt; color: #6f6658; gap: 1rem; flex-wrap: wrap; }
