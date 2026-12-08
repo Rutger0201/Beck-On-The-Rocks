@@ -388,6 +388,9 @@
           <li>Geen aanbetaling. Na het feest ontvang je een factuur met een betaaltermijn van ${t.betaal} dagen.</li>
           <li>Boeken binnen 1 maand voor het feest geldt als spoedboeking: +${t.spoed}% over alle kosten.</li>
           <li>Annuleren kan kosteloos tot ${ANNUL_DAGEN} dagen voor het feest. Daarna reken ik ${t.annul}% van het afgesproken bedrag.</li>
+          <li>Loopt het feest uit? Elk extra (half) uur reken ik tegen het uurtarief, in overleg op de avond zelf.</li>
+          <li>Ben ik door ziekte of overmacht verhinderd, dan zoek ik een vervangende bartender of krijg je je geld terug.</li>
+          <li>Bij een buitenfeest zorg jij voor een overdekte plek voor de bar.</li>
           <li>Deze offerte is geldig tot ${lang(tot) || '…'}. Akkoord? Stuur hem getekend terug of laat het me weten per mail, dan staat je datum vast.</li>
         </ul>
         <p class="slot">Ik kijk ernaar uit om op jullie feest achter de bar te staan. Vragen? Mail me gerust.</p>
@@ -413,14 +416,19 @@
 
     // Past het niet op één A4? Dan compacter zetten (verhouding is onafhankelijk van zoom)
     const paper = $('#paper');
-    paper.classList.remove('is-compact');
+    paper.classList.remove('is-compact', 'is-krap');
     if (paper.offsetHeight / paper.offsetWidth > 297 / 210 + 0.002) paper.classList.add('is-compact');
-    // Valt de voet (KvK, btw-nummer, IBAN) ook dan nog buiten de A4 (de print knipt af op 296 mm)? Dan een melding.
-    // Gemeten op het A4 zoals het geprint wordt: op het scherm kan het verkleind of uitgerekt zijn
+    // Valt de voet (KvK, btw-nummer, IBAN) buiten de A4 (de print knipt af op 296 mm)? Dan nog krapper zetten,
+    // en past het dan nog niet, een melding. Gemeten op het A4 zoals het geprint wordt: op het scherm kan het
+    // verkleind of uitgerekt zijn
     const y = scrollY;
     paper.classList.add('is-meten');
-    const pr = paper.getBoundingClientRect();
-    const teLang = pr.width > 0 && ($('#d-foot').getBoundingClientRect().bottom - pr.top) / pr.width * 210 > 296;
+    const voetTeLaag = () => {
+      const pr = paper.getBoundingClientRect();
+      return pr.width > 0 && ($('#d-foot').getBoundingClientRect().bottom - pr.top) / pr.width * 210 > 296;
+    };
+    if (paper.classList.contains('is-compact') && voetTeLaag()) paper.classList.add('is-krap');
+    const teLang = voetTeLaag();
     paper.classList.remove('is-meten');
     if (scrollY !== y) scrollTo(scrollX, y);
 

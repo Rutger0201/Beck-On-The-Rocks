@@ -56,7 +56,10 @@
     'Je zorgt voor een werkplek: een stevige tafel of bar, met een gootsteen met stromend water in de buurt.',
     `Geen aanbetaling. Na het feest ontvang je een factuur met een betaaltermijn van ${o.bt || 14} dagen.`,
     `Boeken binnen 1 maand voor het feest geldt als spoedboeking: +${o.sp ?? 25}% over alle kosten.`,
-    `Annuleren kan kosteloos tot ${o.ad ?? 14} dagen voor het feest. Daarna reken ik ${o.an ?? 20}% van het afgesproken bedrag.`
+    `Annuleren kan kosteloos tot ${o.ad ?? 14} dagen voor het feest. Daarna reken ik ${o.an ?? 20}% van het afgesproken bedrag.`,
+    'Loopt het feest uit? Elk extra (half) uur reken ik tegen het uurtarief, in overleg op de avond zelf.',
+    'Ben ik door ziekte of overmacht verhinderd, dan zoek ik een vervangende bartender of krijg je je geld terug.',
+    'Bij een buitenfeest zorg jij voor een overdekte plek voor de bar.'
   ].map(t => `<li>${esc(t)}</li>`).join('');
   $('#offerte').hidden = false;
   $('#antwoord').hidden = false;

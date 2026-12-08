@@ -244,6 +244,17 @@ input[type=date], input[type=time] { color-scheme: light; }
 .paper.is-compact .doc__totals.is-strak { margin-top: 3mm; }
 .paper.is-compact .doc__totals.is-strak div { padding: 2px 0; }
 .paper.is-compact .doc__totals.is-strak .tot { margin-top: 2px; padding-top: 5px; font-size: 1.35rem; }
+/* Past het compact nog niet (veel regels, opmerking en alle afspraken)? Dan nog krapper */
+.paper.is-krap { padding-top: 9mm; padding-bottom: 8mm; }
+.paper.is-krap .doc__head { padding-bottom: 3mm; }
+.paper.is-krap .doc__logo { height: 15mm; }
+.paper.is-krap .doc__title { margin: 3mm 0 3mm; }
+.paper.is-krap .doc__parties { margin-bottom: 4mm; }
+.paper.is-krap .doc__table td { padding: 3px 0; }
+.paper.is-krap .doc__terms { margin-top: 3mm; }
+.paper.is-krap .doc__terms li { margin-bottom: 0; }
+.paper.is-krap .slot { margin-top: 3mm; }
+.paper.is-krap .akkoord { margin-top: 4mm; }
 /* Even meten zoals het geprint wordt (zie teken() in documenten.js) */
 .paper.is-meten { zoom: 1; flex-shrink: 0; align-self: flex-start; }
 
