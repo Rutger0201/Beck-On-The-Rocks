@@ -682,7 +682,8 @@
   });
   $('#stuur-mail').addEventListener('click', async () => {
     const d = leesForm(), m = await bericht(d);
-    location.href = `mailto:${encodeURIComponent(d['k-email'] || '')}?subject=${encodeURIComponent(m.onderwerp)}&body=${encodeURIComponent(m.tekst)}`;
+    // In de admin staat de generator in een frame: de mail dan via het hoofdvenster openen
+    (window.top || window).location.href = `mailto:${encodeURIComponent(d['k-email'] || '')}?subject=${encodeURIComponent(m.onderwerp)}&body=${encodeURIComponent(m.tekst)}`;
     markeerVerstuurd();
   });
   $('#herinner-agenda').addEventListener('click', () => {
@@ -1064,6 +1065,9 @@
   $('#nieuw').addEventListener('click', () => { snelMelding = ''; toonSnelInfo(); });
 
   /* ================= Start ================= */
+  // Geopend in de admin (frame)? Dan geen kop met "← Website"-link: de admin heeft al een titel, en de link
+  // zou de website in het frame openen
+  if (window.top !== window) $('.editor__head').hidden = true;
   tekenLijst();
   toonBackupInfo();
   const startParams = new URLSearchParams(location.search);

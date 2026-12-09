@@ -46,15 +46,19 @@
     }
     await BM.open(gegevens ? gegevens.events : []);
     $('slot').hidden = true; $('tabs').hidden = false;
-    kiesTab(location.hash === '#marketing' ? 'marketing' : location.hash === '#klussen' ? 'klussen' : lees(TAB) || 'klussen');
+    kiesTab(['#marketing', '#klussen', '#offertes'].includes(location.hash) ? location.hash.slice(1) : lees(TAB) || 'klussen');
   }
 
   function kiesTab(tab) {
     schrijf(TAB, tab);
     document.querySelectorAll('.a-tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
-    $('lijst').hidden = tab !== 'klussen'; $('marketing').hidden = tab !== 'marketing';
-    $('titel').textContent = tab === 'marketing' ? 'Marketing' : 'Mogelijke klussen';
+    $('lijst').hidden = tab !== 'klussen'; $('marketing').hidden = tab !== 'marketing'; $('offertes').hidden = tab !== 'offertes';
+    // De generator heeft de volle breedte nodig (bewerkpaneel + A4)
+    document.querySelector('.admin').classList.toggle('is-breed', tab === 'offertes');
+    if (tab === 'offertes' && !$('generator').getAttribute('src')) $('generator').src = '/documenten.html';
+    $('titel').textContent = tab === 'marketing' ? 'Marketing' : tab === 'offertes' ? 'Offertes & facturen' : 'Mogelijke klussen';
     $('sub').textContent = tab === 'marketing' ? 'Je beste marketingkansen voor de komende 30 dagen. Niets wordt gepubliceerd zonder jouw akkoord.'
+      : tab === 'offertes' ? 'Maak, pas aan en verstuur je offertes en facturen. Alles blijft in deze browser bewaard.'
       : 'De beste events en oproepen voor de komende maand.';
     if (tab === 'klussen') toon();
   }
