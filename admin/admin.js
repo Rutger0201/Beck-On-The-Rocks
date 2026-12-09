@@ -46,6 +46,15 @@
     }
     await BM.open(gegevens ? gegevens.events : []);
     $('slot').hidden = true; $('tabs').hidden = false;
+    // Ontgrendeld: de offerte- en factuurmaker mag open in dit tabblad (zie assets/js/poort.js)
+    try { sessionStorage.setItem('beck-admin-open', '1'); } catch (e) {}
+    // Kwam je van de generator (bijv. een "Offerte klaarzetten"-link)? Dan daar verder, in het tabblad
+    const naar = new URLSearchParams(location.search).get('naar');
+    if (naar && /^\/documenten\.html([?#]|$)/.test(naar)) {
+      history.replaceState(null, '', location.pathname + '#offertes');
+      $('generator').src = naar;
+      return kiesTab('offertes');
+    }
     kiesTab(['#marketing', '#klussen', '#offertes'].includes(location.hash) ? location.hash.slice(1) : lees(TAB) || 'klussen');
   }
 
@@ -126,7 +135,7 @@
   $('slot').addEventListener('submit', ev => { ev.preventDefault(); open($('ww').value); });
   $('toonweg').addEventListener('change', toon);
   document.querySelectorAll('.a-tab').forEach(b => b.addEventListener('click', () => kiesTab(b.dataset.tab)));
-  $('uit').addEventListener('click', async ev => { ev.preventDefault(); schrijf(OPSLAG, null); await window.BeckMarketing.vergeet(); location.reload(); });
+  $('uit').addEventListener('click', async ev => { ev.preventDefault(); schrijf(OPSLAG, null); try { sessionStorage.removeItem('beck-admin-open'); } catch (e) {} await window.BeckMarketing.vergeet(); location.reload(); });
   // Vroeger stond het wachtwoord hier leesbaar opgeslagen: één keer gebruiken om de sleutel te onthouden, dan weg
   const oud = lees(OPSLAG);
   if (oud) { schrijf(OPSLAG, null); $('onthoud').checked = true; open(oud); }

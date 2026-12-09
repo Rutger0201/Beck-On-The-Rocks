@@ -1,5 +1,5 @@
 // Service worker voor de offerte- en factuurmaker: werkt ook offline.
-const CACHE = 'beck-documenten-v30';
+const CACHE = 'beck-documenten-v31';
 const BASIS = [
   'documenten.html',
   'documenten.webmanifest',
@@ -7,6 +7,7 @@ const BASIS = [
   'assets/css/documenten.css',
   'assets/js/tarieven.js',
   'assets/js/config.js',
+  'assets/js/poort.js',
   'assets/js/documenten.js',
   'assets/js/analyse.js',
   'assets/js/recepten.js',
