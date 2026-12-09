@@ -22,3 +22,8 @@
 .label { display: inline-block; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--btn-fg);
   background: var(--spoed); border-radius: var(--radius); padding: .15em .7em; margin: 0 0 0 .4em; font-weight: 500; vertical-align: middle; }
 @media (max-width: 520px) { .event { grid-template-columns: 1fr; } .punten { grid-row: auto; width: auto; height: auto; padding: .3em .9em; border-radius: 999px; justify-self: start; } .event__knoppen { grid-column: 1; } }
+
+/* Offertes & facturen: de generator (/documenten.html) in een frame over de volle breedte */
+.admin.is-breed { max-width: 1440px; }
+.a-generator { display: block; width: 100%; height: calc(100vh - 120px); min-height: 640px; border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 4px; background: #f1ebe1; }
+.a-generator__los { margin: .6rem 0 0; font-size: .85rem; text-align: right; }
