@@ -518,6 +518,9 @@
         // Best beoordeelde eerst; wisselt elke 10 seconden. Vegen bladert: de review volgt de vinger en glijdt bij loslaten weg;
         // een tijdlijntje laat zien wanneer de volgende komt, streepjes hoeveel reviews er zijn
         const lijst = reviews.slice().sort((a, b) => (+b.sterren || 0) - (+a.sterren || 0));
+        // data-eerst="Naam" op het blok: die review staat vooraan (dezelfde die al vast in de HTML staat)
+        const eerst = teaser.dataset.eerst;
+        if (eerst) lijst.sort((a, b) => (b.naam === eerst) - (a.naam === eerst));
         const link = `<a href="${location.pathname.startsWith('/cocktail-') ? '/' : ''}#reviews" class="tekstlink">${t('Alle reviews', 'All reviews')}</a>`;
         teaser.innerHTML = `<div class="teaser__baan">${lijst.map((r, i) => {
           const bron = bronTekst(r);

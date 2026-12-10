@@ -214,7 +214,8 @@
           <li>Espresso Martini</li><li>Pornstar Martini</li><li>Mojito</li><li>Margarita</li><li>Negroni</li><li>Old Fashioned</li><li>Moscow Mule</li><li>Virgin Mojito</li>
         </ul>
         <a href="/#cocktails" class="tekstlink">Bekijk de hele cocktailkaart →</a>
-        <blockquote class="ikben__review" id="review-teaser" hidden></blockquote>
+        <!-- Uitgelichte review: staat vast in de HTML (letterlijk uit reviews/) en wordt door main.js aangevuld met de overige reviews -->
+        <blockquote class="ikben__review" id="review-teaser" data-eerst="Wouter"><div class="teaser__baan"><div class="teaser__item is-actief"><p>“Top cocktails! Op ons bedrijfsfeest stond er een mega rij bij de cocktailbar omdat ze zo lekker waren! Leuke barman die gezellig met iedereen kan levelen!”</p><footer>Wouter · Bedrijfsfeest · <a href="/#reviews" class="tekstlink">Alle reviews</a></footer></div></div></blockquote>
       </div>
     </div>
   </section>
@@ -235,7 +236,7 @@
           <li><div><strong>Bartender</strong><span>Per uur achter de bar</span></div><b><span data-t="uur">€45</span></b></li>
           <li><div><strong>Voorbereiding</strong><span>Altijd 1 uur</span></div><b><span data-t="prep">€45</span></b></li>
           <li><div><strong>Cocktailmenu & materialen</strong><span>Kaart met 3 cocktails, boodschappenlijst en bartools</span></div><b><small>vanaf</small> <span data-t="menu">€75</span></b></li>
-          <li><div><strong>Reiskosten</strong><span>Heen en terug, heel Nederland</span></div><b><span data-t="km">€0,25</span> <small>per km</small></b></li>
+          <li><div><strong>Reiskosten</strong><span>Heen en terug, heel Nederland. <a href="/cocktail-bartender-gooi/">Feest in 't Gooi?</a></span></div><b><span data-t="km">€0,25</span> <small>per km</small></b></li>
           <li class="rate__ex"><div><strong>Voorbeeld: borrel van 4 uur</strong><span>4 × <span data-t="uur">€45</span> + <span data-t="prep">€45</span> voorbereiding + <span data-t="menu">€75</span>, plus reiskosten</span></div><b><span data-t="vb">€300</span></b></li>
         </ul>
       </div>
@@ -328,6 +329,7 @@
     <nav aria-label="Footer">
       <a href="/cocktail-bartender-privefeest/">Privéfeesten</a>
       <a href="/cocktail-bartender-bedrijfsfeest/">Bedrijfsfeesten</a>
+      <a href="/cocktail-bartender-gooi/">'t Gooi</a>
       <a href="/#cocktails">Cocktails</a>
       <a href="/tarieven/">Tarieven</a>
       <a href="/#reviews">Reviews</a>
