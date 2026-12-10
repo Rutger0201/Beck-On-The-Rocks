@@ -12,6 +12,9 @@ of zet de map op een host als Netlify, Vercel of GitHub Pages.
 - `cocktail-bartender-privefeest/` en `cocktail-bartender-bedrijfsfeest/`: losse landingspagina's voor
   Google, met eigen titel, beschrijving, FAQ en structured data. De knoppen gaan naar het aanvraagformulier
   met `?via=privefeest` of `?via=bedrijfsfeest`; dat zie je terug in de mail als *Via pagina*.
+- `cocktail-bartender-gooi/`: regiopagina voor 't Gooi (Hilversum, Bussum, Naarden, Laren, Blaricum, Huizen), met `?via=gooi`.
+  Bewust één regiopagina en geen pagina per plaats. De uitgelichte review op home en de landingspagina's staat vast in de HTML
+  (`#review-teaser`, `data-eerst="Naam"`): wijzigt of vervalt die review in `reviews/`, pas dan ook die tekst aan.
 - `tarieven/` en `faq/`: eigen pagina's voor de tarieven (met calculator) en veelgestelde vragen, zodat Google ze apart
   kan tonen. Oude links (`/#prijzen`, `/#faq`) sturen automatisch door. In de Engelse versie staan ze nog als onderdeel van `en/`.
 - `privacy/`: privacyverklaring, gelinkt in de footer en bij elk formulier. Gebruik je een nieuwe dienst
