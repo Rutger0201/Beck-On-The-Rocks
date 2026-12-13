@@ -137,6 +137,9 @@
   // ?ref=nfc of ?ref=qr in een link telt als bron, zo zie je hoeveel mensen via je NFC-tag of QR-code komen.
   const gcCode = (CONFIG.goatcounter || '').trim();
   const gcWacht = [];
+  const uitgesteld = new Set();
+  const klikSleutel = 'beck-pending-clicks';
+  const klikNamen = new Set(['gooi-offerte','gooi-prijs','hero-prijs','hero-lijst','lijst-offerte','prijs-offerte']);
   let bron = params.get('ref') || '';
   // De campagnecode (bijv. ?ref=li-kerstborrel-26) blijft dit bezoek bewaard, zodat een aanvraag aan de post gekoppeld wordt.
   const campagne = (() => {
@@ -148,10 +151,48 @@
     if (!gcCode || location.hostname === 'localhost') return;
     const data = { path: pad, title: titel, event };
     if (bron && !event) { data.referrer = bron; bron = ''; }
-    const stuur = () => window.goatcounter.count(data);
+    const stuur = () => {
+      if (event && klikNamen.has(pad) && !uitgesteld.delete(data)) return;
+      window.goatcounter.count(data);
+    };
+    if (event && klikNamen.has(pad)) uitgesteld.add(data);
     if (window.goatcounter && window.goatcounter.count) stuur(); else gcWacht.push(stuur);
   }
+  const meet = naam => {
+    try { telBezoek(naam, naam, true); } catch { /* meting mag de aanvraag niet blokkeren */ }
+  };
+  document.addEventListener('click', e => {
+    const link = e.target.closest('[data-meet]');
+    if (link) meet(link.dataset.meet);
+  });
+  const offerte = $('#boek-form');
+  if (offerte) {
+    let gestart = false;
+    offerte.addEventListener('input', e => {
+      if (gestart || !e.isTrusted) return;
+      gestart = true;
+      meet('aanvraag-start');
+    });
+    offerte.addEventListener('reset', () => { gestart = false; });
+  }
+  $$('a[href="/?via=gooi#boeken"]').forEach(a => a.dataset.meet = 'gooi-offerte');
   if (gcCode && location.hostname !== 'localhost') {
+    // Bewaar uitsluitend nog niet verstuurde kliknamen tot de volgende pagina in dit tabblad.
+    addEventListener('pagehide', () => {
+      if (!uitgesteld.size) return;
+      try {
+        sessionStorage.setItem(klikSleutel, JSON.stringify({
+          tijd: Date.now(), namen: Array.from(uitgesteld, d => d.path)
+        }));
+        uitgesteld.clear();
+      } catch { /* opslag geblokkeerd */ }
+    });
+    try {
+      const vorig = JSON.parse(sessionStorage.getItem(klikSleutel) || 'null');
+      sessionStorage.removeItem(klikSleutel);
+      if (vorig && Date.now() - vorig.tijd < 60000 && Array.isArray(vorig.namen))
+        vorig.namen.filter(naam => klikNamen.has(naam)).forEach(meet);
+    } catch { /* geen toegang tot tijdelijke opslag */ }
     window.goatcounter = { no_onload: true };
     const sc = document.createElement('script');
     sc.async = true; sc.src = '/assets/vendor/goatcounter/count.js';  // zelf gehost: geen script van derden op de site
@@ -661,12 +702,17 @@
       const gLink = veilig(google.url)
         ? `<a href="${esc(google.url)}" target="_blank" rel="noopener">${t('Bekijk op Google', 'See on Google')}</a>` : 'Google';
       const score = $('#review-score');
-      score.innerHTML = `<span class="review-score__label">${t('Beoordeling', 'Rating')}</span>
-        <strong>${gemTekst}</strong>
-        <div class="stars" aria-hidden="true">${sterren(Math.round(gem))}</div>
-        <span>${t('Gebaseerd op', 'Based on')} ${aantal} ${aantal === 1 ? 'review' : 'reviews'}</span>
-        ${gAantal ? `<span class="review-score__g">${gLogo}${gAantal} ${t('op', 'on')} Google · ${gLink}</span>` : ''}`;
-      score.hidden = false;
+      const eigenSterren = eigen.map(r => +r.sterren).filter(n => n >= 1 && n <= 5);
+      const n = eigenSterren.length, gemEigen = n && eigenSterren.reduce((a,b) => a+b,0)/n;
+      // bijgewerkt is de laatste wijziging, geen controle- of vervaldatum.
+      const geldig = Number.isInteger(google.aantal)
+        && google.aantal > 0 && google.score >= 1 && google.score <= 5;
+      const fmt = x => Number(x).toLocaleString(LOCALE,{minimumFractionDigits:1, maximumFractionDigits:1});
+      score.innerHTML = n ? '<span class="review-score__label">'+t('Op mijn site','On my site')+
+        '</span><strong>'+fmt(gemEigen)+'/5</strong><span>'+n+(n===1?' review':' reviews')+'</span>' : '';
+      if (geldig) score.innerHTML += '<span class="review-score__g">'+gLogo+
+        'Google '+fmt(google.score)+'/5 ('+google.aantal+') · '+gLink+'</span>';
+      score.hidden = !n && !geldig;
       $('#review-intro').textContent = t('Ik hoor graag hoe jij het vond. Je review helpt anderen kiezen.', 'I would love to hear what you thought. Your review helps others choose.');
     };
     // Pas laden als iemand de reviews opent: scheelt verzoeken aan GitHub (max. 60 per uur per IP-adres)
@@ -796,6 +842,7 @@
         toonBedankt(velden);
         telVerzonden();
         telBezoek('aanvraag-verstuurd', 'Aanvraag verstuurd', true);
+        if (params.get('via') === 'gooi') meet('aanvraag-gooi');
         if (campagne) telBezoek('aanvraag-via/' + campagne, 'Aanvraag via ' + campagne, true);
         // Bevestiging naar de klant; mislukt dat, dan merkt de klant niets (jouw mail is al binnen)
         if (bevestigingAan) {
