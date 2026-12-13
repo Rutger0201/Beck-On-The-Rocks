@@ -782,6 +782,13 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
+.bood { scroll-margin-top: calc(var(--nav-h) + 1rem); margin-block: 3rem; max-width: 52rem; }
+.bood-velden { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: 1rem; }
+.bood-velden label { min-width: 0; }
+.bood :is(.btn,a), #lijst-los { font-size: max(.875rem,14px); min-height: 44px; white-space: normal; line-height: 1.4; overflow-wrap: anywhere; }
+.bood .btn { max-width: 100%; padding-inline: .8rem; }
+.bood .tekstlink { display: inline-flex; align-items: center; }
+#lijst-samenvatting { white-space: pre-line; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
