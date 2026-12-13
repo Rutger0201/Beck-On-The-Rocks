@@ -7,7 +7,7 @@
        De hash hoort bij het themascript hieronder: verander je dat script, draai dan python3 tools/csp_controle.py -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WT1bYKm/NWWkQjbaYsOQJqDMYGrq1PYwWSH8eT/0v0w='; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com https://api.web3forms.com https://api.emailjs.com https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <title>Cocktail bartender in ’t Gooi and Almere · Beck on the Rocks</title>
-  <meta name="description" content="I’m Rutger, a cocktail bartender for private parties and company events across the Netherlands. See what four hours cost including preparation.">
+  <meta name="description" content="I’m Rutger, a cocktail bartender for private parties and company events across the Netherlands. See what four hours cost and plan your shopping list.">
   <meta name="theme-color" content="#f1ebe1">
   <script>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('thema')}catch(e){}t=t==='licht'?'licht':'donker';d.setAttribute('data-thema',t);if(t==='donker'){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1a1714'}})(document.documentElement)</script>
   <link rel="canonical" href="https://beckontherocks.nl/en/">
@@ -108,6 +108,7 @@
           <div class="hero__cta">
             <a href="#boeken" class="btn" data-meet="hero-offerte">Get a quote</a>
             <a href="#calculator" class="tekstlink" data-meet="hero-prijs">Check your price</a>
+            <a class="tekstlink" data-meet="hero-lijst" href="#boodschappen">What do I need to buy?</a>
           </div>
           <p class="hero__notitie" data-beschikbaar hidden></p>
           <p class="lead">I’m Rutger, your cocktail bartender for birthdays, garden parties and company drinks. We’ll choose the cocktails and mocktails together. I’ll look after your guests.</p>
@@ -120,7 +121,7 @@
       </div>
       <ul class="feiten">
         <li><strong>From <span data-t="uur">€45</span></strong> per hour</li>
-        <li>No deposit</li>
+        <li>No deposit for bartending</li>
         <li>Reply in 1 business day</li>
         <li>Alcohol-free options</li>
       </ul>
@@ -172,7 +173,7 @@
       <ol class="steps">
         <li class="reveal"><span>1</span><h3>Request</h3><p>Tell me briefly about your party. Within 1 business day you'll receive a personal message from me.</p></li>
         <li class="reveal"><span>2</span><h3>Tailored quote</h3><p>You choose 1 to 5 cocktails and receive a clear quote. You can accept it online.</p></li>
-        <li class="reveal"><span>3</span><h3>Shopping list</h3><p>You'll receive a shopping list with the drinks, ice and ingredients you need.</p></li>
+        <li class="reveal"><span>3</span><h3>Shopping list</h3><p>I list the brands and quantities. You decide who orders. <a class="tekstlink" href="#boodschappen">See a sample list</a></p></li>
         <li class="reveal"><span>4</span><h3>The party</h3><p>I arrive on time, set up my workspace and shake until the last round.</p></li>
       </ol>
       <div class="afspraak reveal">
@@ -187,7 +188,7 @@
         <div>
           <h3>What you arrange</h3>
           <ul class="checks">
-            <li>Drinks, ice and fresh ingredients, following my list</li>
+            <li>Drinks, ice and fruit · <a class="tekstlink" href="#boodschappen">Shop yourself, order delivery or ask for my help</a></li>
             <li>A sturdy table or bar as a workspace</li>
             <li>A sink with running water nearby</li>
             <li>Glasses, or I arrange them for you (from <span data-t="glas">€0.50</span> per glass)</li>
@@ -395,6 +396,7 @@
         </ul>
         <p>Travel, groceries, glassware and optional extras cost more. A short-notice fee applies if you book less than one month ahead.</p>
         <p data-btw>I use the Dutch small business scheme (KOR). I do not charge VAT.</p>
+        <a class="tekstlink" href="#boodschappen" data-meet="prijs-lijst">Plan your shopping list</a>
       </section>
       <div class="calc reveal" id="calculator">
         <div class="calc__intro">
@@ -423,6 +425,34 @@
           <a href="#boeken" class="btn btn--full" id="c-cta">Quote for this party</a>
         </div>
       </div>
+      <section id="boodschappen" class="bood" aria-labelledby="bood-kop">
+        <h2 id="bood-kop">How much do I need to buy?</h2>
+        <p>Try a sample list and choose how to shop. Once you accept my quote, I’ll send you a list with brands and quantities for your event.</p>
+        <ul class="checks">
+          <li>Shop yourself. Pay shop prices and cross off anything you already have.</li>
+          <li>Order delivery. Copy the list and choose a delivery slot with the shop.</li>
+          <li>I’ll prepare your order. You pay the shop directly and pay my fixed fee in advance (<span data-t="inkoop">on request</span>).</li>
+        </ul>
+        <p>For 14 gin and tonics with 50 ml of gin each, buy one 700 ml bottle of gin, three 1 litre bottles of tonic, two limes and three kilos of ice.</p>
+        <div id="lijst-tool" hidden>
+          <p>Set your hours above. My example splits two drinks per guest across three flavours. Adjust the totals for your party. Use 0 to skip a drink. Your request will use the menu size from this list.</p>
+          <div class="bood-velden">
+            <label>Guests<input type="number" id="bg" min="1" step="1" value="30" required inputmode="numeric"></label>
+            <label>Gin &amp; tonic<input type="number" id="bt" min="0" step="1" value="20" required inputmode="numeric"></label>
+            <label>Gin mule<input type="number" id="bm" min="0" step="1" value="20" required inputmode="numeric"></label>
+            <label>Ginger &amp; lime · 0.0<input type="number" id="bz" min="0" step="1" value="20" required inputmode="numeric"></label>
+          </div>
+          <p>Each drink uses 200 g of ice. The G&T uses 50 ml gin, 150 ml tonic and ⅛ lime. The mule uses 50 ml gin, 150 ml ginger beer and ½ lime. The alcohol-free drink uses 200 ml ginger beer and ½ lime.</p>
+          <p id="lijst-info" role="status"></p>
+          <ul id="lijst-items" class="checks"></ul>
+          <p>Shop prices checked on 13 December 2026. Delivery, deposits, glassware and my services are extra. Check prices, stock and delivery for your postcode. Alcohol is for adults aged 18 and over.</p>
+          <button type="button" class="btn btn--ghost" id="kopie">Copy list</button>
+          <p id="kopie-melding" role="status"></p>
+          <textarea id="kopie-tekst" aria-label="Copy this list" rows="5" readonly hidden></textarea>
+          <a class="btn" href="#boeken" id="lijst-cta">Send me this list and a quote</a>
+          <p>Review your request first. I’ll send the sample list and quote myself.</p>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -435,7 +465,7 @@
         <article class="term reveal">
           <h3>What you arrange</h3>
           <ul>
-            <li>Drinks, ice and fresh ingredients (I'll give you a shopping list)</li>
+            <li>Drinks, ice and fruit · <a class="tekstlink" href="#boodschappen">Shop yourself, order delivery or ask for my help</a></li>
             <li>A workspace: a sturdy table or bar, with a sink with running water nearby to rinse my equipment</li>
             <li>Glasses, or I'll arrange them for you (from <span data-t="glas">€0.50</span> per glass)</li>
           </ul>
@@ -460,7 +490,7 @@
         <article class="term reveal">
           <h3>Payment & cancellation</h3>
           <ul>
-            <li><strong>No deposit</strong> required</li>
+            <li><strong>No deposit for bartending</strong> required</li>
             <li>Free cancellation up to <span data-t="annuleerDagen">14</span> days before the party</li>
             <li>If you cancel within <span data-t="annuleerDagen">14</span> days, I charge <strong><span data-t="annuleer">20%</span></strong> of the agreed amount</li>
           </ul>
@@ -521,7 +551,7 @@
         </details>
         <details>
           <summary>Do I need to pay a deposit?</summary>
-          <p>No, a deposit isn't needed.</p>
+          <p>You pay for bartending afterwards. Only the optional shopping service is paid in advance.</p>
         </details>
         <details>
           <summary>What if I need to cancel?</summary>
@@ -536,7 +566,7 @@
         <h3 class="faq__groep">What you arrange and what I bring</h3>
         <details>
           <summary>Do you bring drinks and ice?</summary>
-          <p>No. You hire me as your bartender, so you arrange the drinks, ice and fresh ingredients. I do give you a tailored shopping list, so you know exactly what and how much to buy.</p>
+          <p>Drinks and ice are separate. Shop with my list, order delivery or ask me to prepare your order. You pay the shop directly. We agree my fixed fee for helping you order in advance.</p>
         </details>
         <details>
           <summary>What do you bring?</summary>
@@ -643,6 +673,14 @@
           <label>Location (town or city)<input name="locatie" autocomplete="address-level2" placeholder="e.g. Amsterdam"></label>
           <label>Number of guests (approx.)<input name="gasten" type="number" min="1" inputmode="numeric" placeholder="e.g. 60" data-fout="Please enter a number of 1 or more."></label>
         </div>
+        <label>How would you like to shop? (optional)
+          <select name="inkopen"><option value="">Let’s decide together</option>
+            <option value="zelf">I’ll shop myself</option>
+            <option value="bezorgen">I’ll order delivery</option>
+            <option value="service">I’d like Rutger’s help</option></select>
+        </label>
+        <p id="lijst-samenvatting" hidden></p>
+        <button id="lijst-los" type="button" class="btn btn--ghost" hidden>Remove sample list</button>
         <label>Message (optional)<textarea name="bericht" rows="3" placeholder="Which cocktails you'd like, the vibe, questions..."></textarea></label>
         <details class="form__meer">
           <summary><span>More details <small>(optional)</small></span></summary>
@@ -668,7 +706,8 @@
         <!-- Spam bot trap: people don't see this field -->
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn--full" type="submit" id="form-knop">Request a free quote</button>
-        <ul class="form__beloftes"><li>No obligation</li><li>Reply in 1 business day</li><li>No deposit</li></ul>
+        <ul class="form__beloftes"><li>No obligation</li><li>Reply in 1 business day</li><li>No deposit for bartending</li></ul>
+        <a class="btn btn--ghost btn--full" data-meet="whatsapp-klik" href="https://wa.me/31645212758?text=Hi%20Rutger%2C%20are%20you%20available%20on%20%5Bdate%5D%20in%20%5Btown%5D%20for%20about%20%5Bnumber%5D%20guests%3F" rel="noopener noreferrer" target="_blank">Ask me on WhatsApp</a>
         <p class="form__note" id="form-note" role="status">Prefer direct contact? Email <a href="mailto:info@beckontherocks.nl">info@beckontherocks.nl</a>.</p>
         <p class="form__privacy">I only use your details to reply to your request. Read my <a href="/privacy/">privacy statement</a> (in Dutch).</p>
       </form>

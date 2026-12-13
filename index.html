@@ -7,7 +7,7 @@
        De hash hoort bij het themascript hieronder: verander je dat script, draai dan python3 tools/csp_controle.py -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WT1bYKm/NWWkQjbaYsOQJqDMYGrq1PYwWSH8eT/0v0w='; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com https://api.web3forms.com https://api.emailjs.com https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <title>Cocktailbartender in ’t Gooi en Almere voor je feest · Beck on the Rocks</title>
-  <meta name="description" content="Ik ben Rutger, cocktailbartender voor tuinfeesten, verjaardagen en bedrijfsborrels. Bekijk wat vier uur kost inclusief voorbereiding.">
+  <meta name="description" content="Ik ben Rutger, cocktailbartender voor tuinfeesten, verjaardagen en bedrijfsborrels. Bekijk wat vier uur kost en wat je nodig hebt voor je cocktails.">
   <meta name="theme-color" content="#f1ebe1">
   <script>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('thema')}catch(e){}t=t==='licht'?'licht':'donker';d.setAttribute('data-thema',t);if(t==='donker'){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1a1714'}})(document.documentElement)</script>
   <link rel="canonical" href="https://beckontherocks.nl/">
@@ -112,6 +112,7 @@
           <div class="hero__cta">
             <a href="#boeken" class="btn" data-meet="hero-offerte">Vraag een offerte aan</a>
             <a href="/tarieven/#calculator" class="tekstlink" data-meet="hero-prijs">Bereken je prijs</a>
+            <a class="tekstlink" data-meet="hero-lijst" href="/tarieven/#boodschappen">Wat moet ik inkopen?</a>
           </div>
           <p class="hero__notitie" data-beschikbaar hidden></p>
           <p class="lead">Ik ben Rutger, cocktailbartender voor je verjaardag, tuinfeest of bedrijfsborrel. Samen kiezen we de cocktails en mocktails. Op de dag zelf sta ik voor je gasten klaar.</p>
@@ -124,7 +125,7 @@
       </div>
       <ul class="feiten">
         <li><strong>Vanaf <span data-t="uur">€45</span></strong> per uur</li>
-        <li>Geen aanbetaling</li>
+        <li>Geen aanbetaling voor bartending</li>
         <li>Reactie in 1 werkdag</li>
         <li>Ook alcoholvrij</li>
       </ul>
@@ -186,7 +187,7 @@ Zeker een aanrader als je iets extra’s aan je feestje wilt toevoegen.”</p><f
       <ol class="steps">
         <li class="reveal"><span>1</span><h3>Aanvraag</h3><p>Vertel kort over je feest. Binnen 1 werkdag ontvang je persoonlijk bericht van mij.</p></li>
         <li class="reveal"><span>2</span><h3>Offerte op maat</h3><p>Je kiest 1 tot 5 cocktails en ontvangt een duidelijke offerte. Akkoord geven kan online.</p></li>
-        <li class="reveal"><span>3</span><h3>Boodschappenlijst</h3><p>Je ontvangt een boodschappenlijst met de benodigde dranken, het ijs en de ingrediënten.</p></li>
+        <li class="reveal"><span>3</span><h3>Boodschappenlijst</h3><p>Ik maak je lijst met merken en aantallen. Jij kiest wie bestelt. <a class="tekstlink" href="/tarieven/#boodschappen">Bekijk een voorbeeld</a></p></li>
         <li class="reveal"><span>4</span><h3>Het feest</h3><p>Ik ben op tijd, richt mijn werkplek in en shake tot de laatste ronde.</p></li>
       </ol>
       <div class="afspraak reveal">
@@ -201,7 +202,7 @@ Zeker een aanrader als je iets extra’s aan je feestje wilt toevoegen.”</p><f
         <div>
           <h3>Wat jij regelt</h3>
           <ul class="checks">
-            <li>Drank, ijs en verse ingrediënten, volgens mijn lijst</li>
+            <li>Drank, ijs en fruit · <a class="tekstlink" href="/tarieven/#boodschappen">Zelf inkopen, laten bezorgen of samen bestellen</a></li>
             <li>Een stevige tafel of bar als werkplek</li>
             <li>Een gootsteen met stromend water in de buurt</li>
             <li>Glazen, of ik regel ze voor je (vanaf <span data-t="glas">€0,50</span> per glas)</li>
@@ -420,6 +421,14 @@ Zeker een aanrader als je iets extra’s aan je feestje wilt toevoegen.”</p><f
           <label>Locatie (plaats)<input name="locatie" autocomplete="address-level2" placeholder="bijv. Utrecht"></label>
           <label>Aantal gasten (ongeveer)<input name="gasten" type="number" min="1" inputmode="numeric" placeholder="bijv. 60" data-fout="Vul een aantal vanaf 1 in."></label>
         </div>
+        <label>Hoe wil je de boodschappen regelen? (optioneel)
+          <select name="inkopen"><option value="">Nog even overleggen</option>
+            <option value="zelf">Ik koop zelf in</option>
+            <option value="bezorgen">Ik laat bezorgen</option>
+            <option value="service">Rutger helpt met bestellen</option></select>
+        </label>
+        <p id="lijst-samenvatting" hidden></p>
+        <button id="lijst-los" type="button" class="btn btn--ghost" hidden>Voorbeeldlijst weghalen</button>
         <label>Bericht (optioneel)<textarea name="bericht" rows="3" placeholder="Welke cocktails je wilt, de sfeer, vragen..."></textarea></label>
         <details class="form__meer">
           <summary><span>Meer details <small>(optioneel)</small></span></summary>
@@ -445,7 +454,8 @@ Zeker een aanrader als je iets extra’s aan je feestje wilt toevoegen.”</p><f
         <!-- Valstrik voor spambots: mensen zien dit veld niet -->
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn--full" type="submit" id="form-knop">Vraag vrijblijvend een offerte aan</button>
-        <ul class="form__beloftes"><li>Vrijblijvend</li><li>Reactie in 1 werkdag</li><li>Geen aanbetaling</li></ul>
+        <ul class="form__beloftes"><li>Vrijblijvend</li><li>Reactie in 1 werkdag</li><li>Geen aanbetaling voor bartending</li></ul>
+        <a class="btn btn--ghost btn--full" data-meet="whatsapp-klik" href="https://wa.me/31645212758?text=Hoi%20Rutger%2C%20ben%20je%20beschikbaar%20op%20%5Bdatum%5D%20in%20%5Bplaats%5D%20voor%20ongeveer%20%5Baantal%5D%20gasten%3F" rel="noopener noreferrer" target="_blank">Stel je vraag via WhatsApp</a>
         <p class="form__note" id="form-note" role="status">Liever direct contact? Mail naar <a href="mailto:info@beckontherocks.nl">info@beckontherocks.nl</a>.</p>
         <p class="form__privacy">Je gegevens gebruik ik alleen om je aanvraag te beantwoorden. Lees mijn <a href="/privacy/">privacyverklaring</a>.</p>
       </form>

@@ -1,6 +1,7 @@
 {
   "_uitleg": "Alle tarieven van Beck on the Rocks op één plek. Pas hier een bedrag aan; de site wordt daarna automatisch bijgewerkt (tools/tarieven.py).",
   "uur": 45,
+  "inkoop": null,
   "voorbereidingUren": 1,
   "menu": 75,
   "fruitpersProcent": 20,

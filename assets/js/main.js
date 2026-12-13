@@ -429,6 +429,63 @@
       ? t('Je uren, cocktails en datum uit de calculator staan al ingevuld. Vul nog je naam, e-mail en het type feest aan.', 'Your hours, cocktails and date from the calculator are already filled in. Just add your name, email and the type of event.')
       : t('Je uren en cocktails uit de calculator staan al ingevuld. Vul nog je naam, e-mail, de datum en het type feest aan.', 'Your hours and cocktails from the calculator are already filled in. Just add your name, email, the date and the type of event.');
   };
+  const producten = [
+    ['Beefeater London Dry 70 cl', 2199, 'https://www.gall.nl/beefeater-london-dry-70cl-770299.html'],
+    ['AH Tonic regular 1 l', 99, 'https://www.ah.nl/producten/product/wi454527/ah-tonic-regular'],
+    ['Royal Club Ginger beer 1 l', 259, 'https://www.ah.nl/producten/product/wi476566/royal-club-ginger-beer'],
+    [t('AH limoen','AH lime'), 69, 'https://www.ah.nl/producten/product/wi231211/ah-limoen'],
+    [t('AH ijsblokjes 1 kg','AH ice cubes 1 kg'), 79, 'https://www.ah.nl/producten/product/wi212118/ijsblokjes']
+  ];
+  function rekenLijst([g,a,b,z], uren) {
+    if (![g,a,b,z].every(n => Number.isSafeInteger(n) && n >= 0 && n <= 99999)
+      || !g || !(a+b+z) || !Number.isInteger(uren) || uren < 1 || uren > 12) return null;
+    const totaal = a+b+z, soorten = [a,b,z].filter(Boolean).length;
+    const pak = [Math.ceil((a+b)*50/700), Math.ceil(a*150/1000),
+      Math.ceil((b*150+z*200)/1000), Math.ceil((a+4*b+4*z)/8), Math.ceil(totaal/5)];
+    const cent = pak.reduce((som,n,i) => som + n * producten[i][1], 0);
+    const perUur = Math.ceil(totaal/uren);
+    const tekst = [
+      t(g+' gasten, '+uren+' uur',g+' guests, '+uren+' hours'),
+      'Gin & tonic × '+a+', Gin mule × '+b+', 0.0 × '+z,
+      t(totaal+' drankjes, gemiddeld circa '+perUur+' per uur.',
+        totaal+' drinks, about '+perUur+' per hour.'),
+      t('Glazen zonder afwassen', 'Glasses without washing up')+' × '+totaal,
+      ...pak.map((n,i) => n ? n+' × '+producten[i][0] : '').filter(Boolean),
+      t('Boodschappen circa ', 'Shopping estimate ')+euro(cent/100)
+    ].join('\n');
+    return { g, soorten, uren, pak, cent, tekst };
+  }
+  $('[data-t="inkoop"]').forEach(el => {
+    if (Number.isFinite(T.inkoop) && T.inkoop >= 0) el.textContent = euro(T.inkoop);
+  });
+  let gekozenLijst = null;
+  function toonLijstBijFormulier(lijst) {
+    if (!boekForm) return;
+    gekozenLijst = lijst;
+    const info = $('#lijst-samenvatting'), los = $('#lijst-los');
+    info.hidden = los.hidden = !lijst;
+    info.textContent = lijst ? t('Met voorbeeldlijst bij de offerte.','Include a sample list with the quote.')+'\n'+lijst.tekst : '';
+    if (!lijst) return;
+    const f = boekForm.elements;
+    f.gasten.value = lijst.g;
+    f.uren.value = lijst.uren;
+    f.cocktails.value = lijst.soorten;
+    cocktailsZelf = true;
+    const meer = $('.form__meer', boekForm);
+    if (meer) meer.open = true;
+    meldOvername(!!f.datum.value && f.datum.checkValidity());
+  }
+  if (boekForm && $('#lijst-los')) {
+    $('#lijst-los').addEventListener('click', () => toonLijstBijFormulier(null));
+    boekForm.addEventListener('reset', () => toonLijstBijFormulier(null));
+    boekForm.addEventListener('input', e => {
+      if (gekozenLijst && ['gasten','uren','cocktails'].includes(e.target.name)) {
+        toonLijstBijFormulier(null);
+        formKop.textContent = t('Je feest is gewijzigd. De voorbeeldlijst is weggehaald.',
+          'You changed your event details. The sample list has been removed.');
+      }
+    });
+  }
   const cU = $('#c-uren');
   if (cU) {
     const cD = $('#c-datum'), cC = $('#c-cocktails'), cF = $('#c-fruitpers');
@@ -463,6 +520,9 @@
 
     // "Vraag een offerte aan": neem de berekening mee naar het aanvraagformulier
     $('#c-cta').addEventListener('click', e => {
+      if (!cD.reportValidity()) { e.preventDefault(); return; }
+      if (boekForm) toonLijstBijFormulier(null);
+      meet('prijs-offerte');
       if (!boekForm) {
         // Formulier staat op de homepage: gegevens via de link meegeven
         e.preventDefault();
@@ -481,6 +541,81 @@
       const meer = $('.form__meer', boekForm); if (meer) meer.open = true;
       meldOvername(!!cD.value);
     });
+    const sectie = $('#lijst-tool');
+    if (sectie) {
+      sectie.hidden = false;
+      const invoer = $$('.bood-velden input', sectie);
+      invoer.forEach(el => el.max = '99999');
+      const aantallen = () => invoer.map(el => el.valueAsNumber);
+      const lijst = () => rekenLijst(aantallen(), +cU.value);
+      let gestart = false, zelfVerdeeld = false;
+      function teken() {
+        const l = lijst(), ul = $('#lijst-items');
+        ul.replaceChildren();
+        $('#kopie-tekst').hidden = true;
+        $('#kopie-melding').textContent = '';
+        $('#kopie').disabled = !l;
+        $('#lijst-cta').hidden = !l;
+        $('#lijst-info').textContent = l ? l.tekst.split('\n').slice(2,4).join(' ') + ' ' + l.tekst.split('\n').pop()
+          : t('Vul gasten en minstens één drankje in. Gebruik hele aantallen van 0 tot 99999.',
+              'Enter guests and at least one drink. Use whole numbers from 0 to 99999.');
+        if (!l) return;
+        l.pak.forEach((n,i) => {
+          if (!n) return;
+          const [naam,cent,url] = producten[i];
+          const li = document.createElement('li'), a = document.createElement('a');
+          a.href = url; a.rel = 'noopener noreferrer'; a.target = '_blank';
+          a.className = 'tekstlink'; a.dataset.meet = 'lijst-winkel';
+          a.textContent = n+' × '+naam+' · '+euro(n*cent/100);
+          li.append(a); ul.append(li);
+        });
+      }
+      sectie.addEventListener('input', e => {
+        if (!invoer.includes(e.target)) return;
+        if (e.target !== invoer[0]) zelfVerdeeld = true;
+        if (e.target === invoer[0] && !zelfVerdeeld && e.target.checkValidity()) {
+          const n = e.target.valueAsNumber * 2;
+          invoer.slice(1).forEach((el,i) => el.value = Math.floor(n/3) + Number(i < n%3));
+        }
+        if (!gestart) { meet('lijst-start'); gestart = true; }
+        const l = lijst();
+        if (l) { cC.value = l.soorten; bereken(); }
+        teken();
+      });
+      cU.addEventListener('input', teken);
+      teken();
+      $('#kopie').addEventListener('click', async () => {
+        const l = lijst(); if (!l) return;
+        try {
+          await navigator.clipboard.writeText(l.tekst);
+          $('#kopie-melding').textContent = t('Lijst gekopieerd.', 'List copied.');
+          meet('lijst-kopie');
+        } catch {
+          const veld = $('#kopie-tekst');
+          veld.value = l.tekst; veld.hidden = false; veld.focus(); veld.select();
+          $('#kopie-melding').textContent = t('Kopieer de geselecteerde tekst.', 'Copy the selected text.');
+        }
+      });
+      $('#lijst-cta').addEventListener('click', e => {
+        e.preventDefault();
+        const l = lijst(); if (!l || !cD.reportValidity()) return;
+        meet('lijst-offerte');
+        if (!boekForm) {
+          const q = new URLSearchParams({via:'calculator',uren:cU.value,
+            cocktails:String(l.soorten),lijst:aantallen().join('-')});
+          if (cF.checked) q.set('fruitpers','ja');
+          if (cD.value) q.set('datum',cD.value);
+          location.href = '/?'+q+'#boeken';
+          return;
+        }
+        const f = boekForm.elements;
+        f.fruitpers.checked = cF.checked;
+        if (cD.value) f.datum.value = cD.value;
+        f.datum.dispatchEvent(new Event('input'));
+        toonLijstBijFormulier(l);
+        location.hash = 'boeken';
+      });
+    }
   }
 
   /* ================= Reviews ================= */
@@ -770,6 +905,11 @@
       if (/^\d{4}-\d{2}-\d{2}$/.test(params.get('datum') || '')) { f.datum.value = params.get('datum'); f.datum.dispatchEvent(new Event('input')); }
       const meer = $('.form__meer', boekForm); if (meer) meer.open = true;
       if (f.uren.value) meldOvername(!!f.datum.value && f.datum.checkValidity());
+      const raw = params.get('lijst') || '';
+      if (/^\d{1,5}(-\d{1,5}){3}$/.test(raw)) {
+        const l = rekenLijst(raw.split('-').map(Number), +f.uren.value);
+        if (l) toonLijstBijFormulier(l);
+      }
     }
 
     // Vaste HTML uit de pagina (met de maillink), geen invoer van de bezoeker
@@ -794,6 +934,8 @@
         ...((d.bedrijf || '').trim() ? { 'Bedrijf': d.bedrijf.trim() } : {}),
         'Datum': d.datum, ...(d.begintijd ? { 'Begintijd': d.begintijd } : {}), 'Aantal uur': d.uren || '-',
         'Gasten': d.gasten || '-', 'Soort feest': d.soort, 'Locatie': d.locatie || '-',
+        'Inkoopkeuze': ({zelf:'Zelf kopen', bezorgen:'Bezorgen', service:'Inkoopservice'})[d.inkopen] || 'Overleggen',
+        ...(gekozenLijst ? {'Voorbeeldlijst bij offerte': gekozenLijst.tekst.replaceAll('\n', ' · ')} : {}),
         'Cocktails op de kaart': cocktailsGekozen ? d.cocktails : `${d.cocktails} (standaard)`, 'Fruitpers': d.fruitpers ? 'ja' : 'nee', 'Glazen via Rutger': d.glazen ? 'ja' : 'nee',
         'Spoedboeking': isSpoed(d.datum) ? 'ja (binnen 1 maand)' : 'nee', 'Bericht': d.bericht || '-',
         // Alleen een gewone paginacode (privefeest, bedrijfsfeest, calculator), geen vrije tekst uit de link in je mail
@@ -817,7 +959,9 @@
         await verstuur({ subject: onderwerp, from_name: 'Beck on the Rocks · website', replyto: d.email, ...velden, 'Offerte klaarzetten': offerteLink(velden) });
         toonBedankt(velden);
         telVerzonden();
-        telBezoek('aanvraag-verstuurd', 'Aanvraag verstuurd', true);
+        meet('aanvraag-verstuurd');
+        if (gekozenLijst) meet('aanvraag-met-lijst');
+        if (d.inkopen === 'service') meet('aanvraag-inkoop');
         if (params.get('via') === 'gooi') meet('aanvraag-gooi');
         if (campagne) telBezoek('aanvraag-via/' + campagne, 'Aanvraag via ' + campagne, true);
         // Bevestiging naar de klant; mislukt dat, dan merkt de klant niets (jouw mail is al binnen)
