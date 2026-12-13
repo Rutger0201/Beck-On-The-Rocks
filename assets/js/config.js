@@ -8,7 +8,7 @@ window.BECK_CONFIG = {
   // KvK-nummer: verschijnt in de footer zodra je het invult, bijv. '12345678'
   kvk: '42212414',
   // Btw-regel bij de tarieven: 'excl' (prijzen excl. btw), 'incl' (prijzen incl. btw), 'kor' (geen btw) of leeg (geen regel)
-  btw: 'excl',
+  btw: 'incl',
   korVanaf: '2027-01-01T00:00:00+01:00',
   // Regel bij de offerteknop op de home. Noem alleen beschikbaarheid die klopt. Leeg ('') = geen regel.
   beschikbaar: { nl: '', en: '' },
