@@ -125,10 +125,9 @@
   const vandaagIso = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const overgang = Date.parse(CONFIG.korVanaf || '2027-01-01T00:00:00+01:00');
   const onderKor = (tijd = Date.now()) => tijd >= overgang;
-  const consumentenprijs = (bedrag, tijd = Date.now()) =>
-    onderKor(tijd) ? bedrag : Math.round((bedrag * 121) + 1e-8) / 100;
   const euro = n => '€ ' + n.toLocaleString(LOCALE, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-  const dienst = bedrag => euro(consumentenprijs(bedrag));
+  // De tarieven zijn eindprijzen. Alleen de btw-vermelding verandert bij de KOR.
+  const dienst = euro;
   let herbereken = () => {};
   const maandNa = iso => {
     const [y, m, d] = iso.split('-').map(Number);
