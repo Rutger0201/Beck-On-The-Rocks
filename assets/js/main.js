@@ -123,7 +123,13 @@
   const MAIL = CONFIG.mail || 'info@beckontherocks.nl';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const vandaagIso = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const overgang = Date.parse(CONFIG.korVanaf || '2027-01-01T00:00:00+01:00');
+  const onderKor = (tijd = Date.now()) => tijd >= overgang;
+  const consumentenprijs = (bedrag, tijd = Date.now()) =>
+    onderKor(tijd) ? bedrag : Math.round((bedrag * 121) + 1e-8) / 100;
   const euro = n => '€ ' + n.toLocaleString(LOCALE, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const dienst = bedrag => euro(consumentenprijs(bedrag));
+  let herbereken = () => {};
   const maandNa = iso => {
     const [y, m, d] = iso.split('-').map(Number);
     const eind = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
@@ -133,10 +139,7 @@
     const nu = vandaagIso();
     return !!datum && datum >= nu && datum < maandNa(nu);
   };
-  $$('[data-voorbeeld]').forEach(el => {
-    const uren = Number(el.dataset.voorbeeld);
-    el.textContent = euro((uren + TARIEF.voorbereiding) * TARIEF.uur + TARIEF.menu);
-  });
+
   const params = new URLSearchParams(location.search);
 
   /* ================= Statistieken (GoatCounter, zonder cookies) ================= */
@@ -535,7 +538,7 @@
       const uurprijs = TARIEF.uur * (fp ? 1 + TARIEF.fruitpers : 1);
       $('#c-uren-out').textContent = uren;
       const regels = [
-        [t(`${uren} uur achter de bar × ${euro(uurprijs)}`, `${uren} ${uren === 1 ? 'hour' : 'hours'} behind the bar × ${euro(uurprijs)}`), uren * uurprijs],
+        [t(`${uren} uur achter de bar × ${dienst(uurprijs)}`, `${uren} ${uren === 1 ? 'hour' : 'hours'} behind the bar × ${dienst(uurprijs)}`), uren * uurprijs],
         [t(`Voorbereiding (${TARIEF.voorbereiding} uur, altijd)`, `Preparation (${TARIEF.voorbereiding} hour, always)`), TARIEF.voorbereiding * uurprijs],
         [t(`Cocktailmenu (${cC.value} ${+cC.value === 1 ? 'cocktail' : 'cocktails'}) & materialen, vanaf`,
           `Cocktail menu (${cC.value} ${+cC.value === 1 ? 'cocktail' : 'cocktails'}) & equipment, from`), fp ? TARIEF.menuFruitpers : TARIEF.menu]
@@ -543,8 +546,8 @@
       const basis = regels.reduce((s, r) => s + r[1], 0);
       if (spoed) regels.push([t(`Spoedtoeslag (+${TARIEF.spoed * 100}%)`, `Short-notice surcharge (+${TARIEF.spoed * 100}%)`), basis * TARIEF.spoed, true]);
       const totaal = regels.reduce((s, r) => s + r[1], 0);
-      $('#c-lines').innerHTML = regels.map(([l, b, isSpoedRegel]) => `<li${isSpoedRegel ? ' class="is-spoed"' : ''}><span>${l}</span><b>${euro(b)}</b></li>`).join('');
-      $('#c-totaal').textContent = euro(totaal);
+      $('#c-lines').innerHTML = regels.map(([l, b, isSpoedRegel]) => `<li${isSpoedRegel ? ' class="is-spoed"' : ''}><span>${l}</span><b>${dienst(b)}</b></li>`).join('');
+      $('#c-totaal').textContent = dienst(totaal);
       const verleden = cD.value && cD.value < vandaagIso();
       $('#c-detail').textContent = (spoed
         ? t('Spoedboeking: je feest is binnen een maand.', 'Short-notice booking: your party is within a month.')
@@ -554,6 +557,7 @@
         + t(' Reiskosten komen er nog bij.', ' Travel costs are added on top.');
     };
     [cU, cD, cC, cF].forEach(el => { el.addEventListener('input', bereken); el.addEventListener('change', bereken); });
+    herbereken = bereken;
     bereken();
 
     // "Vraag een offerte aan": neem de berekening mee naar het aanvraagformulier
@@ -1060,7 +1064,40 @@
     incl: t('Alle prijzen zijn inclusief btw.', 'All prices include VAT.'),
     excl: t('Alle prijzen zijn exclusief 21% btw.', 'All prices exclude 21% VAT.')
   };
-  if (BTW[CONFIG.btw]) $$('[data-btw]').forEach(el => { el.textContent = BTW[CONFIG.btw]; el.hidden = false; });
+  const normaal = TARIEF.uur, pers = normaal * (1 + TARIEF.fruitpers);
+  const prep = TARIEF.voorbereiding;
+  const basis = { uur: normaal, uurFp: pers, prep: normaal * prep, prepFp: pers * prep,
+    menu: TARIEF.menu, menuFp: TARIEF.menuFruitpers, km: T.km, glas: T.glas,
+    vb: (4 + prep) * normaal + TARIEF.menu, vbFp: (4 + prep) * pers + TARIEF.menuFruitpers };
+  let vorigeKor;
+  function toonTarieven() {
+    const kor = onderKor();
+    if (vorigeKor === kor) return;
+    vorigeKor = kor;
+    $$('[data-t]').forEach(el => {
+      const bedrag = el.dataset.voorbeeld
+        ? (+el.dataset.voorbeeld + prep) * normaal + TARIEF.menu
+        : basis[el.dataset.t];
+      if (Number.isFinite(bedrag)) el.textContent = dienst(bedrag);
+    });
+    $$('[data-btw]').forEach(el => {
+      el.textContent = kor ? BTW.kor : t('Inclusief 21% btw. Vanaf 1 januari 2027 reken ik geen btw (KOR).',
+        'Includes 21% VAT. From 1 January 2027 I charge no VAT (KOR).');
+      el.hidden = false;
+    });
+    $$('[data-btw-kort]').forEach(el => {
+      el.textContent = kor ? t('geen btw (KOR)', 'no VAT (KOR)') : t('incl. 21% btw','incl. 21% VAT');
+    });
+    herbereken();
+    if (!kor) setTimeout(toonOpTijd, Math.min(2147483647, Math.max(1, overgang - Date.now())));
+  }
+  function toonOpTijd() {
+    if (onderKor()) toonTarieven();
+    else setTimeout(toonOpTijd, Math.min(2147483647, Math.max(1, overgang - Date.now())));
+  }
+  toonTarieven();
+  addEventListener('pageshow', toonTarieven);
+  document.addEventListener('visibilitychange', toonTarieven);
 
   // Seizoensregels (data-tot="JJJJ-MM-DD") zijn zichtbaar tot en met die dag
   const vandaag = new Date().toLocaleDateString('sv');
