@@ -144,6 +144,9 @@
   // ?ref=nfc of ?ref=qr in een link telt als bron, zo zie je hoeveel mensen via je NFC-tag of QR-code komen.
   const gcCode = (CONFIG.goatcounter || '').trim();
   const gcWacht = [];
+  const uitgesteld = new Set();
+  const klikSleutel = 'beck-pending-clicks';
+  const klikNamen = new Set(['gooi-offerte','gooi-prijs','hero-prijs','hero-lijst','lijst-offerte','prijs-offerte']);
   let bron = params.get('ref') || '';
   // De campagnecode (bijv. ?ref=li-kerstborrel-26) blijft dit bezoek bewaard, zodat een aanvraag aan de post gekoppeld wordt.
   const campagne = (() => {
@@ -155,7 +158,11 @@
     if (!gcCode || location.hostname === 'localhost') return;
     const data = { path: pad, title: titel, event };
     if (bron && !event) { data.referrer = bron; bron = ''; }
-    const stuur = () => window.goatcounter.count(data);
+    const stuur = () => {
+      if (event && klikNamen.has(pad) && !uitgesteld.delete(data)) return;
+      window.goatcounter.count(data);
+    };
+    if (event && klikNamen.has(pad)) uitgesteld.add(data);
     if (window.goatcounter && window.goatcounter.count) stuur(); else gcWacht.push(stuur);
   }
   const meet = naam => {
@@ -166,9 +173,33 @@
     if (link) meet(link.dataset.meet);
   });
   const offerte = $('#boek-form');
-  if (offerte) offerte.addEventListener('input', () => meet('aanvraag-start'), { once: true });
+  if (offerte) {
+    let gestart = false;
+    offerte.addEventListener('input', e => {
+      if (gestart || !e.isTrusted) return;
+      gestart = true;
+      meet('aanvraag-start');
+    });
+    offerte.addEventListener('reset', () => { gestart = false; });
+  }
   $$('a[href="/?via=gooi#boeken"]').forEach(a => a.dataset.meet = 'gooi-offerte');
   if (gcCode && location.hostname !== 'localhost') {
+    // Bewaar uitsluitend nog niet verstuurde kliknamen tot de volgende pagina in dit tabblad.
+    addEventListener('pagehide', () => {
+      if (!uitgesteld.size) return;
+      try {
+        sessionStorage.setItem(klikSleutel, JSON.stringify({
+          tijd: Date.now(), namen: Array.from(uitgesteld, d => d.path)
+        }));
+        uitgesteld.clear();
+      } catch { /* opslag geblokkeerd */ }
+    });
+    try {
+      const vorig = JSON.parse(sessionStorage.getItem(klikSleutel) || 'null');
+      sessionStorage.removeItem(klikSleutel);
+      if (vorig && Date.now() - vorig.tijd < 60000 && Array.isArray(vorig.namen))
+        vorig.namen.filter(naam => klikNamen.has(naam)).forEach(meet);
+    } catch { /* geen toegang tot tijdelijke opslag */ }
     window.goatcounter = { no_onload: true };
     const sc = document.createElement('script');
     sc.async = true; sc.src = '/assets/vendor/goatcounter/count.js';  // zelf gehost: geen script van derden op de site
@@ -455,9 +486,16 @@
     ].join('\n');
     return { g, soorten, uren, pak, cent, tekst };
   }
-  $('[data-t="inkoop"]').forEach(el => {
-    if (Number.isFinite(T.inkoop) && T.inkoop >= 0) el.textContent = euro(T.inkoop);
-  });
+  const inkoopVelden = $$('[data-t="inkoop"]');
+  if (inkoopVelden.length) {
+    const toonPrijs = prijs => {
+      if (Number.isFinite(prijs) && prijs >= 0)
+        inkoopVelden.forEach(el => { el.textContent = euro(prijs); });
+    };
+    toonPrijs(T.inkoop);
+    fetch('/tarieven.json').then(r => r.ok ? r.json() : {})
+      .then(tarieven => toonPrijs(tarieven.inkoop)).catch(() => {});
+  }
   let gekozenLijst = null;
   function toonLijstBijFormulier(lijst) {
     if (!boekForm) return;
@@ -815,8 +853,8 @@
       const score = $('#review-score');
       const eigenSterren = eigen.map(r => +r.sterren).filter(n => n >= 1 && n <= 5);
       const n = eigenSterren.length, gemEigen = n && eigenSterren.reduce((a,b) => a+b,0)/n;
-      const actueel = Date.now() - Date.parse(google.bijgewerkt);
-      const geldig = actueel >= 0 && actueel < 31*86400000 && Number.isInteger(google.aantal)
+      // bijgewerkt is de laatste wijziging, geen controle- of vervaldatum.
+      const geldig = Number.isInteger(google.aantal)
         && google.aantal > 0 && google.score >= 1 && google.score <= 5;
       const fmt = x => Number(x).toLocaleString(LOCALE,{minimumFractionDigits:1, maximumFractionDigits:1});
       score.innerHTML = n ? '<span class="review-score__label">'+t('Op mijn site','On my site')+
