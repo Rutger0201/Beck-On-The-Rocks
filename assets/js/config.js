@@ -9,8 +9,9 @@ window.BECK_CONFIG = {
   kvk: '42212414',
   // Btw-regel bij de tarieven: 'excl' (prijzen excl. btw), 'incl' (prijzen incl. btw), 'kor' (geen btw) of leeg (geen regel)
   btw: 'excl',
+  korVanaf: '2027-01-01T00:00:00+01:00',
   // Regel bij de offerteknop op de home. Noem alleen beschikbaarheid die klopt. Leeg ('') = geen regel.
-  beschikbaar: { nl: 'Plan je kerstborrel? Vraag nu je datum aan.', en: 'Planning Christmas drinks? Request your date now.' },
+  beschikbaar: { nl: '', en: '' },
   // EmailJS (emailjs.com): automatische bevestigingsmail aan de klant na een aanvraag.
   // Vul alle drie in om hem aan te zetten; templateEn is optioneel (anders krijgen Engelse aanvragen de Nederlandse mail).
   google: { review: 'https://g.page/r/CdSRBk_6B5glEBI/review', profiel: 'https://share.google/5NtGs8DnNmRXnJkvh' },  // reviewknoppen op de site en het visitekaartje
