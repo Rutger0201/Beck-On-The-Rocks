@@ -124,12 +124,19 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const vandaagIso = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const euro = n => '€ ' + n.toLocaleString(LOCALE, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-  // Spoed = binnen een maand vanaf vandaag. Een datum in het verleden telt niet mee.
-  const isSpoed = datum => {
-    if (!datum || datum < vandaagIso()) return false;
-    const grens = new Date(); grens.setHours(0, 0, 0, 0); grens.setMonth(grens.getMonth() + 1);
-    return new Date(datum + 'T00:00') < grens;
+  const maandNa = iso => {
+    const [y, m, d] = iso.split('-').map(Number);
+    const eind = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m, Math.min(d, eind))).toISOString().slice(0, 10);
   };
+  const isSpoed = datum => {
+    const nu = vandaagIso();
+    return !!datum && datum >= nu && datum < maandNa(nu);
+  };
+  $$('[data-voorbeeld]').forEach(el => {
+    const uren = Number(el.dataset.voorbeeld);
+    el.textContent = euro((uren + TARIEF.voorbereiding) * TARIEF.uur + TARIEF.menu);
+  });
   const params = new URLSearchParams(location.search);
 
   /* ================= Statistieken (GoatCounter, zonder cookies) ================= */
@@ -447,7 +454,7 @@
       $('#c-detail').textContent = (spoed
         ? t('Spoedboeking: je feest is binnen een maand.', 'Short-notice booking: your party is within a month.')
         : verleden ? t('Deze datum ligt in het verleden.', 'This date is in the past.')
-        : cD.value ? t('Normaal tarief: meer dan een maand vooruit geboekt.', 'Standard rate: booked more than a month ahead.')
+        : cD.value ? t('Normaal tarief vanaf één maand vooruit.', 'Standard rate for bookings at least one month ahead.')
           : t('Vul een datum in om te zien of er spoedtoeslag geldt.', 'Enter a date to see whether a short-notice surcharge applies.'))
         + t(' Reiskosten komen er nog bij.', ' Travel costs are added on top.');
     };
@@ -867,7 +874,7 @@
   // KvK-nummer en btw-regel: invullen in assets/js/config.js, dan verschijnen ze vanzelf
   if (CONFIG.kvk) $$('[data-kvk]').forEach(el => { el.querySelector('span').textContent = CONFIG.kvk; el.hidden = false; });
   const BTW = {
-    kor: t('Ik val onder de kleineondernemersregeling (KOR): je betaalt geen btw.', 'I use the Dutch small business scheme (KOR): no VAT is charged.'),
+    kor: t('Ik val onder de kleineondernemersregeling (KOR). Je betaalt geen btw.', 'I use the Dutch small business scheme (KOR). I do not charge VAT.'),
     incl: t('Alle prijzen zijn inclusief btw.', 'All prices include VAT.'),
     excl: t('Alle prijzen zijn exclusief 21% btw.', 'All prices exclude 21% VAT.')
   };

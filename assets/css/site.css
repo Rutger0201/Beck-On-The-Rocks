@@ -787,6 +787,29 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; }
 }
+/* Na alle schermregels, vóór de printregels. */
+#home.page--in, #home .hero__copy > *, #home .hero__foto img { animation: none; }
+.hero-prijs { margin: 0; font-size: 1rem; line-height: 1.4; }
+.hero-prijs [data-t] { color: var(--accent); white-space: nowrap; }
+.hero-rec { margin-top: .25rem; }
+#home .hero__cta { gap: .35rem; margin-top: .5rem; }
+#home .hero .lead { margin-top: 1rem; }
+.voorbeelden { margin-top: 2rem; }
+@media (max-width: 820px) {
+  :root { --fs-xs: max(.875rem,14px); }
+  .footer nav a, .route__go, .tekstlink { min-height: 44px; display: inline-flex; align-items: center; font-size: max(.875rem,14px); }
+  .footer nav { grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
+  #home .hero { padding-top: calc(var(--nav-h) + 10px); }
+  #home .hero__art { grid-column: 1 / -1; grid-row: 1; margin: 0 0 .75rem; }
+  #home .hero__foto { aspect-ratio: auto; height: clamp(92px, 18svh, 196px); }
+  #home .hero__foto img { object-position: 50% 32%; }
+  #home .hero__klein, #home .hero__onderschrift { display: none; }
+  #home .hero h1 { font-size: clamp(1.95rem, 8.5vw, 3.2rem); margin: .15em 0; }
+  #home .hero .eyebrow { margin: 0; letter-spacing: .06em; }
+  #home .hero :is(.eyebrow,.btn,.tekstlink,.hero-prijs), .voorbeelden, .calc__result small { font-size: max(.875rem,14px); }
+  #home .hero .tekstlink { display: inline-flex; align-items: center; min-height: 44px; }
+  #home .hero .btn { white-space: normal; line-height: 1.25; min-height: 48px; }
+}
 @media print {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   /* Op papier geen vaste balk, zwevende knoppen of grote foto's; donker thema drukt af als licht */
