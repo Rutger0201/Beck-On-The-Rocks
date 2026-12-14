@@ -449,7 +449,7 @@
       body: JSON.stringify({ access_key: WEB3FORMS_SLEUTEL, botcheck: false, ...json })
     });
     const antwoord = await res.json().catch(() => ({}));
-    if (!res.ok || antwoord.success === false) throw new Error(antwoord.message || 'Versturen mislukt');
+    if (!res.ok || antwoord.success !== true) throw new Error(antwoord.message || 'Versturen mislukt');
   }
 
   /* ================= Prijscalculator ================= */
@@ -957,6 +957,7 @@
     const note = $('#form-note'), noteHtml = note.innerHTML;
     boekForm.addEventListener('submit', async e => {
       e.preventDefault();
+      if (boekForm.hidden || $('#form-knop').disabled) return;
       note.classList.remove('is-fout');
       if (!valideer(boekForm)) {
         note.textContent = t('Controleer de gemarkeerde velden. Wat je al hebt ingevuld blijft staan.', 'Please check the highlighted fields. Everything you entered is kept.');
@@ -998,13 +999,18 @@
       await wachtMinimaal();
       try {
         await verstuur({ subject: onderwerp, from_name: 'Beck on the Rocks · website', replyto: d.email, ...velden, 'Offerte klaarzetten': offerteLink(velden) });
+        meet('aanvraag-verstuurd');
+        if (campagne) meet('aanvraag-via/' + campagne);
+        // Alleen na expliciete acceptatie door Web3Forms. Geen formuliergegevens doorgeven.
+        try {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'generate_lead' });
+        } catch { /* Een meetfout mag geen tweede verzending uitlokken. */ }
         toonBedankt(velden);
         telVerzonden();
-        meet('aanvraag-verstuurd');
         if (gekozenLijst) meet('aanvraag-met-lijst');
         if (d.inkopen === 'service') meet('aanvraag-inkoop');
         if (params.get('via') === 'gooi') meet('aanvraag-gooi');
-        if (campagne) telBezoek('aanvraag-via/' + campagne, 'Aanvraag via ' + campagne, true);
         // Bevestiging naar de klant; mislukt dat, dan merkt de klant niets (jouw mail is al binnen)
         if (bevestigingAan) {
           const gelukt = await stuurBevestiging(d);
