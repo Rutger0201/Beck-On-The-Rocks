@@ -454,13 +454,13 @@
 
   /* ================= Prijscalculator ================= */
   const boekForm = $('#boek-form');
-  // Na overname uit de calculator: bovenin het formulier melden wat er al staat (die velden zitten in 'Meer details')
+  // Na overname uit de calculator: bovenin het formulier melden wat er al staat (uren staat bovenaan, cocktails in 'Meer details')
   const formKop = boekForm && $('.form__note--links', boekForm), formKopHtml = formKop ? formKop.innerHTML : '';
   let cocktailsZelf = false; // het aantal cocktails is zelf gekozen (in het formulier of via de calculator)
   const meldOvername = metDatum => {
     if (formKop) formKop.textContent = metDatum
-      ? t('Je uren, cocktails en datum uit de calculator staan al ingevuld. Vul nog je naam, e-mail en het type feest aan.', 'Your hours, cocktails and date from the calculator are already filled in. Just add your name, email and the type of event.')
-      : t('Je uren en cocktails uit de calculator staan al ingevuld. Vul nog je naam, e-mail, de datum en het type feest aan.', 'Your hours and cocktails from the calculator are already filled in. Just add your name, email, the date and the type of event.');
+      ? t('Je uren, cocktails en datum uit de calculator staan al ingevuld. Vul nog je naam, e-mail, de begintijd en het type feest aan.', 'Your hours, cocktails and date from the calculator are already filled in. Just add your name, email, the start time and the type of event.')
+      : t('Je uren en cocktails uit de calculator staan al ingevuld. Vul nog je naam, e-mail, de datum, de begintijd en het type feest aan.', 'Your hours and cocktails from the calculator are already filled in. Just add your name, email, the date, the start time and the type of event.');
   };
   const producten = [
     ['Beefeater London Dry 70 cl', 2199, 'https://www.gall.nl/beefeater-london-dry-70cl-770299.html'],

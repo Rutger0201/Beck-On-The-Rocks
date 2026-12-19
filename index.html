@@ -427,6 +427,10 @@
           <label>Locatie (plaats)<input name="locatie" autocomplete="address-level2" placeholder="bijv. Utrecht"></label>
           <label>Aantal gasten (ongeveer)<input name="gasten" type="number" min="1" inputmode="numeric" placeholder="bijv. 60" data-fout="Vul een aantal vanaf 1 in."></label>
         </div>
+        <div class="form__row">
+          <label>Begintijd <span class="verplicht" aria-hidden="true">*</span><input name="begintijd" required type="time" data-fout="Vul de begintijd volledig in."></label>
+          <label>Aantal uur achter de bar <span class="verplicht" aria-hidden="true">*</span><input name="uren" required type="number" min="1" max="24" step="0.5" inputmode="decimal" placeholder="bijv. 4" data-fout="Vul 1 tot 24 uur in."></label>
+        </div>
         <label>Hoe wil je de boodschappen regelen? (optioneel)
           <select name="inkopen"><option value="">Nog even overleggen</option>
             <option value="zelf">Ik koop zelf in</option>
@@ -442,10 +446,6 @@
             <div class="form__row">
               <label>Bedrijf of organisatie<input name="bedrijf" autocomplete="organization" placeholder="Bij een zakelijk evenement"></label>
               <label>Telefoon<input name="telefoon" type="tel" autocomplete="tel" placeholder="Handig voor snel overleg"></label>
-            </div>
-            <div class="form__row">
-              <label>Begintijd<input name="begintijd" type="time" data-fout="Vul de begintijd volledig in."></label>
-              <label>Aantal uur achter de bar<input name="uren" type="number" min="1" max="24" step="0.5" inputmode="decimal" placeholder="bijv. 4" data-fout="Vul 1 tot 24 uur in."></label>
             </div>
             <label>Cocktails op de kaart
               <select name="cocktails"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
