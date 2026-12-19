@@ -508,7 +508,7 @@
     if (!lijst) return;
     const f = boekForm.elements;
     f.gasten.value = lijst.g;
-    f.uren.value = lijst.uren;
+    f.uren.value = lijst.uren; f.uren.dispatchEvent(new Event('input')); // oude foutmelding weghalen
     f.cocktails.value = lijst.soorten;
     cocktailsZelf = true;
     const meer = $('.form__meer', boekForm);
@@ -574,7 +574,7 @@
         return;
       }
       const f = boekForm.elements;
-      f.uren.value = cU.value;
+      f.uren.value = cU.value; f.uren.dispatchEvent(new Event('input')); // oude foutmelding weghalen
       f.cocktails.value = cC.value; cocktailsZelf = true;
       f.fruitpers.checked = cF.checked;
       if (cD.value) f.datum.value = cD.value;
