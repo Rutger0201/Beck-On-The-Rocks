@@ -828,6 +828,10 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
               linear-gradient(0deg, var(--bg) 0, var(--bg) 6%, transparent 26%),
               radial-gradient(ellipse at 60% 45%, transparent 55%, rgba(0,0,0,.35) 100%); }
 .hero--film .hero__copy { grid-column: 1 / span 6; }
+@media (min-width: 821px) {
+  /* Feitenregel loopt door tot onder de video: eigen donkere ondergrond, zodat de tekst leesbaar blijft */
+  .hero--film .feiten { position: relative; z-index: 1; background: linear-gradient(90deg, transparent 0, transparent 45%, color-mix(in srgb, var(--bg) 82%, transparent) 62%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+}
 .film-knop { position: absolute; right: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(250,247,242,.45); background: rgba(15,13,11,.45); color: var(--papier); cursor: pointer; display: grid; place-items: center; transition: background .3s, border-color .3s; }
 .film-knop:hover, .film-knop:focus-visible { background: rgba(15,13,11,.75); border-color: var(--papier); }
 .film-knop span { width: 12px; height: 14px; border-inline: 4px solid currentColor; }

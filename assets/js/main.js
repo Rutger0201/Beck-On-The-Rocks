@@ -929,14 +929,16 @@
   const kaart = [];
   const kaartBalk = $('#mijn-kaart');
   let kaartZin = ''; // wat de kaart zelf in het bericht heeft gezet
+  let kaartAantal = 0; // aantal cocktails dat de kaart het laatst in het formulier zette
   const naamVan = naam => { const c = COCKTAILS.find(x => x.naam === naam); return c ? c.titel || c.naam : naam; };
   function toonKaart() {
     const n = kaart.length, namen = kaart.map(naamVan).join(', ');
-    $$('.kaart-knop').forEach(b => {
+    // Knoppen bij de cocktails en bij de quiz-uitslag
+    $$('button[data-naam]').forEach(b => {
       const op = kaart.includes(b.dataset.naam);
       b.setAttribute('aria-pressed', op);
-      b.textContent = op ? t('✓ Op mijn kaart', '✓ On my menu') : t('+ Zet op mijn kaart', '+ Add to my menu');
       b.disabled = !op && n >= 5;
+      b.textContent = op ? t('✓ Op mijn kaart', '✓ On my menu') : b.disabled ? t('Kaart is vol (max. 5)', 'Menu is full (max. 5)') : t('+ Zet op mijn kaart', '+ Add to my menu');
       const label = b.closest('details') && $('.menu-item__op', b.closest('details'));
       if (label) label.hidden = !op;
     });
@@ -948,7 +950,11 @@
     if (!boekForm) return;
     const f = boekForm.elements, info = $('#kaart-samenvatting');
     if (info) { info.hidden = !n; $('span', info).textContent = n ? t(`Op je kaart: ${namen}.`, `On your menu: ${namen}.`) : ''; }
-    if (n) { f.cocktails.value = String(n); cocktailsZelf = true; }
+    // Aantal cocktails volgt de kaart; kaart weer leeg = terug naar de standaard. Via 'input', zodat een voorbeeldlijst vervalt.
+    const aantal = n ? String(n) : kaartAantal ? [...f.cocktails.options].find(o => o.defaultSelected).value : null;
+    if (aantal && f.cocktails.value !== aantal) { f.cocktails.value = aantal; f.cocktails.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (n) cocktailsZelf = true; else if (kaartAantal) cocktailsZelf = false;
+    kaartAantal = n;
     // De keuze gaat als zin in het bericht mee, zo leest de offertegenerator hem gewoon in
     const zin = n ? t(`Graag op de kaart: ${namen}.`, `On my menu please: ${namen}.`) : '';
     const b = f.bericht;
@@ -1015,13 +1021,11 @@
       if (f.get('q2') === 'strand' && f.get('q3') === 'ja' && f.get('q1') === 'zoet') naam = 'Piña Colada';
       const c = COCKTAILS.find(x => x.naam === naam);
       res.innerHTML = `<p class="eyebrow">${t('Jouw match', 'Your match')}</p><h3>${c.titel || c.naam}</h3><p>${SFEER[f.get('q2')]} ${c.tekst.charAt(0).toLowerCase() + c.tekst.slice(1)}</p>`
-        + `<button type="button" class="btn btn--small">${t('Zet hem op mijn kaart', 'Add it to my menu')}</button>`;
+        + `<button type="button" class="btn btn--small" data-naam="${c.naam}" aria-pressed="false"></button>`;
       res.hidden = false; res.focus();
-      // De uitslag gaat op "mijn kaart" en zo mee naar het aanvraagformulier
-      const knop = $('button', res);
-      const zetKnop = () => { if (kaart.includes(c.naam)) { knop.textContent = t('✓ Op mijn kaart', '✓ On my menu'); knop.disabled = true; } };
-      zetKnop();
-      knop.addEventListener('click', () => { wisselKaart(c.naam, true); zetKnop(); });
+      // De uitslag gaat op "mijn kaart" en zo mee naar het aanvraagformulier (tekst en status zet toonKaart)
+      $('button', res).addEventListener('click', () => wisselKaart(c.naam));
+      toonKaart();
     });
   }
 
@@ -1104,7 +1108,7 @@
         if (urenAnders) f.uren.focus();
       });
       f.uren.addEventListener('input', syncUren);
-      boekForm.addEventListener('reset', () => setTimeout(() => { soortAnders = urenAnders = false; syncSoort(); syncUren(); kaart.length = 0; kaartZin = ''; toonKaart(); }));
+      boekForm.addEventListener('reset', () => setTimeout(() => { soortAnders = urenAnders = false; syncSoort(); syncUren(); kaart.length = 0; kaartZin = ''; kaartAantal = 0; toonKaart(); }));
       syncSoort(); syncUren();
     }
 
