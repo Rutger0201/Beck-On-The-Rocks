@@ -388,11 +388,14 @@
       <section class="menu-groep menu-groep--${cat}" data-cat="${cat}" aria-labelledby="groep-${cat}">
         <h3 class="menu-groep__titel" id="groep-${cat}">${GROEP[cat]}</h3>
         <ul class="menu-lijst">${COCKTAILS.filter(c => c.cat === cat).map(c => `
-          <li class="menu-item" data-c="${c.c1}">
-            <h4>${c.titel || c.naam}</h4>
-            <p>${c.tekst}</p>
-            <p class="menu-item__ing">${c.ing.join(' · ')}</p>
-          </li>`).join('')}
+          <li class="menu-item menu-item--klap" data-c="${c.c1}"><details>
+            <summary><h4>${c.titel || c.naam}</h4><span class="menu-item__op" hidden>✓ ${t('Op je kaart', 'On your menu')}</span></summary>
+            <div class="menu-item__meer">
+              <p>${c.tekst}</p>
+              <p class="menu-item__ing">${c.ing.join(' · ')}</p>
+              <button type="button" class="kaart-knop" data-naam="${c.naam}" aria-pressed="false">${t('+ Zet op mijn kaart', '+ Add to my menu')}</button>
+            </div>
+          </details></li>`).join('')}
         </ul>
       </section>`).join('');
     // Kleur van de stip via CSSOM: de CSP staat geen style-attributen toe
@@ -413,7 +416,9 @@
     if (tekst && !melding) {
       melding = document.createElement('span');
       melding.className = 'veldfout'; melding.id = el.id + '-fout';
-      (el.type === 'checkbox' ? el.closest('label') : el).insertAdjacentElement(el.type === 'checkbox' ? 'beforeend' : 'afterend', melding);
+      const groep = el.dataset.foutBij && document.getElementById(el.dataset.foutBij);
+      if (groep) groep.append(melding);
+      else (el.type === 'checkbox' ? el.closest('label') : el).insertAdjacentElement(el.type === 'checkbox' ? 'beforeend' : 'afterend', melding);
       el.setAttribute('aria-describedby', [el.getAttribute('aria-describedby'), melding.id].filter(Boolean).join(' '));
     }
     if (melding) melding.textContent = tekst;
@@ -425,13 +430,14 @@
   function valideer(form) {
     let eerste = null;
     // Verplichte velden, plus optionele velden die wel zijn ingevuld (bijv. gasten 0 of 40 uur)
-    $$('input, select, textarea', form).filter(el => el.required || (el.type !== 'checkbox' && (el.value.trim() || el.validity.badInput))).forEach(el => {
+    $$('input, select, textarea', form).filter(el => el.required || (el.type !== 'checkbox' && el.type !== 'radio' && (el.value.trim() || el.validity.badInput))).forEach(el => {
       const ok = isGeldig(el);
       zetFout(el, ok ? '' : foutTekst(el));
       if (!ok && el.closest('details')) el.closest('details').open = true; // fout in 'Meer details': blok openklappen
       if (!ok && !eerste) eerste = el;
     });
-    if (eerste) eerste.focus();
+    // Verborgen veld achter keuzeknoppen: focus op de eerste knop van die groep
+    if (eerste) (eerste.closest('[hidden]') && eerste.dataset.foutBij ? $(`#${eerste.dataset.foutBij} input`) || eerste : eerste).focus();
     return !eerste;
   }
   function liveControle(form) {
@@ -919,6 +925,73 @@
     }
   }
 
+  /* ================= Mijn kaart: cocktails kiezen en meenemen naar de aanvraag ================= */
+  const kaart = [];
+  const kaartBalk = $('#mijn-kaart');
+  let kaartZin = ''; // wat de kaart zelf in het bericht heeft gezet
+  const naamVan = naam => { const c = COCKTAILS.find(x => x.naam === naam); return c ? c.titel || c.naam : naam; };
+  function toonKaart() {
+    const n = kaart.length, namen = kaart.map(naamVan).join(', ');
+    $$('.kaart-knop').forEach(b => {
+      const op = kaart.includes(b.dataset.naam);
+      b.setAttribute('aria-pressed', op);
+      b.textContent = op ? t('✓ Op mijn kaart', '✓ On my menu') : t('+ Zet op mijn kaart', '+ Add to my menu');
+      b.disabled = !op && n >= 5;
+      const label = b.closest('details') && $('.menu-item__op', b.closest('details'));
+      if (label) label.hidden = !op;
+    });
+    if (kaartBalk) {
+      kaartBalk.hidden = !n;
+      $('#mk-namen').textContent = n ? `${namen} (${n}${n >= 5 ? t(', maximaal', ', maximum') : ''})` : '';
+    }
+    if (fabRedenen) { if (n && location.hash === '#cocktails') fabRedenen.add('kaart'); else fabRedenen.delete('kaart'); zetFab(); }
+    if (!boekForm) return;
+    const f = boekForm.elements, info = $('#kaart-samenvatting');
+    if (info) { info.hidden = !n; $('span', info).textContent = n ? t(`Op je kaart: ${namen}.`, `On your menu: ${namen}.`) : ''; }
+    if (n) { f.cocktails.value = String(n); cocktailsZelf = true; }
+    // De keuze gaat als zin in het bericht mee, zo leest de offertegenerator hem gewoon in
+    const zin = n ? t(`Graag op de kaart: ${namen}.`, `On my menu please: ${namen}.`) : '';
+    const b = f.bericht;
+    if (kaartZin && b.value.startsWith(kaartZin)) b.value = (zin + b.value.slice(kaartZin.length)).replace(/^\n/, '');
+    else if (zin) b.value = b.value ? `${zin}\n${b.value}` : zin;
+    kaartZin = zin;
+  }
+  function wisselKaart(naam, aan = !kaart.includes(naam)) {
+    const i = kaart.indexOf(naam);
+    if (aan && i < 0 && kaart.length < 5) { kaart.push(naam); meet('kaart-erop'); }
+    if (!aan && i >= 0) kaart.splice(i, 1);
+    toonKaart();
+  }
+  if (grid) grid.addEventListener('click', e => { const b = e.target.closest('.kaart-knop'); if (b) wisselKaart(b.dataset.naam); });
+  document.addEventListener('beck:pagina', toonKaart);
+  if (kaartBalk) $('#mk-offerte').addEventListener('click', () => meet('kaart-offerte'));
+
+  /* ================= Prijsvenster: klik op "vanaf €300" in de hero ================= */
+  const venster = $('#prijsvenster');
+  if (venster && typeof venster.showModal === 'function') {
+    const pvUren = () => +(($('input[name="pv-uren"]:checked', venster) || {}).value || 4);
+    const pvReken = () => {
+      const u = pvUren();
+      const regels = [
+        [t(`${u} uur achter de bar × ${dienst(TARIEF.uur)}`, `${u} hours behind the bar × ${dienst(TARIEF.uur)}`), u * TARIEF.uur],
+        [t(`Voorbereiding (${TARIEF.voorbereiding} uur, altijd)`, `Preparation (${TARIEF.voorbereiding} hour, always)`), TARIEF.voorbereiding * TARIEF.uur],
+        [t('Cocktailkaart (3 cocktails) & materialen', 'Cocktail menu (3 cocktails) & equipment'), TARIEF.menu]
+      ];
+      $('#pv-regels').innerHTML = regels.map(([l, b]) => `<li><span>${l}</span><b>${dienst(b)}</b></li>`).join('');
+      $('#pv-totaal').textContent = dienst(regels.reduce((som, r) => som + r[1], 0));
+    };
+    venster.addEventListener('change', pvReken);
+    $$('[data-prijsvenster]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); pvReken(); venster.showModal(); }));
+    // Klik naast het venster of op een link erin: venster dicht
+    venster.addEventListener('click', e => { if (e.target === venster || e.target.closest('a')) venster.close(); });
+    $('#pv-offerte').addEventListener('click', () => {
+      meet('prijsvenster-offerte');
+      if (!boekForm) return;
+      boekForm.elements.uren.value = pvUren();
+      boekForm.elements.uren.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
+
   /* ================= Quiz ================= */
   const quiz = $('#quiz-form');
   if (quiz) {
@@ -929,7 +1002,6 @@
     const SFEER = EN
       ? { strand: 'With your toes in the sand:', lounge: 'Sunk deep into a jazz lounge:', feest: 'Between two dances:' }
       : { strand: 'Met je tenen in het zand,', lounge: 'Lekker weggezakt bij de jazz,', feest: 'Tussen twee dansjes door,' };
-    let quizZin = ''; // wat de quiz zelf in het bericht heeft gezet
     quiz.addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(quiz);
@@ -943,13 +1015,13 @@
       if (f.get('q2') === 'strand' && f.get('q3') === 'ja' && f.get('q1') === 'zoet') naam = 'Piña Colada';
       const c = COCKTAILS.find(x => x.naam === naam);
       res.innerHTML = `<p class="eyebrow">${t('Jouw match', 'Your match')}</p><h3>${c.titel || c.naam}</h3><p>${SFEER[f.get('q2')]} ${c.tekst.charAt(0).toLowerCase() + c.tekst.slice(1)}</p>`
-        + `<a class="btn btn--small" href="#boeken">${t('Zet hem op jouw kaart', 'Put it on your menu')}</a>`;
+        + `<button type="button" class="btn btn--small">${t('Zet hem op mijn kaart', 'Add it to my menu')}</button>`;
       res.hidden = false; res.focus();
-      // De uitslag gaat mee naar het aanvraagformulier, als daar nog geen bericht staat
-      $('a', res).addEventListener('click', () => {
-        const b = boekForm && boekForm.elements.bericht;
-        if (b && (!b.value || b.value === quizZin)) b.value = quizZin = t(`Graag de ${c.titel || c.naam} op de kaart.`, `I'd like the ${c.titel || c.naam} on the menu.`);
-      });
+      // De uitslag gaat op "mijn kaart" en zo mee naar het aanvraagformulier
+      const knop = $('button', res);
+      const zetKnop = () => { if (kaart.includes(c.naam)) { knop.textContent = t('✓ Op mijn kaart', '✓ On my menu'); knop.disabled = true; } };
+      zetKnop();
+      knop.addEventListener('click', () => { wisselKaart(c.naam, true); zetKnop(); });
     });
   }
 
@@ -988,6 +1060,52 @@
         const l = rekenLijst(raw.split('-').map(Number), +f.uren.value);
         if (l) toonLijstBijFormulier(l);
       }
+    }
+
+    // Keuzeknoppen: zetten het echte veld (select soort, input uren). "Anders" en "6+" tonen het veld zelf.
+    const soortKeuze = $('#soort-keuze'), urenKeuze = $('#uren-keuze');
+    if (soortKeuze && urenKeuze) {
+      const f = boekForm.elements;
+      const knoppen = fs => $$('input[type="radio"]', fs);
+      const veldVan = fs => $('[data-keuze-veld]', fs);
+      let soortAnders = false, urenAnders = false;
+      const zetGroep = (fs, waarde, anders) => {
+        const r = knoppen(fs).find(x => x.value === waarde);
+        const open = anders || (!!waarde && !r);
+        knoppen(fs).forEach(x => { x.checked = r ? x === r : open && x.value === '*'; });
+        veldVan(fs).hidden = !open;
+      };
+      const urenPrijs = $('#uren-prijs');
+      const syncSoort = () => zetGroep(soortKeuze, f.soort.value, soortAnders);
+      const syncUren = () => {
+        zetGroep(urenKeuze, f.uren.value, urenAnders);
+        const u = parseFloat(f.uren.value);
+        urenPrijs.hidden = !(u >= 1 && u <= 24);
+        if (!urenPrijs.hidden) urenPrijs.textContent = t(
+          `Indicatie: vanaf ${dienst((u + TARIEF.voorbereiding) * TARIEF.uur + TARIEF.menu)} voor ${u} uur, met voorbereiding en cocktailkaart. Reiskosten komen erbij.`,
+          `Estimate: from ${dienst((u + TARIEF.voorbereiding) * TARIEF.uur + TARIEF.menu)} for ${u} ${u === 1 ? 'hour' : 'hours'}, with preparation and cocktail menu. Travel is extra.`);
+      };
+      soortKeuze.addEventListener('change', e => {
+        if (e.target.name !== 'soort-snel') return;
+        soortAnders = e.target.value === '*';
+        if (!soortAnders) f.soort.value = e.target.value;
+        else if (knoppen(soortKeuze).some(x => x.value === f.soort.value)) f.soort.value = '';
+        syncSoort();
+        f.soort.dispatchEvent(new Event('change', { bubbles: true })); // oude foutmelding weghalen
+        if (soortAnders) f.soort.focus();
+      });
+      f.soort.addEventListener('change', e => { if (e.isTrusted) syncSoort(); });
+      urenKeuze.addEventListener('change', e => {
+        if (e.target.name !== 'uren-snel') return;
+        urenAnders = e.target.value === '*';
+        if (!urenAnders) f.uren.value = e.target.value;
+        else if (!(+f.uren.value >= 6)) f.uren.value = '6';
+        f.uren.dispatchEvent(new Event('input', { bubbles: true }));
+        if (urenAnders) f.uren.focus();
+      });
+      f.uren.addEventListener('input', syncUren);
+      boekForm.addEventListener('reset', () => setTimeout(() => { soortAnders = urenAnders = false; syncSoort(); syncUren(); kaart.length = 0; kaartZin = ''; toonKaart(); }));
+      syncSoort(); syncUren();
     }
 
     // Vaste HTML uit de pagina (met de maillink), geen invoer van de bezoeker
