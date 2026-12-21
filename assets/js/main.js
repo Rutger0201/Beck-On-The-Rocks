@@ -340,6 +340,43 @@
     $$('.reveal').forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 80}ms`; io.observe(el); });
   } else $$('.reveal').forEach(el => el.classList.add('is-visible'));
 
+  /* ================= Filmpjes (eerste scherm en filmband) ================= */
+  // Laden pas na de pagina, alleen in beeld, en niet bij "minder beweging" of databesparing: dan blijft de foto staan.
+  (() => {
+    const films = $$('video.film');
+    if (!films.length) return;
+    const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+    if (rustig || !('IntersectionObserver' in window)) return;
+    const pauzeTekst = document.documentElement.lang === 'en' ? ['Pause video', 'Play video'] : ['Pauzeer video', 'Speel video af'];
+    const start = () => {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) {
+            const groot = v.parentElement.clientWidth * (window.devicePixelRatio || 1) > 900;
+            v.src = groot ? v.dataset.groot : v.dataset.klein;
+            v.addEventListener('playing', () => v.classList.add('is-spelend'), { once: true });
+            const knop = v.closest('section').querySelector('[data-film-knop]');
+            if (knop) {
+              knop.hidden = false;
+              knop.setAttribute('aria-pressed', 'false');
+              knop.addEventListener('click', () => {
+                const pauze = !v.paused;
+                v.dataset.gepauzeerd = pauze ? '1' : '';
+                if (pauze) v.pause(); else v.play().catch(() => {});
+                knop.setAttribute('aria-pressed', String(pauze));
+                knop.setAttribute('aria-label', pauzeTekst[pauze ? 1 : 0]);
+              });
+            }
+          }
+          if (!v.dataset.gepauzeerd) v.play().catch(() => {});
+        } else if (v.src) v.pause();
+      }), { rootMargin: '200px 0px' });
+      films.forEach(v => io.observe(v));
+    };
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+  })();
+
   /* ================= Cocktailkaart (menukaart per categorie) ================= */
   const grid = $('#cocktail-grid');
   if (grid) {

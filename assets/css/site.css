@@ -817,11 +817,58 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
   #home .hero .tekstlink { display: inline-flex; align-items: center; min-height: 44px; }
   #home .hero .btn { white-space: normal; line-height: 1.25; min-height: 48px; }
 }
+/* Filmlook (kerstshoot 2026): video in het eerste scherm, filmband, warmere foto's */
+.hero--film { min-height: min(100svh, 980px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; isolation: isolate; }
+.hero__film { position: absolute; top: var(--nav-h); right: 0; bottom: 0; width: 46vw; z-index: -1; background: #0b0907; overflow: hidden; }
+.hero__film :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero__film video, .filmband__beeld video { opacity: 0; transition: opacity 1.2s var(--ease); }
+.film.is-spelend { opacity: 1; }
+.hero__film::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--bg) 0, var(--bg) 3%, color-mix(in srgb, var(--bg) 70%, transparent) 18%, color-mix(in srgb, var(--bg) 25%, transparent) 34%, transparent 52%),
+              linear-gradient(0deg, var(--bg) 0, var(--bg) 6%, transparent 26%),
+              radial-gradient(ellipse at 60% 45%, transparent 55%, rgba(0,0,0,.35) 100%); }
+.hero--film .hero__copy { grid-column: 1 / span 6; }
+.film-knop { position: absolute; right: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(250,247,242,.45); background: rgba(15,13,11,.45); color: var(--papier); cursor: pointer; display: grid; place-items: center; transition: background .3s, border-color .3s; }
+.film-knop:hover, .film-knop:focus-visible { background: rgba(15,13,11,.75); border-color: var(--papier); }
+.film-knop span { width: 12px; height: 14px; border-inline: 4px solid currentColor; }
+.film-knop[aria-pressed="true"] span { width: 0; height: 0; border: 0; border-left: 12px solid currentColor; border-block: 7px solid transparent; margin-left: 3px; }
+
+.filmband { position: relative; margin: 0; background: #0b0907; padding: clamp(18px, 3vw, 44px) 0; }
+.filmband__beeld { position: relative; aspect-ratio: 21 / 9; max-height: 82svh; margin-inline: auto; overflow: hidden; }
+.filmband__beeld :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.filmband__beeld::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0,0,0,.55) 100%), linear-gradient(0deg, rgba(11,9,7,.7) 0, transparent 40%); }
+.filmband__tekst { position: absolute; left: var(--gutter); bottom: calc(clamp(18px, 3vw, 44px) + clamp(16px, 3vw, 40px)); margin: 0; max-width: 20ch; font: italic 300 clamp(1.6rem, 3.4vw, 3rem)/1.15 var(--display); color: var(--papier); text-wrap: balance; z-index: 1; }
+.hero--film > .film-knop { top: calc(var(--nav-h) + 16px); bottom: auto; }
+.filmband .film-knop { bottom: calc(clamp(18px, 3vw, 44px) + 14px); }
+
+/* Warmere filmkleur en een rustige inzoom bij het verschijnen */
+.hero__foto img, .hero__klein img, .ikben__foto img, .portrait__img, .lp-foto img, .g img, .routes-ed__foto img { filter: saturate(.92) contrast(1.08) sepia(.08) brightness(.98); }
+.ikben__foto, .routes-ed__foto, .g { position: relative; }
+.ikben__foto::after, .routes-ed__foto::after, .g::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(0,0,0,.32) 100%); }
+.g figcaption { z-index: 2; }
+.js :is(.g, .ikben__foto, .routes-ed__foto).reveal img { transition: transform 2.8s var(--ease); }
+.js :is(.g, .ikben__foto, .routes-ed__foto).reveal:not(.is-visible) img { transform: scale(1.07); }
+.js .g.reveal.is-visible:hover img { transform: scale(1.035); transition-duration: 1.4s; }
+
+@media (max-width: 820px) {
+  .hero--film { min-height: 100svh; justify-content: flex-end; }
+  #home .hero--film { padding-top: 0; }
+  .hero__film { width: 100%; bottom: auto; height: calc(68svh - var(--nav-h)); }
+  .hero__film::after { background: linear-gradient(0deg, var(--bg) 0, var(--bg) 8%, color-mix(in srgb, var(--bg) 82%, transparent) 22%, transparent 52%), linear-gradient(180deg, rgba(0,0,0,.25) 0, transparent 18%); }
+  .hero--film .hero__inner { padding-top: 54svh; }
+  .hero--film .hero__copy { grid-column: 1 / -1; }
+    .filmband__beeld { aspect-ratio: 4 / 3; }
+  .filmband__beeld :is(img, video) { object-position: 50% 60%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js :is(.g, .ikben__foto, .routes-ed__foto).reveal:not(.is-visible) img { transform: none; }
+  .film { display: none; }
+}
 @media print {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   /* Op papier geen vaste balk, zwevende knoppen of grote foto's; donker thema drukt af als licht */
   :root { --nav-h: 0px; }
-  .nav, .fab, .skiplink, .reviews-lijst__nav, .thema-knop, .hero__foto, .hero__klein { display: none; }
+  .nav, .fab, .skiplink, .reviews-lijst__nav, .thema-knop, .hero__foto, .hero__klein, .hero__film, .filmband, .film-knop { display: none; }
   :root[data-thema="donker"], [data-thema="donker"] :is(.section--donker, .footer, .kaart, .rate__main, .calc__result), .section--donker, .footer, .kaart, .rate__main, .calc__result {
     --bg: #fff; --bg-alt: #fff; --surface: #fff; --text: var(--inkt); --muted: var(--inkt-zacht); --accent: var(--messing);
     --line: rgba(28, 26, 23, .14); --line-sterk: rgba(28, 26, 23, .7); --veld: #fff; color-scheme: light;
