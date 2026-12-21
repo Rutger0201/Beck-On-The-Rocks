@@ -932,7 +932,8 @@
   let kaartAantal = 0; // aantal cocktails dat de kaart het laatst in het formulier zette
   let voorKaart = null; // aantal cocktails (en of dat zelf gekozen was) vóór de eerste keuze op de kaart
   const naamVan = naam => { const c = COCKTAILS.find(x => x.naam === naam); return c ? c.titel || c.naam : naam; };
-  function toonKaart() {
+  // veranderd === true alleen als de kaart zelf wijzigt; bij een paginawissel alleen de weergave bijwerken
+  function toonKaart(veranderd) {
     const n = kaart.length, namen = kaart.map(naamVan).join(', ');
     // Knoppen bij de cocktails en bij de quiz-uitslag
     $$('button[data-naam]').forEach(b => {
@@ -953,6 +954,7 @@
     if (info) { info.hidden = !n; $('span', info).textContent = n ? t(`Op je kaart: ${namen}.`, `On your menu: ${namen}.`) : ''; }
     // Aantal cocktails volgt de kaart. Kaart weer leeg: terug naar wat er vóór de kaart stond,
     // tenzij de bezoeker het aantal intussen zelf heeft aangepast. Via 'input', zodat een voorbeeldlijst vervalt.
+    if (veranderd !== true) return;
     if (n && !kaartAantal) voorKaart = { waarde: f.cocktails.value, zelf: cocktailsZelf };
     let aantal = null;
     if (n) { aantal = String(n); cocktailsZelf = true; }
@@ -971,7 +973,7 @@
     const i = kaart.indexOf(naam);
     if (aan && i < 0 && kaart.length < 5) { kaart.push(naam); meet('kaart-erop'); }
     if (!aan && i >= 0) kaart.splice(i, 1);
-    toonKaart();
+    toonKaart(true);
   }
   if (grid) grid.addEventListener('click', e => { const b = e.target.closest('.kaart-knop'); if (b) wisselKaart(b.dataset.naam); });
   document.addEventListener('beck:pagina', toonKaart);
@@ -1113,7 +1115,7 @@
         if (urenAnders) f.uren.focus();
       });
       f.uren.addEventListener('input', syncUren);
-      boekForm.addEventListener('reset', () => setTimeout(() => { soortAnders = urenAnders = false; syncSoort(); syncUren(); kaart.length = 0; kaartZin = ''; kaartAantal = 0; voorKaart = null; toonKaart(); }));
+      boekForm.addEventListener('reset', () => setTimeout(() => { soortAnders = urenAnders = false; syncSoort(); syncUren(); kaart.length = 0; kaartZin = ''; kaartAantal = 0; voorKaart = null; toonKaart(true); }));
       syncSoort(); syncUren();
     }
 
