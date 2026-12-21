@@ -930,6 +930,7 @@
   const kaartBalk = $('#mijn-kaart');
   let kaartZin = ''; // wat de kaart zelf in het bericht heeft gezet
   let kaartAantal = 0; // aantal cocktails dat de kaart het laatst in het formulier zette
+  let voorKaart = null; // aantal cocktails (en of dat zelf gekozen was) vóór de eerste keuze op de kaart
   const naamVan = naam => { const c = COCKTAILS.find(x => x.naam === naam); return c ? c.titel || c.naam : naam; };
   function toonKaart() {
     const n = kaart.length, namen = kaart.map(naamVan).join(', ');
@@ -950,10 +951,14 @@
     if (!boekForm) return;
     const f = boekForm.elements, info = $('#kaart-samenvatting');
     if (info) { info.hidden = !n; $('span', info).textContent = n ? t(`Op je kaart: ${namen}.`, `On your menu: ${namen}.`) : ''; }
-    // Aantal cocktails volgt de kaart; kaart weer leeg = terug naar de standaard. Via 'input', zodat een voorbeeldlijst vervalt.
-    const aantal = n ? String(n) : kaartAantal ? [...f.cocktails.options].find(o => o.defaultSelected).value : null;
+    // Aantal cocktails volgt de kaart. Kaart weer leeg: terug naar wat er vóór de kaart stond,
+    // tenzij de bezoeker het aantal intussen zelf heeft aangepast. Via 'input', zodat een voorbeeldlijst vervalt.
+    if (n && !kaartAantal) voorKaart = { waarde: f.cocktails.value, zelf: cocktailsZelf };
+    let aantal = null;
+    if (n) { aantal = String(n); cocktailsZelf = true; }
+    else if (kaartAantal && voorKaart && f.cocktails.value === String(kaartAantal)) { aantal = voorKaart.waarde; cocktailsZelf = voorKaart.zelf; }
     if (aantal && f.cocktails.value !== aantal) { f.cocktails.value = aantal; f.cocktails.dispatchEvent(new Event('input', { bubbles: true })); }
-    if (n) cocktailsZelf = true; else if (kaartAantal) cocktailsZelf = false;
+    if (!n) voorKaart = null;
     kaartAantal = n;
     // De keuze gaat als zin in het bericht mee, zo leest de offertegenerator hem gewoon in
     const zin = n ? t(`Graag op de kaart: ${namen}.`, `On my menu please: ${namen}.`) : '';
@@ -1108,7 +1113,7 @@
         if (urenAnders) f.uren.focus();
       });
       f.uren.addEventListener('input', syncUren);
-      boekForm.addEventListener('reset', () => setTimeout(() => { soortAnders = urenAnders = false; syncSoort(); syncUren(); kaart.length = 0; kaartZin = ''; kaartAantal = 0; toonKaart(); }));
+      boekForm.addEventListener('reset', () => setTimeout(() => { soortAnders = urenAnders = false; syncSoort(); syncUren(); kaart.length = 0; kaartZin = ''; kaartAantal = 0; voorKaart = null; toonKaart(); }));
       syncSoort(); syncUren();
     }
 
