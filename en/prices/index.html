@@ -42,7 +42,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jost-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-300-italic.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261222b">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261222c">
   <link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 </head>
@@ -104,6 +104,63 @@
       <p class="rate__uitleg reveal"><strong>Hourly rate or total price?</strong> The <span data-t="uur">€45</span> per hour applies to the hours I'm behind the bar. On top of that there's always 1 hour of preparation and the cocktail menu, plus travel costs. The fruit press and glasses are optional. The calculator below shows each line.</p>
       <p class="rate__btw" data-btw hidden></p>
 
+      <div class="calc reveal" id="calculator">
+        <div class="calc__intro">
+          <h3>What does your party cost?</h3>
+          <p>Enter the details of your party for an estimate. If you book within a month of the party, the calculator automatically adds the short-notice surcharge.</p>
+        </div>
+        <form class="calc__form">
+          <label for="c-uren">Hours behind the bar <output id="c-uren-out">4</output>
+            <input type="range" id="c-uren" min="1" max="12" step="1" value="4">
+          </label>
+          <label>Date of your party
+            <input type="date" id="c-datum">
+          </label>
+          <label>Cocktails on the menu
+            <select id="c-cocktails"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+          </label>
+          <label class="tick"><input type="checkbox" id="c-fruitpers"> With fruit press (freshly squeezed juices)</label>
+          <p class="calc__noot">I'll work out travel costs (<span data-t="km">€0.25</span> per km) and any glasses for you in the tailored quote.</p>
+          <ul class="calc__lines" id="c-lines"></ul>
+        </form>
+        <div class="calc__result" aria-live="polite">
+          <span>Estimate</span>
+          <strong id="c-totaal" data-t="calc">€ 300</strong>
+          <small id="c-detail"></small>
+          <small data-btw hidden></small>
+          <a href="/en/quote/" class="btn btn--full" id="c-cta">Quote for this party</a>
+        </div>
+      </div>
+
+      <section id="boodschappen" class="bood" aria-labelledby="bood-kop">
+        <h2 id="bood-kop">How much do I need to buy?</h2>
+        <p>Try a sample list and choose how to shop. Once you accept my quote, I’ll send you a list with brands and quantities for your event.</p>
+        <ul class="checks">
+          <li>Shop yourself. Pay shop prices and cross off anything you already have.</li>
+          <li>Order delivery. Copy the list and choose a delivery slot with the shop.</li>
+          <li>I’ll prepare your order. You pay the shop directly and pay my fixed fee in advance (<span data-t="inkoop">on request</span>).</li>
+        </ul>
+        <p>For 14 gin and tonics with 50 ml of gin each, buy one 700 ml bottle of gin, three 1 litre bottles of tonic, two limes and three kilos of ice.</p>
+        <div id="lijst-tool" hidden>
+          <p>Set your hours above. My example splits two drinks per guest across three flavours. Adjust the totals for your party. Use 0 to skip a drink. Your request will use the menu size from this list.</p>
+          <div class="bood-velden">
+            <label>Guests<input type="number" id="bg" min="1" step="1" value="30" required inputmode="numeric"></label>
+            <label>Gin &amp; tonic<input type="number" id="bt" min="0" step="1" value="20" required inputmode="numeric"></label>
+            <label>Gin mule<input type="number" id="bm" min="0" step="1" value="20" required inputmode="numeric"></label>
+            <label>Ginger &amp; lime · 0.0<input type="number" id="bz" min="0" step="1" value="20" required inputmode="numeric"></label>
+          </div>
+          <p>Each drink uses 200 g of ice. The G&T uses 50 ml gin, 150 ml tonic and ⅛ lime. The mule uses 50 ml gin, 150 ml ginger beer and ½ lime. The alcohol-free drink uses 200 ml ginger beer and ½ lime.</p>
+          <p id="lijst-info" role="status"></p>
+          <ul id="lijst-items" class="checks"></ul>
+          <p>Shop prices checked on 13 December 2026. Delivery, deposits, glassware and my services are extra. Check prices, stock and delivery for your postcode. Alcohol is for adults aged 18 and over.</p>
+          <button type="button" class="btn btn--ghost" id="kopie">Copy list</button>
+          <p id="kopie-melding" role="status"></p>
+          <textarea id="kopie-tekst" aria-label="Copy this list" rows="5" readonly hidden></textarea>
+          <a class="btn" href="/en/quote/" id="lijst-cta">Send me this list and a quote</a>
+          <p>Review your request first. I’ll send the sample list and quote myself.</p>
+        </div>
+      </section>
+
       <div class="opties">
         <article class="optie optie--gold reveal">
           <span class="optie__label">Option</span>
@@ -141,61 +198,6 @@
         <p data-btw hidden></p>
         <a class="tekstlink" href="/en/prices/#boodschappen" data-meet="prijs-lijst">Plan your shopping list</a>
       </section>
-      <div class="calc reveal" id="calculator">
-        <div class="calc__intro">
-          <h3>What does your party cost?</h3>
-          <p>Enter the details of your party for an estimate. If you book within a month of the party, the calculator automatically adds the short-notice surcharge.</p>
-        </div>
-        <form class="calc__form">
-          <label for="c-uren">Hours behind the bar <output id="c-uren-out">4</output>
-            <input type="range" id="c-uren" min="1" max="12" step="1" value="4">
-          </label>
-          <label>Date of your party
-            <input type="date" id="c-datum">
-          </label>
-          <label>Cocktails on the menu
-            <select id="c-cocktails"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
-          </label>
-          <label class="tick"><input type="checkbox" id="c-fruitpers"> With fruit press (freshly squeezed juices)</label>
-          <p class="calc__noot">I'll work out travel costs (<span data-t="km">€0.25</span> per km) and any glasses for you in the tailored quote.</p>
-          <ul class="calc__lines" id="c-lines"></ul>
-        </form>
-        <div class="calc__result" aria-live="polite">
-          <span>Estimate</span>
-          <strong id="c-totaal" data-t="calc">€ 300</strong>
-          <small id="c-detail"></small>
-          <small data-btw hidden></small>
-          <a href="/en/quote/" class="btn btn--full" id="c-cta">Quote for this party</a>
-        </div>
-      </div>
-      <section id="boodschappen" class="bood" aria-labelledby="bood-kop">
-        <h2 id="bood-kop">How much do I need to buy?</h2>
-        <p>Try a sample list and choose how to shop. Once you accept my quote, I’ll send you a list with brands and quantities for your event.</p>
-        <ul class="checks">
-          <li>Shop yourself. Pay shop prices and cross off anything you already have.</li>
-          <li>Order delivery. Copy the list and choose a delivery slot with the shop.</li>
-          <li>I’ll prepare your order. You pay the shop directly and pay my fixed fee in advance (<span data-t="inkoop">on request</span>).</li>
-        </ul>
-        <p>For 14 gin and tonics with 50 ml of gin each, buy one 700 ml bottle of gin, three 1 litre bottles of tonic, two limes and three kilos of ice.</p>
-        <div id="lijst-tool" hidden>
-          <p>Set your hours above. My example splits two drinks per guest across three flavours. Adjust the totals for your party. Use 0 to skip a drink. Your request will use the menu size from this list.</p>
-          <div class="bood-velden">
-            <label>Guests<input type="number" id="bg" min="1" step="1" value="30" required inputmode="numeric"></label>
-            <label>Gin &amp; tonic<input type="number" id="bt" min="0" step="1" value="20" required inputmode="numeric"></label>
-            <label>Gin mule<input type="number" id="bm" min="0" step="1" value="20" required inputmode="numeric"></label>
-            <label>Ginger &amp; lime · 0.0<input type="number" id="bz" min="0" step="1" value="20" required inputmode="numeric"></label>
-          </div>
-          <p>Each drink uses 200 g of ice. The G&T uses 50 ml gin, 150 ml tonic and ⅛ lime. The mule uses 50 ml gin, 150 ml ginger beer and ½ lime. The alcohol-free drink uses 200 ml ginger beer and ½ lime.</p>
-          <p id="lijst-info" role="status"></p>
-          <ul id="lijst-items" class="checks"></ul>
-          <p>Shop prices checked on 13 December 2026. Delivery, deposits, glassware and my services are extra. Check prices, stock and delivery for your postcode. Alcohol is for adults aged 18 and over.</p>
-          <button type="button" class="btn btn--ghost" id="kopie">Copy list</button>
-          <p id="kopie-melding" role="status"></p>
-          <textarea id="kopie-tekst" aria-label="Copy this list" rows="5" readonly hidden></textarea>
-          <a class="btn" href="/en/quote/" id="lijst-cta">Send me this list and a quote</a>
-          <p>Review your request first. I’ll send the sample list and quote myself.</p>
-        </div>
-      </section>
     </div>
   </section>
 
@@ -204,40 +206,40 @@
       <div class="section__head reveal">
         <h2>The terms at a glance.</h2>
       </div>
-      <div class="terms">
-        <article class="term reveal">
-          <h3>What you arrange</h3>
+      <div class="faq afspraken reveal">
+        <details class="praktisch">
+          <summary>What you arrange</summary>
           <ul>
             <li>Drinks, ice and fruit · <a class="tekstlink" href="/en/prices/#boodschappen">Shop yourself, order delivery or ask for my help</a></li>
             <li>A workspace: a sturdy table or bar, with a sink with running water nearby to rinse my equipment</li>
             <li>Glasses, or I'll arrange them for you (from <span data-t="glas">€0.50</span> per glass)</li>
           </ul>
-        </article>
-        <article class="term reveal">
-          <h3>What I bring</h3>
+        </details>
+        <details class="praktisch">
+          <summary>What I bring</summary>
           <ul>
             <li>My own bar tools: shakers, jiggers, strainers, bar spoons and more</li>
             <li>A bespoke cocktail menu: 1 to 5 cocktails, 3 by default</li>
             <li>On request, my fruit press for freshly squeezed juices</li>
             <li>Craftsmanship, hospitality and a good mood</li>
           </ul>
-        </article>
-        <article class="term reveal">
-          <h3>Booking & short notice</h3>
+        </details>
+        <details class="praktisch">
+          <summary>Booking & short notice</summary>
           <ul>
             <li>Book at least <strong>1 month</strong> before your party for the standard rate</li>
             <li>Within a month it's a short-notice booking: <strong>+<span data-t="spoed">25%</span></strong> on all costs</li>
             <li>I work anywhere in the Netherlands; travel costs <strong><span data-t="km">€0.25</span> per km</strong></li>
           </ul>
-        </article>
-        <article class="term reveal">
-          <h3>Payment & cancellation</h3>
+        </details>
+        <details class="praktisch">
+          <summary>Payment & cancellation</summary>
           <ul>
             <li><strong>No deposit for bartending</strong> required</li>
             <li>Free cancellation up to <span data-t="annuleerDagen">14</span> days before the party</li>
             <li>If you cancel within <span data-t="annuleerDagen">14</span> days, I charge <strong><span data-t="annuleer">20%</span></strong> of the agreed amount</li>
           </ul>
-        </article>
+        </details>
       </div>
     </div>
   </section>
@@ -273,6 +275,6 @@
 
 <script src="/assets/js/config.js?v=20261213c" defer></script>
 <script src="/assets/js/tarieven.js" defer></script>
-<script src="/assets/js/main.js?v=20261222b" defer></script>
+<script src="/assets/js/main.js?v=20261222c" defer></script>
 </body>
 </html>

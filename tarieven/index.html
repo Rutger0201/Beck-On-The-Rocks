@@ -77,7 +77,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jost-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261222b">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261222c">
   <link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 </head>
@@ -135,6 +135,63 @@
       <p class="rate__uitleg reveal"><strong>Uurtarief of totaalprijs?</strong> De <span data-t="uur">€45</span> per uur geldt voor de uren dat ik achter de bar sta. Daar komen altijd 1 uur voorbereiding en het cocktailmenu bij, plus reiskosten. Fruitpers en glazen zijn optioneel. In de calculator hieronder zie je per regel wat je betaalt.</p>
       <p class="rate__btw" data-btw hidden></p>
 
+      <div class="calc reveal" id="calculator">
+        <div class="calc__intro">
+          <h2>Wat kost jouw feest?</h2>
+          <p>Vul je feest in voor een indicatie. Boek je binnen een maand voor het feest, dan rekent de calculator automatisch de spoedtoeslag mee.</p>
+        </div>
+        <form class="calc__form">
+          <label for="c-uren">Aantal uur achter de bar <output id="c-uren-out">4</output>
+            <input type="range" id="c-uren" min="1" max="12" step="1" value="4">
+          </label>
+          <label>Datum van je feest
+            <input type="date" id="c-datum">
+          </label>
+          <label>Cocktails op de kaart
+            <select id="c-cocktails"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+          </label>
+          <label class="tick"><input type="checkbox" id="c-fruitpers"> Met fruitpers (vers geperste sappen)</label>
+          <p class="calc__noot">Reiskosten (<span data-t="km">€0,25</span> per km) en eventuele glazen reken ik voor je uit in de offerte op maat.</p>
+          <ul class="calc__lines" id="c-lines"></ul>
+        </form>
+        <div class="calc__result" aria-live="polite">
+          <span>Indicatie</span>
+          <strong id="c-totaal" data-t="calc">€ 300</strong>
+          <small id="c-detail"></small>
+          <small data-btw hidden></small>
+          <a href="/offerte/" class="btn btn--full" id="c-cta">Offerte voor dit feest</a>
+        </div>
+      </div>
+
+      <section id="boodschappen" class="bood" aria-labelledby="bood-kop">
+        <h2 id="bood-kop">Hoeveel moet ik in huis halen?</h2>
+        <p>Je ziet hier alvast een voorbeeld. Je kiest uit drie opties. Na je akkoord krijg je mijn lijst met merken en aantallen voor jouw feest.</p>
+        <ul class="checks">
+          <li>Zelf inkopen. Je betaalt de winkelprijs. Wat je al hebt, streep je af.</li>
+          <li>Laten bezorgen. Kopieer de lijst en kies een bezorgmoment bij de winkel.</li>
+          <li>Ik zet de bestelling voor je klaar. Je rekent bij de winkel af en betaalt mij vooraf een vaste vergoeding (<span data-t="inkoop">op aanvraag</span>).</li>
+        </ul>
+        <p>Voorbeeld voor 14 gin-tonics met 50 ml gin per glas. Je koopt één fles van 70 cl, drie literflessen tonic, twee limoenen en drie kilo ijs.</p>
+        <div id="lijst-tool" hidden>
+          <p>Kies hierboven het aantal uren. Als voorbeeld verdeel ik twee drankjes per gast over drie smaken. Pas de aantallen gerust aan voor het hele feest. Vul 0 in om een drankje weg te laten. Je lijst neemt bij de aanvraag het aantal gekozen smaken over.</p>
+          <div class="bood-velden">
+            <label>Gasten<input type="number" id="bg" min="1" step="1" value="30" required inputmode="numeric"></label>
+            <label>Gin &amp; tonic<input type="number" id="bt" min="0" step="1" value="20" required inputmode="numeric"></label>
+            <label>Gin mule<input type="number" id="bm" min="0" step="1" value="20" required inputmode="numeric"></label>
+            <label>Gember &amp; limoen · 0.0<input type="number" id="bz" min="0" step="1" value="20" required inputmode="numeric"></label>
+          </div>
+          <p>Per glas reken ik hier met 200 g ijs. De gin-tonic bevat 50 ml gin, 150 ml tonic en ⅛ limoen. De mule bevat 50 ml gin, 150 ml ginger beer en ½ limoen. Voor de 0.0 neem ik 200 ml ginger beer en ½ limoen.</p>
+          <p id="lijst-info" role="status"></p>
+          <ul id="lijst-items" class="checks"></ul>
+          <p>Winkelprijzen gecheckt op 13 december 2026. Zonder bezorging, statiegeld, glaswerk of mijn diensten. Controleer prijs, voorraad en bezorging op je postcode. Alcohol alleen voor 18+.</p>
+          <button type="button" class="btn btn--ghost" id="kopie">Kopieer lijst</button>
+          <p id="kopie-melding" role="status"></p>
+          <textarea id="kopie-tekst" aria-label="Kopieer deze lijst" rows="5" readonly hidden></textarea>
+          <a class="btn" href="/offerte/" id="lijst-cta">Stuur mij deze lijst + offerte</a>
+          <p>Je controleert je aanvraag eerst. Ik stuur je de voorbeeldlijst en offerte persoonlijk.</p>
+        </div>
+      </section>
+
       <div class="opties">
         <article class="optie optie--gold reveal">
           <span class="optie__label">Optie</span>
@@ -171,61 +228,6 @@
         <p data-btw hidden></p>
         <a class="tekstlink" href="#boodschappen" data-meet="prijs-lijst">Bereken ook je boodschappen</a>
       </section>
-      <div class="calc reveal" id="calculator">
-        <div class="calc__intro">
-          <h2>Wat kost jouw feest?</h2>
-          <p>Vul je feest in voor een indicatie. Boek je binnen een maand voor het feest, dan rekent de calculator automatisch de spoedtoeslag mee.</p>
-        </div>
-        <form class="calc__form">
-          <label for="c-uren">Aantal uur achter de bar <output id="c-uren-out">4</output>
-            <input type="range" id="c-uren" min="1" max="12" step="1" value="4">
-          </label>
-          <label>Datum van je feest
-            <input type="date" id="c-datum">
-          </label>
-          <label>Cocktails op de kaart
-            <select id="c-cocktails"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
-          </label>
-          <label class="tick"><input type="checkbox" id="c-fruitpers"> Met fruitpers (vers geperste sappen)</label>
-          <p class="calc__noot">Reiskosten (<span data-t="km">€0,25</span> per km) en eventuele glazen reken ik voor je uit in de offerte op maat.</p>
-          <ul class="calc__lines" id="c-lines"></ul>
-        </form>
-        <div class="calc__result" aria-live="polite">
-          <span>Indicatie</span>
-          <strong id="c-totaal" data-t="calc">€ 300</strong>
-          <small id="c-detail"></small>
-          <small data-btw hidden></small>
-          <a href="/offerte/" class="btn btn--full" id="c-cta">Offerte voor dit feest</a>
-        </div>
-      </div>
-      <section id="boodschappen" class="bood" aria-labelledby="bood-kop">
-        <h2 id="bood-kop">Hoeveel moet ik in huis halen?</h2>
-        <p>Je ziet hier alvast een voorbeeld. Je kiest uit drie opties. Na je akkoord krijg je mijn lijst met merken en aantallen voor jouw feest.</p>
-        <ul class="checks">
-          <li>Zelf inkopen. Je betaalt de winkelprijs. Wat je al hebt, streep je af.</li>
-          <li>Laten bezorgen. Kopieer de lijst en kies een bezorgmoment bij de winkel.</li>
-          <li>Ik zet de bestelling voor je klaar. Je rekent bij de winkel af en betaalt mij vooraf een vaste vergoeding (<span data-t="inkoop">op aanvraag</span>).</li>
-        </ul>
-        <p>Voorbeeld voor 14 gin-tonics met 50 ml gin per glas. Je koopt één fles van 70 cl, drie literflessen tonic, twee limoenen en drie kilo ijs.</p>
-        <div id="lijst-tool" hidden>
-          <p>Kies hierboven het aantal uren. Als voorbeeld verdeel ik twee drankjes per gast over drie smaken. Pas de aantallen gerust aan voor het hele feest. Vul 0 in om een drankje weg te laten. Je lijst neemt bij de aanvraag het aantal gekozen smaken over.</p>
-          <div class="bood-velden">
-            <label>Gasten<input type="number" id="bg" min="1" step="1" value="30" required inputmode="numeric"></label>
-            <label>Gin &amp; tonic<input type="number" id="bt" min="0" step="1" value="20" required inputmode="numeric"></label>
-            <label>Gin mule<input type="number" id="bm" min="0" step="1" value="20" required inputmode="numeric"></label>
-            <label>Gember &amp; limoen · 0.0<input type="number" id="bz" min="0" step="1" value="20" required inputmode="numeric"></label>
-          </div>
-          <p>Per glas reken ik hier met 200 g ijs. De gin-tonic bevat 50 ml gin, 150 ml tonic en ⅛ limoen. De mule bevat 50 ml gin, 150 ml ginger beer en ½ limoen. Voor de 0.0 neem ik 200 ml ginger beer en ½ limoen.</p>
-          <p id="lijst-info" role="status"></p>
-          <ul id="lijst-items" class="checks"></ul>
-          <p>Winkelprijzen gecheckt op 13 december 2026. Zonder bezorging, statiegeld, glaswerk of mijn diensten. Controleer prijs, voorraad en bezorging op je postcode. Alcohol alleen voor 18+.</p>
-          <button type="button" class="btn btn--ghost" id="kopie">Kopieer lijst</button>
-          <p id="kopie-melding" role="status"></p>
-          <textarea id="kopie-tekst" aria-label="Kopieer deze lijst" rows="5" readonly hidden></textarea>
-          <a class="btn" href="/offerte/" id="lijst-cta">Stuur mij deze lijst + offerte</a>
-          <p>Je controleert je aanvraag eerst. Ik stuur je de voorbeeldlijst en offerte persoonlijk.</p>
-        </div>
-      </section>
     </div>
   </section>
 
@@ -234,40 +236,40 @@
       <div class="section__head reveal">
         <h2>Afspraken op een rij.</h2>
       </div>
-      <div class="terms">
-        <article class="term reveal">
-          <h3>Wat jij regelt</h3>
+      <div class="faq afspraken reveal">
+        <details class="praktisch">
+          <summary>Wat jij regelt</summary>
           <ul>
             <li>Drank, ijs en fruit · <a class="tekstlink" href="/tarieven/#boodschappen">Zelf inkopen, laten bezorgen of samen bestellen</a></li>
             <li>Een werkplek: een stevige tafel of bar, met een gootsteen met stromend water in de buurt om mijn materialen te spoelen</li>
             <li>Glazen, of ik regel ze voor je (vanaf <span data-t="glas">€0,50</span> per glas)</li>
           </ul>
-        </article>
-        <article class="term reveal">
-          <h3>Wat ik meeneem</h3>
+        </details>
+        <details class="praktisch">
+          <summary>Wat ik meeneem</summary>
           <ul>
             <li>Mijn eigen bartools: shakers, jiggers, strainers, barlepels en meer</li>
             <li>Een cocktailkaart op maat: 1 tot 5 cocktails, standaard 3</li>
             <li>Op verzoek mijn fruitpers voor vers geperste sappen</li>
             <li>Vakmanschap, gastvrijheid en een goed humeur</li>
           </ul>
-        </article>
-        <article class="term reveal">
-          <h3>Boeken & spoed</h3>
+        </details>
+        <details class="praktisch">
+          <summary>Boeken & spoed</summary>
           <ul>
             <li>Boek uiterlijk <strong>1 maand</strong> voor je feest tegen het normale tarief</li>
             <li>Binnen een maand is het een spoedboeking: <strong>+<span data-t="spoed">25%</span></strong> over alle kosten</li>
             <li>Ik werk in heel Nederland; reiskosten <strong><span data-t="km">€0,25</span> per km</strong></li>
           </ul>
-        </article>
-        <article class="term reveal">
-          <h3>Betalen & annuleren</h3>
+        </details>
+        <details class="praktisch">
+          <summary>Betalen & annuleren</summary>
           <ul>
             <li><strong>Geen aanbetaling voor bartending</strong> nodig</li>
             <li>Annuleren kan kosteloos tot <span data-t="annuleerDagen">14</span> dagen voor het feest</li>
             <li>Annuleer je binnen <span data-t="annuleerDagen">14</span> dagen, dan reken ik <strong><span data-t="annuleer">20%</span></strong> van het afgesproken bedrag</li>
           </ul>
-        </article>
+        </details>
       </div>
     </div>
   </section>
@@ -304,6 +306,6 @@
 
 <script src="/assets/js/config.js?v=20261213c" defer></script>
 <script src="/assets/js/tarieven.js" defer></script>
-<script src="/assets/js/main.js?v=20261222b" defer></script>
+<script src="/assets/js/main.js?v=20261222c" defer></script>
 </body>
 </html>
