@@ -52,8 +52,8 @@
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jost-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cormorant-garamond-latin-300-italic.woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/fonts.css">
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261115a">
-  <link rel="preload" as="image" type="image/webp" href="../assets/img/w/galerij-lachen-800.webp" imagesrcset="../assets/img/w/galerij-lachen-480.webp 480w, ../assets/img/w/galerij-lachen-800.webp 800w, ../assets/img/w/galerij-lachen-1200.webp 1200w" imagesizes="(max-width: 820px) 80vw, 520px">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261221c">
+  <link rel="preload" as="image" type="image/webp" href="../assets/img/w/film-poster-720.webp" imagesrcset="../assets/img/w/film-poster-720.webp 720w, ../assets/img/w/film-poster-1080.webp 1080w" imagesizes="(max-width: 820px) 100vw, 46vw">
   <link rel="icon" type="image/png" href="../assets/icons/favicon-48.png">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 </head>
@@ -75,7 +75,6 @@
       <a href="#cocktails">Cocktails</a>
       <a href="#prijzen">Prices</a>
       <a href="#over">About</a>
-      <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
       <p class="nav__extra"><a href="mailto:info@beckontherocks.nl">info@beckontherocks.nl</a></p>
       <a href="#boeken" class="btn btn--small">Request a quote</a>
@@ -97,28 +96,23 @@
      PAGE: HOME
      ===================================================== -->
 <div class="page" id="home">
-  <section class="hero">
+  <section class="hero hero--film">
+    <div class="hero__film" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/img/w/film-poster-720.webp 720w, ../assets/img/w/film-poster-1080.webp 1080w" sizes="(max-width: 820px) 100vw, 46vw"><img src="../assets/img/w/film-poster-720.jpg" alt="" width="720" height="1280" decoding="async" fetchpriority="high"></picture><video class="film" muted loop playsinline preload="none" data-klein="../assets/video/hero-720.mp4" data-groot="../assets/video/hero-1080.mp4"></video></div>
+    <button type="button" class="film-knop" data-film-knop aria-label="Pause video" hidden><span aria-hidden="true"></span></button>
     <div class="container">
       <div class="hero__inner">
         <div class="hero__copy">
           <p class="eyebrow">’t Gooi · Almere · Netherlands</p>
           <h1>Your party. <em>I’ll mix the cocktails.</em></h1>
-          <p class="hero-prijs">4 hours of bartending from <span data-t="vb" data-voorbeeld="4">€300</span> · <span data-btw-kort></span>
+          <p class="hero-prijs">4 hours of bartending <a class="prijs-knop" href="#prijzen" data-prijsvenster aria-haspopup="dialog" data-meet="hero-prijsvenster">from <span data-t="vb" data-voorbeeld="4">€300</span><span class="prijs-knop__i" aria-hidden="true">i</span><span class="sr-only"> · see the breakdown</span></a> · <span data-btw-kort></span>
             <br>Includes prep and a three-cocktail menu. Travel and shopping are extra.</p>
-          <a class="tekstlink hero-rec" href="#reviews" data-meet="hero-reviews">“Top cocktails!” · Wouter</a>
           <div class="hero__cta">
             <a href="#boeken" class="btn" data-meet="hero-offerte">Get a quote</a>
-            <a href="#calculator" class="tekstlink" data-meet="hero-prijs">Check your price</a>
-            <a class="tekstlink" data-meet="hero-lijst" href="#boodschappen">What do I need to buy?</a>
+            <a class="tekstlink hero-rec" href="#reviews" data-meet="hero-reviews"><span class="hero-rec__sterren" aria-hidden="true">★★★★★</span> “Top cocktails!” · Wouter</a>
           </div>
+          <p class="hero__voor"><span>For:</span> <a class="pil" href="?via=private#boeken" data-meet="hero-thuis">Home party</a> <a class="pil" href="?via=corporate#boeken" data-meet="hero-bedrijf">Company event</a></p>
           <p class="hero__notitie" data-beschikbaar hidden></p>
-          <p class="lead">I’m Rutger, your cocktail bartender for birthdays, garden parties and company drinks. We’ll choose the cocktails and mocktails together. I’ll look after your guests.</p>
         </div>
-        <figure class="hero__art">
-          <div class="hero__foto"><picture><source type="image/webp" srcset="../assets/img/w/galerij-lachen-480.webp 480w, ../assets/img/w/galerij-lachen-800.webp 800w, ../assets/img/w/galerij-lachen-1200.webp 1200w" sizes="(max-width: 820px) 80vw, 520px"><img src="../assets/img/w/galerij-lachen-800.jpg" alt="Rutger of Beck on the Rocks smiling while garnishing a gin and tonic" width="1200" height="1500" decoding="async" fetchpriority="high"></picture></div>
-          <div class="hero__klein"><picture><source type="image/webp" srcset="../assets/img/w/galerij-gin-tonic-480.webp 480w" sizes="220px"><img src="../assets/img/w/galerij-gin-tonic-800.jpg" alt="Gin and tonic with a cucumber ribbon and lemon, seen from above" width="1200" height="1500" decoding="async"></picture></div>
-          <figcaption class="hero__onderschrift">Rutger at work.</figcaption>
-        </figure>
       </div>
       <ul class="feiten">
         <li><strong>From <span data-t="uur">€45</span></strong> per hour</li>
@@ -129,88 +123,83 @@
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="routes-titel">
-    <div class="container routes-ed">
-      <figure class="routes-ed__foto reveal"><picture><source type="image/webp" srcset="../assets/img/w/galerij-garneren-480.webp 480w, ../assets/img/w/galerij-garneren-800.webp 800w, ../assets/img/w/galerij-garneren-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 600px"><img src="../assets/img/w/galerij-garneren-800.jpg" alt="Rutger garnishing a cocktail with an orange slice" width="1200" height="1500" loading="lazy" decoding="async"></picture></figure>
-      <div class="routes-ed__tekst">
-        <div class="reveal">
-          <p class="eyebrow">Private or corporate</p>
-          <h2 id="routes-titel">A party at home or an event <em>with colleagues?</em></h2>
-        </div>
-        <div class="routes">
-          <article class="route reveal">
-            <h3>Private parties</h3>
-            <p>A cocktail experience for birthdays, garden parties, weddings and other special moments.</p>
-            <a class="route__go" href="?via=private#boeken">Request a quote for your private party</a>
-          </article>
-          <article class="route reveal">
-            <h3>Corporate events</h3>
-            <p>A professional cocktail service for company drinks, staff parties and business gatherings.</p>
-            <a class="route__go" href="?via=corporate#boeken">Request a quote for your corporate event</a>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
+  <dialog class="prijsvenster" id="prijsvenster" aria-labelledby="pv-titel">
+    <form method="dialog" class="prijsvenster__binnen">
+      <button class="prijsvenster__dicht" value="dicht" aria-label="Close"><span aria-hidden="true">×</span></button>
+      <p class="eyebrow">How your price adds up</p>
+      <h2 id="pv-titel">How long is your party?</h2>
+      <fieldset class="pillen">
+        <legend class="sr-only">Hours behind the bar</legend>
+        <label class="pil"><input type="radio" name="pv-uren" value="3"> 3 hours</label>
+        <label class="pil"><input type="radio" name="pv-uren" value="4" checked> 4 hours</label>
+        <label class="pil"><input type="radio" name="pv-uren" value="5"> 5 hours</label>
+        <label class="pil"><input type="radio" name="pv-uren" value="6"> 6 hours</label>
+      </fieldset>
+      <ul class="prijsvenster__regels" id="pv-regels"></ul>
+      <p class="prijsvenster__totaal" aria-live="polite"><span>Total</span><b id="pv-totaal"></b></p>
+      <p class="prijsvenster__klein"><span data-btw hidden></span> Travel (<span data-t="km">€0.25</span> per km) and shopping are extra.</p>
+      <a class="btn btn--full" href="#boeken" id="pv-offerte">Quote with this price</a>
+      <a class="tekstlink prijsvenster__alle" href="#prijzen">All prices</a>
+    </form>
+  </dialog>
 
-  <section class="section section--donker ikben" aria-labelledby="ikben-titel">
-    <div class="container ikben__inner">
-      <div class="ikben__foto reveal"><picture><source type="image/webp" srcset="../assets/img/w/beck-portret-480.webp 480w, ../assets/img/w/beck-portret-800.webp 800w, ../assets/img/w/beck-portret-1200.webp 1200w" sizes="(max-width: 820px) 300px, 36vw"><img src="../assets/img/w/beck-portret-800.jpg" alt="Rutger pouring tonic into a glass" width="1200" height="1500" loading="lazy" decoding="async"></picture></div>
-      <div class="reveal">
-        <h2 id="ikben-titel">I run the bar myself.</h2>
-        <p class="lead">Trained at the European Bartender School in Barcelona and with hotel-bar experience, I know what a great night behind the bar takes.</p>
-        <p>At your party I'll have a chat, read the room and make sure nobody waits long for a drink. From request to last round you have one point of contact: me.</p>
-        <p class="ikben__voet"><span class="signature">Rutger</span><a href="#over" class="tekstlink">More about me →</a></p>
-        <blockquote class="ikben__review" id="review-teaser" data-eerst="Lucas" hidden></blockquote>
-      </div>
-    </div>
+  <section class="filmband" aria-label="Rutger pouring into copper mugs, in slow motion">
+    <div class="filmband__beeld"><picture><source type="image/webp" srcset="../assets/img/w/filmband-960.webp 960w, ../assets/img/w/filmband-1920.webp 1920w" sizes="100vw"><img src="../assets/img/w/filmband-960.jpg" alt="" width="1920" height="824" loading="lazy" decoding="async"></picture><video class="film" muted loop playsinline preload="none" data-klein="../assets/video/band-960.mp4" data-groot="../assets/video/band-1920.mp4"></video></div>
+    <p class="filmband__tekst">Every glass made with care.</p>
+    <button type="button" class="film-knop" data-film-knop aria-label="Pause video" hidden><span aria-hidden="true"></span></button>
   </section>
 
   <section class="section" aria-labelledby="werkwijze-titel">
     <div class="container">
-      <div class="section__head reveal">
+      <div class="section__head section__head--rij reveal">
         <h2 id="werkwijze-titel">How it works.</h2>
+        <p class="section__tip">Tap a step for details</p>
       </div>
-      <ol class="steps">
-        <li class="reveal"><span>1</span><h3>Request</h3><p>Tell me briefly about your party. Within 1 business day you'll receive a personal message from me.</p></li>
-        <li class="reveal"><span>2</span><h3>Tailored quote</h3><p>You choose 1 to 5 cocktails and receive a clear quote. You can accept it online.</p></li>
-        <li class="reveal"><span>3</span><h3>Shopping list</h3><p>I list the brands and quantities. You decide who orders. <a class="tekstlink" href="#boodschappen">See a sample list</a></p></li>
-        <li class="reveal"><span>4</span><h3>The party</h3><p>I arrive on time, set up my workspace and shake until the last round.</p></li>
+      <ol class="steps steps--klap">
+        <li class="reveal"><details name="stap"><summary><span>1</span><h3>Request</h3><p>A personal reply within 1 business day.</p></summary>
+          <div class="stap__meer"><p>Tell me briefly about your party via the form or WhatsApp. I read everything myself and reply within 1 business day.</p><a class="tekstlink" href="#boeken">Request a quote</a></div></details></li>
+        <li class="reveal"><details name="stap"><summary><span>2</span><h3>Tailored quote</h3><p>Choose 1 to 5 cocktails, accept online.</p></summary>
+          <div class="stap__meer"><p>You receive a clear quote with a proposal for your cocktail menu. You can accept it online, with no deposit for bartending.</p></div></details></li>
+        <li class="reveal"><details name="stap"><summary><span>3</span><h3>Shopping list</h3><p>Brands and quantities. You decide who orders.</p></summary>
+          <div class="stap__meer">
+            <p class="label">Drinks, ice and fruit</p>
+            <ul class="stap__lijst"><li>Shop yourself with my list</li><li>Order delivery</li><li>Order together, I’ll help</li></ul>
+            <p class="label">You also arrange</p>
+            <ul class="stap__lijst"><li>A sturdy table or bar as a workspace</li><li>A sink with running water nearby</li><li>Glasses, or through me (from <span data-t="glas">€0.50</span> per glass)</li></ul>
+            <a class="tekstlink" href="#boodschappen">See a sample list</a>
+          </div></details></li>
+        <li class="reveal"><details name="stap"><summary><span>4</span><h3>The party</h3><p>I bring my bar tools and menu.</p></summary>
+          <div class="stap__meer"><p>I arrive on time, set up my workspace and shake until the last round.</p>
+            <p class="label">I bring</p>
+            <ul class="stap__lijst"><li>Shakers, jiggers, strainers, bar spoons and more</li><li>A bespoke cocktail menu</li><li>On request, my fruit press</li></ul>
+          </div></details></li>
       </ol>
-      <div class="afspraak reveal">
-        <div>
-          <h3>What I bring</h3>
-          <ul class="checks">
-            <li>My own bar tools: shakers, jiggers, strainers, bar spoons and more</li>
-            <li>A bespoke cocktail menu</li>
-            <li>On request, my fruit press</li>
-          </ul>
-        </div>
-        <div>
-          <h3>What you arrange</h3>
-          <ul class="checks">
-            <li>Drinks, ice and fruit · <a class="tekstlink" href="#boodschappen">Shop yourself, order delivery or ask for my help</a></li>
-            <li>A sturdy table or bar as a workspace</li>
-            <li>A sink with running water nearby</li>
-            <li>Glasses, or I arrange them for you (from <span data-t="glas">€0.50</span> per glass)</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="container">
-      <div class="cta-band reveal">
-        <div>
-          <h2>A 4-hour party <em>from <span data-t="vb">€300</span>.</em></h2>
-          <p>Hourly rate, preparation and cocktail menu in one overview, plus travel costs.</p>
+  <section class="section section--alt" aria-label="More about Beck on the Rocks">
+    <div class="container tegels">
+      <article class="tegel tegel--over reveal">
+        <div class="tegel__foto"><picture><source type="image/webp" srcset="../assets/img/w/shoot-lachend-480.webp 480w, ../assets/img/w/shoot-lachend-800.webp 800w" sizes="(max-width: 820px) 40vw, 220px"><img src="../assets/img/w/shoot-lachend-800.jpg" alt="Rutger of Beck on the Rocks smiling at the camera with a shaker in hand" width="1200" height="1500" loading="lazy" decoding="async"></picture></div>
+        <div class="tegel__tekst">
+          <p class="eyebrow">About me</p>
+          <h2><a class="tegel__link" href="#over">I run the bar myself.</a></h2>
+          <p>Trained at the European Bartender School in Barcelona, with hotel-bar experience. One point of contact from request to last round.</p>
         </div>
-        <div class="cta-band__knoppen">
-          <a class="btn" href="#boeken">Request a free quote</a>
-          <a class="btn btn--ghost" href="#calculator">Calculate your price</a>
+      </article>
+      <article class="tegel tegel--beeld reveal">
+        <div class="tegel__achter" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/img/w/shoot-zeven-480.webp 480w, ../assets/img/w/shoot-zeven-800.webp 800w" sizes="(max-width: 820px) 100vw, 400px"><img src="../assets/img/w/shoot-zeven-800.jpg" alt="" width="1200" height="1500" loading="lazy" decoding="async"></picture></div>
+        <div class="tegel__tekst">
+          <p class="eyebrow">Cocktails</p>
+          <h2><a class="tegel__link" href="#cocktails">Choose 1 to 5.</a></h2>
+          <p class="tegel__namen">Espresso Martini · Mojito<br>Pornstar Martini · Negroni</p>
+          <p>+ mocktails and signature creations</p>
         </div>
-      </div>
+      </article>
+      <article class="tegel tegel--review reveal">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <blockquote class="ikben__review" id="review-teaser" data-eerst="Lucas" hidden></blockquote>
+      </article>
     </div>
   </section>
   <figure class="merkband" aria-label="Beck on the Rocks">
@@ -228,7 +217,7 @@
     <div class="container split">
       <div class="portrait reveal">
         <div class="portrait__frame">
-          <picture><source type="image/webp" srcset="../assets/img/w/beck-portret-480.webp 480w, ../assets/img/w/beck-portret-800.webp 800w, ../assets/img/w/beck-portret-1200.webp 1200w" sizes="(max-width: 820px) 420px, 560px"><img class="portrait__img" src="../assets/img/w/beck-portret-800.jpg" alt="Rutger pouring tonic into a glass" width="1200" height="1500" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/webp" srcset="../assets/img/w/shoot-shaken-480.webp 480w, ../assets/img/w/shoot-shaken-800.webp 800w, ../assets/img/w/shoot-shaken-1200.webp 1200w" sizes="(max-width: 820px) 420px, 560px"><img class="portrait__img" src="../assets/img/w/shoot-shaken-800.jpg" alt="Rutger laughing while shaking a cocktail" width="1200" height="1500" loading="lazy" decoding="async"></picture>
         </div>
         <div class="portrait__quote">"Your party, your taste. I'll make the&nbsp;cocktails."</div>
       </div>
@@ -236,15 +225,7 @@
         <h2>Hi, I'm <em>Rutger.</em></h2>
         <p class="lead">Behind the bar is where I'm happiest. I learned the trade in a hotel bar and completed a full cocktail course at the European Bartender School in Barcelona.</p>
         <p>I've since worked several events. With Beck on the Rocks I come to your party with a bespoke cocktail menu, fresh garnishes and above all plenty of hospitality.</p>
-        <ul class="checks">
-          <li>A bespoke cocktail menu, tailored to your party and guests</li>
-          <li>My own professional bar tools: shakers, jiggers, strainers, bar spoons and more</li>
-          <li>A tailored shopping list, so you know exactly what to buy</li>
-          <li>On request with a fruit press for freshly squeezed juices</li>
-          <li>Alcohol-free too: proper mocktails, not lemonade</li>
-        </ul>
         <div class="signature">Rutger</div>
-        <p><a href="#boeken" class="btn">Request a free quote</a></p>
       </div>
     </div>
   </section>
@@ -271,9 +252,9 @@
         <p>Impressions from parties where I ran the bar.</p>
       </div>
       <div class="gallery">
-        <figure class="g reveal"><picture><source type="image/webp" srcset="../assets/img/w/galerij-lachen-480.webp 480w, ../assets/img/w/galerij-lachen-800.webp 800w, ../assets/img/w/galerij-lachen-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 380px"><img src="../assets/img/w/galerij-lachen-800.jpg" alt="Rutger smiling while garnishing a gin and tonic" width="1200" height="1500" loading="lazy" decoding="async"></picture><figcaption>Enjoying the work behind the bar</figcaption></figure>
-        <figure class="g reveal"><picture><source type="image/webp" srcset="../assets/img/w/galerij-gin-tonic-480.webp 480w, ../assets/img/w/galerij-gin-tonic-800.webp 800w, ../assets/img/w/galerij-gin-tonic-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 380px"><img src="../assets/img/w/galerij-gin-tonic-800.jpg" alt="Gin and tonic with a cucumber ribbon, lemon and mint, seen from above" width="1200" height="1500" loading="lazy" decoding="async"></picture><figcaption>Gin &amp; tonic with cucumber</figcaption></figure>
-        <figure class="g reveal"><picture><source type="image/webp" srcset="../assets/img/w/galerij-garneren-480.webp 480w, ../assets/img/w/galerij-garneren-800.webp 800w, ../assets/img/w/galerij-garneren-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 380px"><img src="../assets/img/w/galerij-garneren-800.jpg" alt="Garnishing with an orange slice next to a tub of ice" width="1200" height="1500" loading="lazy" decoding="async"></picture><figcaption>Every detail counts</figcaption></figure>
+        <figure class="g reveal"><picture><source type="image/webp" srcset="../assets/img/w/shoot-gasten-480.webp 480w, ../assets/img/w/shoot-gasten-800.webp 800w, ../assets/img/w/shoot-gasten-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 380px"><img src="../assets/img/w/shoot-gasten-800.jpg" alt="Rutger focused on a cocktail, laughing guests behind him" width="1200" height="1500" loading="lazy" decoding="async"></picture><figcaption>Enjoying it behind the bar</figcaption></figure>
+        <figure class="g reveal"><picture><source type="image/webp" srcset="../assets/img/w/shoot-zeven-480.webp 480w, ../assets/img/w/shoot-zeven-800.webp 800w, ../assets/img/w/shoot-zeven-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 380px"><img src="../assets/img/w/shoot-zeven-800.jpg" alt="Espresso martini being fine-strained into martini glasses" width="1200" height="1500" loading="lazy" decoding="async"></picture><figcaption>Gingerbread After Dark</figcaption></figure>
+        <figure class="g reveal"><picture><source type="image/webp" srcset="../assets/img/w/shoot-gingerbeer-480.webp 480w, ../assets/img/w/shoot-gingerbeer-800.webp 800w, ../assets/img/w/shoot-gingerbeer-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 380px"><img src="../assets/img/w/shoot-gingerbeer-800.jpg" alt="Ginger beer poured over ice, cinnamon sticks in the foreground" width="1200" height="1500" loading="lazy" decoding="async"></picture><figcaption>Santa's Apple Pie</figcaption></figure>
       </div>
     </div>
   </section>
@@ -288,7 +269,7 @@
     <div class="container">
       <div class="section__head reveal">
         <h2>Cocktails worth savouring.</h2>
-        <p>Classics, fresh cocktails and proper mocktails. Pick 1 to 5 for your menu (3 by default), or have a signature cocktail created for your party.</p>
+        <p>Classics, fresh cocktails and proper mocktails. Tap a cocktail for the ingredients and put 1 to 5 on your menu (3 by default). A signature creation is possible too.</p>
       </div>
       <div class="filters reveal" role="group" aria-label="Filter cocktails">
         <button class="filter is-active" data-filter="alle" aria-pressed="true">All</button>
@@ -298,17 +279,17 @@
         <button class="filter" data-filter="creatie" aria-pressed="false">Bespoke</button>
       </div>
       <div class="menu" id="cocktail-grid"><!-- filled by assets/js/main.js (COCKTAILS list) --></div>
-      <p class="cocktails__cta reveal">Already know which cocktails you want? Put them in your request and I'll tailor the menu and shopping list. <a href="#boeken" class="tekstlink">Request a quote →</a></p>
+      <div class="mijn-kaart" id="mijn-kaart" hidden>
+        <p aria-live="polite"><span class="mijn-kaart__kop">My menu</span> <span id="mk-namen"></span></p>
+        <a class="btn btn--small" href="#boeken" id="mk-offerte">Add to quote</a>
+      </div>
     </div>
   </section>
 
   <section class="section section--alt">
-    <div class="container quiz reveal">
-      <div>
-        <p class="eyebrow">Just for fun</p>
-        <h2>Which cocktail <em>suits you?</em></h2>
-        <p>Answer three questions and discover your perfect drink.</p>
-      </div>
+    <div class="container">
+      <details class="quiz-tegel reveal">
+        <summary><span class="eyebrow">Just for fun · 3 questions</span><h2>Which cocktail <em>suits you?</em></h2></summary>
       <form class="quiz__form" id="quiz-form">
         <fieldset>
           <legend>Which flavour appeals to you?</legend>
@@ -330,6 +311,7 @@
         <button class="btn" type="submit">Show my cocktail</button>
         <div class="quiz__result" id="quiz-result" hidden tabindex="-1"></div>
       </form>
+    </details>
     </div>
   </section>
 </div>
@@ -649,8 +631,19 @@
         </div>
         <div class="form__row">
           <label>Date of your party <span class="verplicht" aria-hidden="true">*</span><input name="datum" type="date" required aria-describedby="datum-hint" data-fout="Please choose a date from today onwards."><small class="form__hint" id="datum-hint" aria-hidden="true">No date yet? Pick a target date.</small></label>
-          <label>Type of event <span class="verplicht" aria-hidden="true">*</span>
-            <select name="soort" required data-fout="Please choose the type of event.">
+          <label>Start time <span class="verplicht" aria-hidden="true">*</span><input name="begintijd" required type="time" data-fout="Please enter the full start time."></label>
+        </div>
+        <fieldset class="form__keuze" id="soort-keuze">
+          <legend>Type of event <span class="verplicht" aria-hidden="true">*</span></legend>
+          <div class="pillen">
+            <label class="pil"><input type="radio" name="soort-snel" value="Verjaardag"> Birthday</label>
+            <label class="pil"><input type="radio" name="soort-snel" value="Tuinfeest"> Garden party</label>
+            <label class="pil"><input type="radio" name="soort-snel" value="Bruiloft"> Wedding</label>
+            <label class="pil"><input type="radio" name="soort-snel" value="Bedrijfsfeest"> Company</label>
+            <label class="pil"><input type="radio" name="soort-snel" value="*"> Other</label>
+          </div>
+          <label class="form__alle" data-keuze-veld>Choose the type of event
+            <select name="soort" required data-fout="Please choose the type of event." data-fout-bij="soort-keuze">
               <option value="">Choose…</option>
               <optgroup label="Private">
                 <option value="Verjaardag">Birthday</option>
@@ -669,38 +662,47 @@
               <option value="Anders">Other</option>
             </select>
           </label>
-        </div>
-        <div class="form__row">
-          <label>Location (town or city)<input name="locatie" autocomplete="address-level2" placeholder="e.g. Amsterdam"></label>
-          <label>Number of guests (approx.)<input name="gasten" type="number" min="1" inputmode="numeric" placeholder="e.g. 60" data-fout="Please enter a number of 1 or more."></label>
-        </div>
-        <div class="form__row">
-          <label>Start time <span class="verplicht" aria-hidden="true">*</span><input name="begintijd" required type="time" data-fout="Please enter the full start time."></label>
-          <label>Hours behind the bar <span class="verplicht" aria-hidden="true">*</span><input name="uren" required type="number" min="1" max="24" step="0.5" inputmode="decimal" placeholder="e.g. 4" data-fout="Please enter 1 to 24 hours."></label>
-        </div>
-        <label>How would you like to shop? (optional)
-          <select name="inkopen"><option value="">Let’s decide together</option>
-            <option value="zelf">I’ll shop myself</option>
-            <option value="bezorgen">I’ll order delivery</option>
-            <option value="service">I’d like Rutger’s help</option></select>
-        </label>
+        </fieldset>
+        <fieldset class="form__keuze" id="uren-keuze">
+          <legend>Hours behind the bar <span class="verplicht" aria-hidden="true">*</span></legend>
+          <div class="pillen">
+            <label class="pil"><input type="radio" name="uren-snel" value="2"> 2</label>
+            <label class="pil"><input type="radio" name="uren-snel" value="3"> 3</label>
+            <label class="pil"><input type="radio" name="uren-snel" value="4"> 4</label>
+            <label class="pil"><input type="radio" name="uren-snel" value="5"> 5</label>
+            <label class="pil"><input type="radio" name="uren-snel" value="*"> 6+</label>
+          </div>
+          <label class="form__alle" data-keuze-veld>Number of hours<input name="uren" required type="number" min="1" max="24" step="0.5" inputmode="decimal" placeholder="e.g. 7" data-fout="Please enter 1 to 24 hours." data-fout-bij="uren-keuze"></label>
+          <p class="form__hint form__prijs" id="uren-prijs" aria-live="polite" hidden></p>
+        </fieldset>
+        <div class="form__kaart" id="kaart-samenvatting" hidden><span></span> <a class="tekstlink" href="#cocktails">Change</a></div>
         <p id="lijst-samenvatting" hidden></p>
         <button id="lijst-los" type="button" class="btn btn--ghost" hidden>Remove sample list</button>
-        <label>Message (optional)<textarea name="bericht" rows="3" placeholder="Which cocktails you'd like, the vibe, questions..."></textarea></label>
         <details class="form__meer">
           <summary><span>More details <small>(optional)</small></span></summary>
           <div>
             <div class="form__row">
-              <label>Company or organisation<input name="bedrijf" autocomplete="organization" placeholder="For a corporate event"></label>
-              <label>Phone<input name="telefoon" type="tel" autocomplete="tel" placeholder="Handy for a quick chat"></label>
+              <label>Location (town or city)<input name="locatie" autocomplete="address-level2" placeholder="e.g. Amsterdam"></label>
+              <label>Number of guests (approx.)<input name="gasten" type="number" min="1" inputmode="numeric" placeholder="e.g. 60" data-fout="Please enter a number of 1 or more."></label>
             </div>
             <label>Cocktails on the menu
               <select name="cocktails"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+            </label>
+            <label>How would you like to shop?
+              <select name="inkopen"><option value="">Let’s decide together</option>
+                <option value="zelf">I’ll shop myself</option>
+                <option value="bezorgen">I’ll order delivery</option>
+                <option value="service">I’d like Rutger’s help</option></select>
             </label>
             <div class="form__checks">
               <label class="tick"><input type="checkbox" name="fruitpers" value="ja"> With fruit press (freshly squeezed juices)</label>
               <label class="tick"><input type="checkbox" name="glazen" value="ja"> I'd like you to arrange the glasses</label>
             </div>
+            <div class="form__row">
+              <label>Company or organisation<input name="bedrijf" autocomplete="organization" placeholder="For a corporate event"></label>
+              <label>Phone<input name="telefoon" type="tel" autocomplete="tel" placeholder="Handy for a quick chat"></label>
+            </div>
+            <label>Message<textarea name="bericht" rows="3" placeholder="The vibe, wishes, questions..."></textarea></label>
           </div>
         </details>
         <p class="form__spoed" id="form-spoed" hidden aria-live="polite">Note: this date is within a month, so it's a short-notice booking (+<span data-t="spoed">25%</span>).</p>
@@ -763,6 +765,6 @@
 
 <script src="../assets/js/config.js?v=20261213c" defer></script>
 <script src="../assets/js/tarieven.js" defer></script>
-<script src="../assets/js/main.js?v=20261213c" defer></script>
+<script src="../assets/js/main.js?v=20261221e" defer></script>
 </body>
 </html>
