@@ -425,6 +425,8 @@ div.signature { display: block; margin: .2rem 0 1.6rem; }
 .prijsblok { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
 .prijsblok > * { min-width: 0; }
 .prijsblok .rate__list { padding-inline: clamp(1.2rem, 3vw, 2rem); }
+.prijs-kort { max-width: 44rem; }
+.prijs-kort .btn { margin-top: .6rem; }
 .rate--lijst { grid-template-columns: 1fr; }
 
 .opties { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 1px; margin-top: 2rem; background: var(--line); border: 1px solid var(--line); }

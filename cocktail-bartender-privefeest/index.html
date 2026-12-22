@@ -82,7 +82,7 @@
         "name": "Wat kost een cocktailbartender voor een verjaardag?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Een feest van 4 uur kost vanaf €300: 4 uur × €45, 1 uur voorbereiding (€45) en vanaf €75 voor het cocktailmenu en mijn materialen. Daarbij komen reiskosten van €0,25 per km."
+          "text": "Het uurtarief is vanaf €45. Daarbij komen altijd 1 uur voorbereiding, het cocktailmenu en reiskosten. Op Tarieven zie je alle bedragen en een rekenvoorbeeld, en reken je je eigen prijs uit."
         }
       },
       {
@@ -117,7 +117,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jost-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-300-italic.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261222a">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261222b">
   <link rel="preload" as="image" type="image/webp" href="/assets/img/w/shoot-gasten-800.webp" imagesrcset="/assets/img/w/shoot-gasten-480.webp 480w, /assets/img/w/shoot-gasten-800.webp 800w, /assets/img/w/shoot-gasten-1200.webp 1200w" imagesizes="(max-width: 820px) 80vw, 520px">
   <link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -221,23 +221,11 @@
 
 
   <section class="section" aria-labelledby="prijs-titel">
-    <div class="container prijsblok">
-      <div class="reveal">
-        <h2 id="prijs-titel">Wat het kost en wat erbij zit.</h2>
-        <p>Je betaalt <span data-t="uur">€45</span> per uur dat ik achter de bar sta. Daarbij komen altijd 1 uur voorbereiding en het cocktailmenu, vanaf <span data-t="menu">€75</span>. Kies je voor vers geperste sappen met mijn fruitpers, dan is het uurtarief <span data-t="uurFp">€54</span> en het menu vanaf <span data-t="menuFp">€99</span>. Zo weet je vooraf precies waar je aan toe bent.</p>
-        <p>Boek je feest binnen een maand, dan geldt een spoedtoeslag van <span data-t="spoed">25%</span>. Voor bartending betaal je achteraf. Annuleren kan kosteloos tot <span data-t="annuleerDagen">14</span> dagen vooraf; daarna reken ik <span data-t="annuleer">20%</span> van het afgesproken bedrag.</p>
-        <p class="rate__btw" data-btw hidden></p>
-        <a href="/tarieven/#calculator" class="tekstlink">Reken je eigen prijs uit →</a>
-      </div>
-      <div class="rate rate--lijst reveal">
-        <ul class="rate__list">
-          <li><div><strong>Bartender</strong><span>Per uur achter de bar</span></div><b><span data-t="uur">€45</span></b></li>
-          <li><div><strong>Voorbereiding</strong><span>Altijd 1 uur</span></div><b><span data-t="prep">€45</span></b></li>
-          <li><div><strong>Cocktailmenu & materialen</strong><span>Kaart met 3 cocktails, boodschappenlijst en bartools</span></div><b><small>vanaf</small> <span data-t="menu">€75</span></b></li>
-          <li><div><strong>Reiskosten</strong><span>Heen en terug, heel Nederland. <a href="/cocktail-bartender-gooi/">Feest in 't Gooi?</a></span></div><b><span data-t="km">€0,25</span> <small>per km</small></b></li>
-          <li class="rate__ex"><div><strong>Voorbeeld: verjaardag van 4 uur</strong><span>4 × <span data-t="uur">€45</span> + <span data-t="prep">€45</span> voorbereiding + <span data-t="menu">€75</span>, plus reiskosten</span></div><b><span data-t="vb">€300</span></b></li>
-        </ul>
-      </div>
+    <div class="container prijs-kort reveal">
+      <h2 id="prijs-titel">Wat het kost.</h2>
+      <p>Vanaf <span data-t="uur">€45</span> per uur achter de bar. Alle bedragen, een rekenvoorbeeld en de calculator vind je op één plek.</p>
+      <p class="rate__btw" data-btw hidden></p>
+      <a href="/tarieven/" class="btn btn--ghost">Bekijk de tarieven</a>
     </div>
     <div class="container lp-terms">
       <h3>Zo werkt het praktisch.</h3>
@@ -282,7 +270,7 @@
       <div class="faq reveal">
         <details>
           <summary>Wat kost een cocktailbartender voor een verjaardag?</summary>
-          <p>Een feest van 4 uur kost vanaf <span data-t="vb">€300</span>: 4 uur × <span data-t="uur">€45</span>, 1 uur voorbereiding (<span data-t="prep">€45</span>) en vanaf <span data-t="menu">€75</span> voor het cocktailmenu en mijn materialen. Daarbij komen reiskosten van <span data-t="km">€0,25</span> per km.</p>
+          <p>Het uurtarief is vanaf <span data-t="uur">€45</span>. Daarbij komen altijd 1 uur voorbereiding, het cocktailmenu en reiskosten. Op <a href="/tarieven/">Tarieven</a> zie je alle bedragen en een rekenvoorbeeld, en reken je je eigen prijs uit.</p>
         </details>
         <details>
           <summary>Moet ik zelf drank en ijs regelen?</summary>
@@ -347,6 +335,6 @@
 
 <script src="/assets/js/config.js?v=20261213c" defer></script>
 <script src="/assets/js/tarieven.js" defer></script>
-<script src="/assets/js/main.js?v=20261222a" defer></script>
+<script src="/assets/js/main.js?v=20261222b" defer></script>
 </body>
 </html>
