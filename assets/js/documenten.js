@@ -303,6 +303,31 @@
     return { u, spoed, regels, sub };
   }
 
+  /* ================= Reviewcode (QR) ================= */
+  // Op de factuur staat de reviewlink als QR-code. De code is in de PDF ook aan te klikken, voor wie de factuur op een
+  // scherm leest. Geen geldige link ingevuld, of de QR-bibliotheek niet geladen? Dan alleen de tekst.
+  function qrSvg(tekst) {
+    if (typeof window.qrcode !== 'function') return '';
+    try {
+      const qr = window.qrcode(0, 'M'); // 0 = kleinste maat die past
+      qr.addData(tekst); qr.make();
+      const n = qr.getModuleCount(), rand = 4; // witte rand van 4 blokjes, nodig om te scannen
+      let pad = '';
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) pad += `M${x + rand} ${y + rand}h1v1h-1z`;
+      const m = n + 2 * rand;
+      return `<svg viewBox="0 0 ${m} ${m}" role="img" aria-label="QR-code naar de Google-reviewpagina" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${m}v${m}H0z"/><path fill="#1c1a17" d="${pad}"/></svg>`;
+    } catch { return ''; }
+  }
+  function reviewBlok(link) {
+    const url = /^https?:\/\/\S+$/i.test((link || '').trim()) ? link.trim() : '';
+    const svg = url && qrSvg(url);
+    if (!svg) return '<ul><li>Bedankt voor de fijne samenwerking. Een review stel ik enorm op prijs!</li></ul>';
+    return `<div class="doc__review">
+          <a href="${esc(url)}" target="_blank" rel="noopener">${svg}</a>
+          <p>Bedankt voor de fijne samenwerking. Een review stel ik enorm op prijs!<br><strong>Scan de code met je telefoon, of klik erop.</strong></p>
+        </div>`;
+  }
+
   /* ================= Tekenen ================= */
   function teken() {
     const d = leesForm(), t = tarievenVan(d);
@@ -404,7 +429,7 @@
         <p class="pay">Graag het totaalbedrag van <strong>${euro(totaal)}</strong> vóór <strong>${lang(tot) || '…'}</strong> overmaken op
         <strong>${esc(iban)}</strong> t.n.v. ${esc(ins.naam)}, onder vermelding van factuurnummer <strong>${esc(d.nummer)}</strong>.</p>
         <h3>Bedankt!</h3>
-        <ul><li>${type === 'annulering' ? 'Jammer dat het feest niet doorgaat. Hopelijk tot een volgende keer!' : 'Bedankt voor de fijne samenwerking. Een review stel ik enorm op prijs' + (ins.review ? ': ' + esc(ins.review) : '!')}</li></ul>`;
+        ${type === 'annulering' ? '<ul><li>Jammer dat het feest niet doorgaat. Hopelijk tot een volgende keer!</li></ul>' : reviewBlok(ins.review)}`;
     }
 
     // Voet
@@ -428,6 +453,8 @@
       return pr.width > 0 && ($('#d-foot').getBoundingClientRect().bottom - pr.top) / pr.width * 210 > 296;
     };
     if (paper.classList.contains('is-compact') && voetTeLaag()) paper.classList.add('is-krap');
+    // Heel volle factuur? Dan gaan je bedrijfsgegevens voor: zonder QR-code, met alleen de bedankregel
+    if (paper.classList.contains('is-krap') && $('.doc__review') && voetTeLaag()) $('.doc__review').outerHTML = reviewBlok('');
     const teLang = voetTeLaag();
     paper.classList.remove('is-meten');
     if (scrollY !== y) scrollTo(scrollX, y);

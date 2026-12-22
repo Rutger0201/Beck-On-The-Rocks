@@ -201,6 +201,11 @@ input[type=date], input[type=time] { color-scheme: light; }
 .akkoord__lijnen { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8mm; margin-top: 16mm; }
 .akkoord__lijnen span { border-top: 1px solid #b9ae9c; padding-top: 4px; font-size: 7.5pt; color: #6f6658; letter-spacing: .1em; text-transform: uppercase; }
 .doc__terms .pay { font-size: 10pt; color: var(--ink); margin: 0 0 4mm; }
+.doc__review { display: flex; align-items: center; gap: 5mm; }
+.doc__review a { flex: none; display: block; width: 28mm; height: 28mm; }
+.doc__review svg { display: block; width: 100%; height: 100%; }
+.doc__review p { margin: 0; }
+.doc__review strong { font-weight: 500; color: var(--ink); }
 .doc__foot { margin-top: auto; padding-top: 4mm; border-top: 1px solid #e8dfcf; display: flex; justify-content: space-between; font-size: 8pt; color: #6f6658; gap: 1rem; flex-wrap: wrap; }
 .leeg { color: #7d7262; font-style: italic; }
 
@@ -253,6 +258,7 @@ input[type=date], input[type=time] { color-scheme: light; }
 .paper.is-krap .doc__table td { padding: 3px 0; }
 .paper.is-krap .doc__terms { margin-top: 3mm; }
 .paper.is-krap .doc__terms li { margin-bottom: 0; }
+.paper.is-krap .doc__review a { width: 23mm; height: 23mm; }
 .paper.is-krap .slot { margin-top: 3mm; }
 .paper.is-krap .akkoord { margin-top: 4mm; }
 /* Even meten zoals het geprint wordt (zie teken() in documenten.js) */
