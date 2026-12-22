@@ -102,7 +102,7 @@ Eigen reviews zet je zelf als `.json`-bestand in de map `reviews/` (formaat in `
 Google reviews: de links staan in `assets/js/config.js` (`google.review` en `google.profiel`). Daarmee
 verschijnen de Google-knoppen op de reviewpagina (NL en EN). De review-link staat ook op het visitekaartje
 (vast in `kaart/index.html`) en in de generator (Mijn gegevens & tarieven, standaard uit `config.js`), zodat hij in de
-factuurmail komt. Het marketingidee om reviews te vragen vult hem via `{reviewlink}` ook uit `config.js` in.
+factuurmail komt en als (aanklikbare) QR-code op de factuur staat. Het marketingidee om reviews te vragen vult hem via `{reviewlink}` ook uit `config.js` in.
 De profiellink staat ook in de bedrijfsgegevens voor Google (`sameAs` in `index.html` en `en/index.html`).
 
 Google-reviews op de site: de actie *Google-reviews ophalen* (`.github/workflows/google-reviews.yml`) draait
