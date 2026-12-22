@@ -305,9 +305,6 @@ h1[tabindex="-1"]:focus { outline: none; }
 .route:has(.route__go:focus-visible) { outline: 1.5px solid var(--accent); outline-offset: 8px; }
 
 /* Over mij / "Achter de bar sta ik zelf" */
-/* Merkband: brede sfeerfoto met logo tussen de secties */
-.merkband { margin: 0; background: #0b0907; line-height: 0; }
-.merkband img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: cover; object-position: 50% 55%; }
 
 .ikben__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 32px); align-items: center; }
 .ikben__foto { grid-column: 1 / span 5; aspect-ratio: 4 / 5; overflow: hidden; margin: 0; }
