@@ -425,6 +425,8 @@ div.signature { display: block; margin: .2rem 0 1.6rem; }
 .prijsblok { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
 .prijsblok > * { min-width: 0; }
 .prijsblok .rate__list { padding-inline: clamp(1.2rem, 3vw, 2rem); }
+.prijs-kort { max-width: 44rem; }
+.prijs-kort .btn { margin-top: .6rem; }
 .rate--lijst { grid-template-columns: 1fr; }
 
 .opties { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 1px; margin-top: 2rem; background: var(--line); border: 1px solid var(--line); }
@@ -874,7 +876,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .prijs-knop:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
 .prijs-knop__i { display: inline-grid; place-items: center; width: 1.1em; height: 1.1em; border: 1px solid currentColor; border-radius: 50%; font: italic 500 .72em/1 var(--display); align-self: center; }
 .hero-rec__sterren { color: var(--accent); letter-spacing: .12em; margin-right: .5em; text-decoration: none; display: inline-block; }
-.hero__voor { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1.6rem 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.hero__rec { margin: 1.2rem 0 0; }
 
 .pillen { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; padding: 0; margin: 0; min-width: 0; }
 .pil, .form label.pil { position: relative; display: inline-flex; align-items: center; gap: .4em; min-height: 44px; padding: 0 1.15em; border: 1px solid var(--line-sterk); border-radius: 999px; background: transparent; color: var(--text); font: 400 var(--fs-sm)/1 var(--sans); text-decoration: none; cursor: pointer; transition: color var(--kort), border-color var(--kort), background var(--kort); }
@@ -1015,7 +1017,7 @@ details[open] > .stap__meer { animation: opkomen .5s var(--ease) both; }
 }
 
 @media print {
-  .prijsvenster, .mijn-kaart, .hero__voor { display: none !important; }
+  .prijsvenster, .mijn-kaart { display: none !important; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   /* Op papier geen vaste balk, zwevende knoppen of grote foto's; donker thema drukt af als licht */
   :root { --nav-h: 0px; }

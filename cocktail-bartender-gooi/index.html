@@ -82,7 +82,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jost-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-300-italic.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261221c">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261222b">
   <link rel="preload" as="image" type="image/webp" href="/assets/img/w/shoot-inschenken-800.webp" imagesrcset="/assets/img/w/shoot-inschenken-480.webp 480w, /assets/img/w/shoot-inschenken-800.webp 800w, /assets/img/w/shoot-inschenken-1200.webp 1200w" imagesizes="(max-width: 820px) 80vw, 520px">
   <link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -99,12 +99,12 @@
       <span class="logo__text" aria-hidden="true">eck <em>on the</em> Rocks</span>
     </a>
     <nav class="nav__links" id="menu" aria-label="Hoofdmenu">
-      <a href="/#cocktails">Cocktails</a>
+      <a href="/cocktails/">Cocktails</a>
       <a href="/tarieven/">Tarieven</a>
-      <a href="/#over">Over mij</a>
+      <a href="/over-mij/">Over mij</a>
       <a href="/faq/">FAQ</a>
       <p class="nav__extra"><a href="mailto:info@beckontherocks.nl">info@beckontherocks.nl</a></p>
-      <a href="/?via=gooi#boeken" class="btn btn--small">Offerte aanvragen</a>
+      <a href="/offerte/" class="btn btn--small">Offerte aanvragen</a>
       <div class="nav__onder">
         <a href="/en/" class="taal" hreflang="en" lang="en" aria-label="ENG, English version">ENG</a>
         <button type="button" class="thema-knop" aria-label="Wissel naar licht thema"><svg class="icoon-zon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="icoon-maan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z"/></svg><span class="thema-knop__tekst">Licht</span></button>
@@ -117,7 +117,7 @@
   </div>
 </header>
 
-<main id="inhoud">
+<main id="inhoud" data-herkomst="gooi">
   <section class="lp-hero">
     <div class="container hero__inner">
       <div class="hero__copy">
@@ -126,7 +126,7 @@
         <h1>Cocktailbartender inhuren in <em>’t Gooi en Almere</em></h1>
         <p class="lead">Ik ben Rutger van Beck on the Rocks. Ik maak cocktails en mocktails op locatie, van een tuinfeest in Laren tot een bedrijfsborrel in Hilversum. Samen kiezen we de drankjes. Ik neem mijn bartools mee en jij krijgt vooraf een boodschappenlijst.</p>
         <div class="hero__cta">
-          <a href="/?via=gooi#boeken" class="btn">Vraag vrijblijvend een offerte aan</a>
+          <a href="/offerte/" class="btn">Vraag vrijblijvend een offerte aan</a>
           <a href="/tarieven/#calculator" class="btn btn--ghost">Bereken je prijs</a>
         </div>
         <ul class="hero__usp">
@@ -180,29 +180,17 @@
           <li>Glazen, of ik regel ze in overleg voor je (vanaf <span data-t="glas">€0,50</span> per glas)</li>
         </ul>
         <p class="lp-sub">Reviews van eerdere feesten, buiten 't Gooi:</p>
-        <blockquote class="ikben__review" id="review-teaser" data-eerst="Lucas"><div class="teaser__baan"><div class="teaser__item is-actief"><p>“Rutger kan niet alleen consistent goede cocktails maken, maar is ook onderhoudend met de gasten en heeft stijl en humor.”</p><footer>Lucas · Privéfeest · <a href="/#reviews" class="tekstlink">Alle reviews</a></footer></div></div></blockquote>
+        <blockquote class="ikben__review" id="review-teaser" data-eerst="Lucas"><div class="teaser__baan"><div class="teaser__item is-actief"><p>“Rutger kan niet alleen consistent goede cocktails maken, maar is ook onderhoudend met de gasten en heeft stijl en humor.”</p><footer>Lucas · Privéfeest · <a href="/ervaringen/" class="tekstlink">Alle reviews</a></footer></div></div></blockquote>
       </div>
     </div>
   </section>
 
   <section class="section" aria-labelledby="prijs-titel">
-    <div class="container prijsblok">
-      <div class="reveal">
-        <h2 id="prijs-titel">Wat kost een cocktailbartender in ’t Gooi of Almere?</h2>
-        <p>Het tarief is overal hetzelfde: <span data-t="uur">€45</span> per uur dat ik achter de bar sta, plus altijd 1 uur voorbereiding en het cocktailmenu vanaf <span data-t="menu">€75</span>. Het uurtarief is dus niet de totaalprijs: een feest van 4 uur komt op <span data-t="vb">€300</span>, plus reiskosten.</p>
-        <p>Reiskosten reken ik per kilometer, heen en terug vanaf Almere: <span data-t="km">€0,25</span> per km. Ligt je feest 25 km rijden van Almere, dan is dat 50 km × <span data-t="km">€0,25</span>. Het precieze bedrag staat in je offerte.</p>
-        <p class="rate__btw" data-btw hidden></p>
-        <a href="/tarieven/" class="tekstlink">Bekijk alle tarieven en de calculator →</a>
-      </div>
-      <div class="rate rate--lijst reveal">
-        <ul class="rate__list">
-          <li><div><strong>Bartender</strong><span>Per uur achter de bar</span></div><b><span data-t="uur">€45</span></b></li>
-          <li><div><strong>Voorbereiding</strong><span>Altijd 1 uur</span></div><b><span data-t="prep">€45</span></b></li>
-          <li><div><strong>Cocktailmenu & materialen</strong><span>Kaart met 3 cocktails, boodschappenlijst en bartools</span></div><b><small>vanaf</small> <span data-t="menu">€75</span></b></li>
-          <li><div><strong>Reiskosten</strong><span>Heen en terug vanaf Almere</span></div><b><span data-t="km">€0,25</span> <small>per km</small></b></li>
-          <li class="rate__ex"><div><strong>Voorbeeld: feest van 4 uur</strong><span>4 × <span data-t="uur">€45</span> + <span data-t="prep">€45</span> voorbereiding + <span data-t="menu">€75</span>, plus reiskosten</span></div><b><span data-t="vb">€300</span></b></li>
-        </ul>
-      </div>
+    <div class="container prijs-kort reveal">
+      <h2 id="prijs-titel">Wat kost een cocktailbartender in ’t Gooi of Almere?</h2>
+      <p>Vanaf <span data-t="uur">€45</span> per uur achter de bar. Het tarief is overal hetzelfde; reiskosten reken ik per kilometer, heen en terug vanaf Almere. Alle bedragen, een rekenvoorbeeld en de calculator vind je op één plek.</p>
+      <p class="rate__btw" data-btw hidden></p>
+      <a href="/tarieven/" class="btn btn--ghost">Bekijk de tarieven</a>
     </div>
     <div class="container lp-terms">
       <h3>Zo werkt boeken.</h3>
@@ -263,13 +251,13 @@
           <p>Geef je datum en plaats door. Binnen één werkdag hoor je van mij of ik kan en hoe we je cocktailkaart kunnen invullen.</p>
         </div>
         <div class="cta-band__knoppen">
-          <a class="btn" href="/?via=gooi#boeken">Vraag vrijblijvend een offerte aan</a>
+          <a class="btn" href="/offerte/">Vraag vrijblijvend een offerte aan</a>
           <a class="btn btn--ghost" href="/tarieven/#calculator">Bereken je prijs</a>
         </div>
       </div>
     </div>
   </section>
-<a href="/?via=gooi#boeken" class="fab">Offerte aanvragen</a>
+<a href="/offerte/" class="fab">Offerte aanvragen</a>
 </main>
 
 <footer class="footer">
@@ -283,11 +271,11 @@
       <a href="/cocktail-bartender-privefeest/">Privéfeesten</a>
       <a href="/cocktail-bartender-bedrijfsfeest/">Bedrijfsfeesten</a>
       <a href="/cocktail-bartender-gooi/">'t Gooi</a>
-      <a href="/#cocktails">Cocktails</a>
+      <a href="/cocktails/">Cocktails</a>
       <a href="/tarieven/">Tarieven</a>
-      <a href="/#reviews">Reviews</a>
+      <a href="/ervaringen/">Reviews</a>
       <a href="/faq/">FAQ</a>
-      <a href="/#boeken">Contact</a>
+      <a href="/offerte/">Contact</a>
       <a href="/privacy/">Privacy</a>
       <a href="/cookies/">Cookies</a>
     </nav>
@@ -302,6 +290,6 @@
 
 <script src="/assets/js/config.js?v=20261213c" defer></script>
 <script src="/assets/js/tarieven.js" defer></script>
-<script src="/assets/js/main.js?v=20261221e" defer></script>
+<script src="/assets/js/main.js?v=20261222b" defer></script>
 </body>
 </html>

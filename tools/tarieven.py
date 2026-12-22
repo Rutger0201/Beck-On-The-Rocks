@@ -20,7 +20,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGINAS = ['index.html', 'en/index.html', 'tarieven/index.html', 'faq/index.html',
            'cocktail-bartender-privefeest/index.html', 'cocktail-bartender-bedrijfsfeest/index.html',
-           'cocktail-bartender-gooi/index.html']
+           'cocktail-bartender-gooi/index.html',
+           'offerte/index.html', 'cocktails/index.html', 'over-mij/index.html', 'ervaringen/index.html',
+           'en/prices/index.html', 'en/faq/index.html', 'en/quote/index.html', 'en/cocktails/index.html',
+           'en/about/index.html', 'en/reviews/index.html']
 
 
 def waarden(t):

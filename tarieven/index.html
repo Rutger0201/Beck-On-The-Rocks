@@ -11,6 +11,9 @@
   <meta name="theme-color" content="#f1ebe1">
   <script>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('thema')}catch(e){}t=t==='licht'?'licht':'donker';d.setAttribute('data-thema',t);if(t==='donker'){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1a1714'}})(document.documentElement)</script>
   <link rel="canonical" href="https://beckontherocks.nl/tarieven/">
+  <link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/tarieven/">
+  <link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/prices/">
+  <link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/tarieven/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Beck on the Rocks">
   <meta property="og:locale" content="nl_NL">
@@ -74,7 +77,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jost-latin-500-normal.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261221c">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261222b">
   <link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 </head>
@@ -90,14 +93,14 @@
       <span class="logo__text" aria-hidden="true">eck <em>on the</em> Rocks</span>
     </a>
     <nav class="nav__links" id="menu" aria-label="Hoofdmenu">
-      <a href="/#cocktails">Cocktails</a>
+      <a href="/cocktails/">Cocktails</a>
       <a href="/tarieven/">Tarieven</a>
-      <a href="/#over">Over mij</a>
+      <a href="/over-mij/">Over mij</a>
       <a href="/faq/">FAQ</a>
       <p class="nav__extra"><a href="mailto:info@beckontherocks.nl">info@beckontherocks.nl</a></p>
-      <a href="/?via=tarieven#boeken" class="btn btn--small">Offerte aanvragen</a>
+      <a href="/offerte/" class="btn btn--small">Offerte aanvragen</a>
       <div class="nav__onder">
-        <a href="/en/#prijzen" class="taal" hreflang="en" lang="en" aria-label="ENG, English version">ENG</a>
+        <a href="/en/prices/" class="taal" hreflang="en" lang="en" aria-label="ENG, English version">ENG</a>
         <button type="button" class="thema-knop" aria-label="Wissel naar licht thema"><svg class="icoon-zon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="icoon-maan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z"/></svg><span class="thema-knop__tekst">Licht</span></button>
 
       </div>
@@ -108,7 +111,7 @@
   </div>
 </header>
 
-<main id="inhoud" class="losse-pagina">
+<main id="inhoud" data-herkomst="tarieven" class="losse-pagina">
   <section class="section">
     <div class="container">
       <div class="section__head reveal">
@@ -192,7 +195,7 @@
           <strong id="c-totaal" data-t="calc">€ 300</strong>
           <small id="c-detail"></small>
           <small data-btw hidden></small>
-          <a href="/?via=calculator#boeken" class="btn btn--full" id="c-cta">Offerte voor dit feest</a>
+          <a href="/offerte/" class="btn btn--full" id="c-cta">Offerte voor dit feest</a>
         </div>
       </div>
       <section id="boodschappen" class="bood" aria-labelledby="bood-kop">
@@ -219,7 +222,7 @@
           <button type="button" class="btn btn--ghost" id="kopie">Kopieer lijst</button>
           <p id="kopie-melding" role="status"></p>
           <textarea id="kopie-tekst" aria-label="Kopieer deze lijst" rows="5" readonly hidden></textarea>
-          <a class="btn" href="/?via=calculator#boeken" id="lijst-cta">Stuur mij deze lijst + offerte</a>
+          <a class="btn" href="/offerte/" id="lijst-cta">Stuur mij deze lijst + offerte</a>
           <p>Je controleert je aanvraag eerst. Ik stuur je de voorbeeldlijst en offerte persoonlijk.</p>
         </div>
       </section>
@@ -268,7 +271,7 @@
       </div>
     </div>
   </section>
-<a href="/?via=tarieven#boeken" class="fab">Offerte aanvragen</a>
+<a href="/offerte/" class="fab">Offerte aanvragen</a>
 </main>
 
 <footer class="footer">
@@ -282,11 +285,11 @@
       <a href="/cocktail-bartender-privefeest/">Privéfeesten</a>
       <a href="/cocktail-bartender-bedrijfsfeest/">Bedrijfsfeesten</a>
       <a href="/cocktail-bartender-gooi/">'t Gooi</a>
-      <a href="/#cocktails">Cocktails</a>
+      <a href="/cocktails/">Cocktails</a>
       <a href="/tarieven/">Tarieven</a>
-      <a href="/#reviews">Reviews</a>
+      <a href="/ervaringen/">Reviews</a>
       <a href="/faq/">FAQ</a>
-      <a href="/#boeken">Contact</a>
+      <a href="/offerte/">Contact</a>
       <a href="/privacy/">Privacy</a>
       <a href="/cookies/">Cookies</a>
     </nav>
@@ -301,6 +304,6 @@
 
 <script src="/assets/js/config.js?v=20261213c" defer></script>
 <script src="/assets/js/tarieven.js" defer></script>
-<script src="/assets/js/main.js?v=20261221e" defer></script>
+<script src="/assets/js/main.js?v=20261222b" defer></script>
 </body>
 </html>
