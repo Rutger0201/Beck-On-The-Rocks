@@ -241,8 +241,15 @@
 
   /* ================= Menu ================= */
   const nav = $('.nav'), toggle = $('.nav__toggle'), menu = $('#menu'), fab = $('.fab');
+  // Het menu groeit als een cirkel open vanuit het midden van de menuknop en krimpt er ook naar terug (zie site.css)
+  function zetMenuOorsprong() {
+    const r = toggle.getBoundingClientRect();
+    menu.style.setProperty('--mx', `${r.left + r.width / 2}px`);
+    menu.style.setProperty('--my', `${r.top + r.height / 2}px`);
+  }
   function sluitMenu() {
     if (!toggle) return;
+    zetMenuOorsprong();
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', t('Menu openen', 'Open menu'));
     menu.classList.remove('is-open');
@@ -251,6 +258,7 @@
   if (toggle && menu) {
     toggle.addEventListener('click', () => {
       const open = toggle.getAttribute('aria-expanded') !== 'true';
+      zetMenuOorsprong();
       toggle.setAttribute('aria-expanded', open);
       toggle.setAttribute('aria-label', open ? t('Menu sluiten', 'Close menu') : t('Menu openen', 'Open menu'));
       menu.classList.toggle('is-open', open);
@@ -287,7 +295,10 @@
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.content = themaKleur[nieuw];
     zetThemaKnoppen();
+    // Knop veert even in (CSS zet dit uit bij 'minder beweging')
+    k.classList.remove('veert'); void k.offsetWidth; k.classList.add('veert');
   }));
+  $$('.thema-knop').forEach(k => k.addEventListener('animationend', e => { if (e.target === k) k.classList.remove('veert'); }));
   zetThemaKnoppen();
   // "Naar de inhoud": focus op de inhoud zonder de #pagina te wisselen
   $$('.skiplink').forEach(a => a.addEventListener('click', e => {
@@ -1029,6 +1040,18 @@
   // De veldnamen in de mail blijven Nederlands: zo leest de generator ze in.
   if (boekForm) {
     liveControle(boekForm);
+    // Verzendknop: tekst wisselt naar 'Versturen' met een lijntje eronder, daarna 'Aanvraag ontvangen' met een vinkje.
+    // Alleen de eerste tekst telt voor schermlezers; de status zelf meldt het formulier in de live-regio.
+    const fKnop = $('#form-knop');
+    if (fKnop) {
+      const tekst = (s, verborgen) => { const el = document.createElement('span'); el.textContent = s; if (verborgen) el.setAttribute('aria-hidden', 'true'); return el; };
+      const wrap = document.createElement('span'); wrap.className = 'verstuur__tekst';
+      wrap.append(tekst(fKnop.textContent.trim()), tekst(t('Versturen', 'Sending'), true), tekst(t('Aanvraag ontvangen', 'Request received'), true));
+      fKnop.replaceChildren(wrap);
+      wrap.lastChild.insertAdjacentHTML('beforeend', '<svg class="verstuur__vink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
+      fKnop.insertAdjacentHTML('beforeend', '<span class="verstuur__balk" aria-hidden="true"></span>');
+      fKnop.classList.add('verstuur');
+    }
     const fDatum = boekForm.elements.datum;
     fDatum.min = vandaagIso();
     // Spoedmelding: de tekst komt na het tonen opnieuw in de live-regio, anders leest een schermlezer hem niet voor
@@ -1158,8 +1181,8 @@
       if (spam) { note.textContent = spam; note.classList.add('is-fout'); return; }
       if (!WEB3FORMS_SLEUTEL) { naarMail(); note.textContent = t('Dank je! Je mailprogramma opent nu met je aanvraag.', 'Thank you! Your email app will now open with your request.'); return; }
 
-      const knop = $('#form-knop'), knopTekst = knop.textContent;
-      knop.disabled = true; knop.textContent = t('Versturen…', 'Sending…');
+      const knop = $('#form-knop');
+      knop.disabled = true; knop.dataset.staat = 'bezig';
       await wachtMinimaal();
       try {
         await verstuur({ subject: onderwerp, from_name: 'Beck on the Rocks · website', replyto: d.email, ...velden, 'Offerte klaarzetten': offerteLink(velden) });
@@ -1170,16 +1193,17 @@
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: 'generate_lead' });
         } catch { /* Een meetfout mag geen tweede verzending uitlokken. */ }
-        toonBedankt(velden);
+        knop.dataset.staat = 'klaar';
         telVerzonden();
         if (gekozenLijst) meet('aanvraag-met-lijst');
         if (d.inkopen === 'service') meet('aanvraag-inkoop');
         if (d.via === 'gooi') meet('aanvraag-gooi');
-        // Bevestiging naar de klant; mislukt dat, dan merkt de klant niets (jouw mail is al binnen)
-        if (bevestigingAan) {
-          const gelukt = await stuurBevestiging(d);
-          if (gelukt) $('#form-klaar-mail').hidden = false;
-        }
+        // Bevestiging naar de klant meteen starten; mislukt dat, dan merkt de klant niets (jouw mail is al binnen)
+        const bevestiging = stuurBevestiging(d);
+        // Even het vinkje laten zien voordat het bedankblok verschijnt; alleen dit blok wacht daarop
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await new Promise(r => setTimeout(r, 1100));
+        toonBedankt(velden);
+        if (await bevestiging) $('#form-klaar-mail').hidden = false;
         boekForm.reset(); cocktailsZelf = false;
         if (formKop) formKop.innerHTML = formKopHtml;
         $('#form-spoed').hidden = true;
@@ -1190,7 +1214,7 @@
         note.classList.add('is-fout');
         $('#form-mail').addEventListener('click', ev => { ev.preventDefault(); naarMail(); });
       } finally {
-        knop.disabled = false; knop.textContent = knopTekst;
+        knop.disabled = false; delete knop.dataset.staat;
       }
     });
 
