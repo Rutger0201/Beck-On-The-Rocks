@@ -42,7 +42,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jost-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-300-italic.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261222b">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261222d">
   <link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 </head>
@@ -104,43 +104,6 @@
       <p class="rate__uitleg reveal"><strong>Hourly rate or total price?</strong> The <span data-t="uur">€45</span> per hour applies to the hours I'm behind the bar. On top of that there's always 1 hour of preparation and the cocktail menu, plus travel costs. The fruit press and glasses are optional. The calculator below shows each line.</p>
       <p class="rate__btw" data-btw hidden></p>
 
-      <div class="opties">
-        <article class="optie optie--gold reveal">
-          <span class="optie__label">Option</span>
-          <h3>With fruit press</h3>
-          <p>Freshly squeezed juices make all the difference in taste. I bring my own fruit press and squeeze everything on the spot. For this option the hourly rate is <strong><span data-t="uurFp">€54</span></strong> and the cocktail menu <strong>from <span data-t="menuFp">€99</span></strong>.</p>
-          <p class="optie__ex">Example 4 hours: 4 × <span data-t="uurFp">€54</span> + <span data-t="prepFp">€54</span> + <span data-t="menuFp">€99</span> = <strong><span data-t="vbFp">€369</span></strong></p>
-        </article>
-        <article class="optie reveal">
-          <span class="optie__label" aria-hidden="true">Travel costs</span>
-          <h3><span class="sr-only">Travel costs: </span><span data-t="km">€0.25</span> per km</h3>
-          <p>I'm based in Almere and work in Hilversum, Huizen, Bussum, Laren, Blaricum and Naarden. I also travel across the Netherlands. I count the return trip from Almere.</p>
-          <p>For a garden party, let me know where we can keep the ice cold. For office drinks, tell me who can take the delivery and when I can get in.</p>
-        </article>
-        <article class="optie reveal">
-          <span class="optie__label" aria-hidden="true">Glasses</span>
-          <h3><span class="sr-only">Glasses: </span>By arrangement</h3>
-          <p>Arrange the glasses yourself, or I'll arrange them for you at a surcharge: from <span data-t="glas">€0.50</span> per glass.</p>
-        </article>
-        <article class="optie reveal">
-          <span class="optie__label" aria-hidden="true">Bespoke cocktail</span>
-          <h3><span class="sr-only">Bespoke cocktail: </span>On request</h3>
-          <p>A signature cocktail for your party, developed and tested. Price on request.</p>
-        </article>
-      </div>
-
-      <section class="voorbeelden" aria-labelledby="voorbeeld-kop">
-        <h2 id="voorbeeld-kop">Three events, three time slots</h2>
-        <p>Each example includes one bartender, one hour of prep and three cocktails on the menu. I’ll check what works for your group.</p>
-        <ul class="checks">
-          <li>Birthday · 20 guests · 3 hours from <span data-t="vb3" data-voorbeeld="3">€255</span></li>
-          <li>Garden party · 30 guests · 4 hours from <span data-t="vb" data-voorbeeld="4">€300</span></li>
-          <li>Company drinks · 50 guests · 5 hours from <span data-t="vb5" data-voorbeeld="5">€345</span></li>
-        </ul>
-        <p>Travel, groceries, glassware and optional extras cost more. A short-notice fee applies if you book less than one month ahead.</p>
-        <p data-btw hidden></p>
-        <a class="tekstlink" href="/en/prices/#boodschappen" data-meet="prijs-lijst">Plan your shopping list</a>
-      </section>
       <div class="calc reveal" id="calculator">
         <div class="calc__intro">
           <h3>What does your party cost?</h3>
@@ -168,6 +131,7 @@
           <a href="/en/quote/" class="btn btn--full" id="c-cta">Quote for this party</a>
         </div>
       </div>
+
       <section id="boodschappen" class="bood" aria-labelledby="bood-kop">
         <h2 id="bood-kop">How much do I need to buy?</h2>
         <p>Try a sample list and choose how to shop. Once you accept my quote, I’ll send you a list with brands and quantities for your event.</p>
@@ -196,6 +160,47 @@
           <p>Review your request first. I’ll send the sample list and quote myself.</p>
         </div>
       </section>
+
+      <div class="opties">
+        <article class="optie optie--gold reveal">
+          <span class="optie__label">Option</span>
+          <h3>With fruit press</h3>
+          <p>Freshly squeezed juices make all the difference in taste. I bring my own fruit press and squeeze everything on the spot. For this option the hourly rate is <strong><span data-t="uurFp">€54</span></strong> and the cocktail menu <strong>from <span data-t="menuFp">€99</span></strong>.</p>
+          <p class="optie__ex">Example 4 hours: 4 × <span data-t="uurFp">€54</span> + <span data-t="prepFp">€54</span> + <span data-t="menuFp">€99</span> = <strong><span data-t="vbFp">€369</span></strong></p>
+        </article>
+        <article class="optie reveal">
+          <span class="optie__label" aria-hidden="true">Travel costs</span>
+          <h3><span class="sr-only">Travel costs: </span><span data-t="km">€0.25</span> per km</h3>
+          <p>I'm based in Almere and work in Hilversum, Huizen, Bussum, Laren, Blaricum and Naarden. I also travel across the Netherlands. I count the return trip from Almere.</p>
+          <p>For a garden party, let me know where we can keep the ice cold. For office drinks, tell me who can take the delivery and when I can get in.</p>
+        </article>
+        <article class="optie reveal">
+          <span class="optie__label" aria-hidden="true">Glasses</span>
+          <h3><span class="sr-only">Glasses: </span>By arrangement</h3>
+          <p>Arrange the glasses yourself, or I'll arrange them for you at a surcharge: from <span data-t="glas">€0.50</span> per glass.</p>
+        </article>
+        <article class="optie reveal">
+          <span class="optie__label" aria-hidden="true">Bespoke cocktail</span>
+          <h3><span class="sr-only">Bespoke cocktail: </span>On request</h3>
+          <p>A signature cocktail for your party, developed and tested. Price on request.</p>
+        </article>
+      </div>
+
+      <section class="voorbeelden" aria-labelledby="voorbeeld-kop">
+        <div>
+        <h2 id="voorbeeld-kop">Three events, three time slots</h2>
+        <p>Each example includes one bartender, one hour of prep and three cocktails on the menu. I’ll check what works for your group.</p>
+        <ul class="checks">
+          <li>Birthday · 20 guests · 3 hours from <span data-t="vb3" data-voorbeeld="3">€255</span></li>
+          <li>Garden party · 30 guests · 4 hours from <span data-t="vb" data-voorbeeld="4">€300</span></li>
+          <li>Company drinks · 50 guests · 5 hours from <span data-t="vb5" data-voorbeeld="5">€345</span></li>
+        </ul>
+        <p>Travel, groceries, glassware and optional extras cost more. A short-notice fee applies if you book less than one month ahead.</p>
+        <p data-btw hidden></p>
+        <a class="tekstlink" href="/en/prices/#boodschappen" data-meet="prijs-lijst">Plan your shopping list</a>
+        </div>
+        <div class="voorbeelden__foto lp-foto"><picture><source type="image/webp" srcset="/assets/img/w/shoot-jigger-480.webp 480w, /assets/img/w/shoot-jigger-800.webp 800w, /assets/img/w/shoot-jigger-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 380px"><img src="/assets/img/w/shoot-jigger-800.jpg" alt="Rutger measuring syrup with a jigger above a shaker" width="1200" height="1500" loading="lazy" decoding="async"></picture></div>
+      </section>
     </div>
   </section>
 
@@ -204,40 +209,40 @@
       <div class="section__head reveal">
         <h2>The terms at a glance.</h2>
       </div>
-      <div class="terms">
-        <article class="term reveal">
-          <h3>What you arrange</h3>
+      <div class="faq afspraken reveal">
+        <details class="praktisch">
+          <summary>What you arrange</summary>
           <ul>
             <li>Drinks, ice and fruit · <a class="tekstlink" href="/en/prices/#boodschappen">Shop yourself, order delivery or ask for my help</a></li>
             <li>A workspace: a sturdy table or bar, with a sink with running water nearby to rinse my equipment</li>
             <li>Glasses, or I'll arrange them for you (from <span data-t="glas">€0.50</span> per glass)</li>
           </ul>
-        </article>
-        <article class="term reveal">
-          <h3>What I bring</h3>
+        </details>
+        <details class="praktisch">
+          <summary>What I bring</summary>
           <ul>
             <li>My own bar tools: shakers, jiggers, strainers, bar spoons and more</li>
             <li>A bespoke cocktail menu: 1 to 5 cocktails, 3 by default</li>
             <li>On request, my fruit press for freshly squeezed juices</li>
             <li>Craftsmanship, hospitality and a good mood</li>
           </ul>
-        </article>
-        <article class="term reveal">
-          <h3>Booking & short notice</h3>
+        </details>
+        <details class="praktisch">
+          <summary>Booking & short notice</summary>
           <ul>
             <li>Book at least <strong>1 month</strong> before your party for the standard rate</li>
             <li>Within a month it's a short-notice booking: <strong>+<span data-t="spoed">25%</span></strong> on all costs</li>
             <li>I work anywhere in the Netherlands; travel costs <strong><span data-t="km">€0.25</span> per km</strong></li>
           </ul>
-        </article>
-        <article class="term reveal">
-          <h3>Payment & cancellation</h3>
+        </details>
+        <details class="praktisch">
+          <summary>Payment & cancellation</summary>
           <ul>
             <li><strong>No deposit for bartending</strong> required</li>
             <li>Free cancellation up to <span data-t="annuleerDagen">14</span> days before the party</li>
             <li>If you cancel within <span data-t="annuleerDagen">14</span> days, I charge <strong><span data-t="annuleer">20%</span></strong> of the agreed amount</li>
           </ul>
-        </article>
+        </details>
       </div>
     </div>
   </section>
@@ -273,6 +278,6 @@
 
 <script src="/assets/js/config.js?v=20261213c" defer></script>
 <script src="/assets/js/tarieven.js" defer></script>
-<script src="/assets/js/main.js?v=20261222b" defer></script>
+<script src="/assets/js/main.js?v=20261222d" defer></script>
 </body>
 </html>
