@@ -804,14 +804,13 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .verstuur__tekst > span { grid-area: 1 / 1; transition: opacity .35s var(--ease), transform .45s var(--ease); }
 .verstuur__tekst > span + span { opacity: 0; transform: translateY(8px); }
 .verstuur__balk { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; opacity: 0; }
-.verstuur__vink { display: none; flex: none; width: 18px; height: 18px; margin-right: -4px; }
+.verstuur__vink { display: inline-block; width: 18px; height: 18px; margin-left: 10px; vertical-align: -4px; }
 .verstuur__vink path { stroke-dasharray: 24; stroke-dashoffset: 24; }
 .verstuur:is([data-staat="bezig"], [data-staat="klaar"]) .verstuur__tekst > span:first-child { opacity: 0; transform: translateY(-8px); }
 .verstuur[data-staat="bezig"] .verstuur__tekst > span:nth-child(2) { opacity: 1; transform: none; }
 .verstuur[data-staat="bezig"] .verstuur__balk { opacity: 1; transform: scaleX(.88); transition: transform 2.4s cubic-bezier(.3, .7, .4, 1), opacity .2s; }
 .verstuur[data-staat="klaar"] .verstuur__tekst > span:nth-child(3) { opacity: 1; transform: none; transition-delay: .15s; }
 .verstuur[data-staat="klaar"] .verstuur__balk { opacity: 0; transform: scaleX(1); transition: transform .25s ease-out, opacity .5s .3s; }
-.verstuur[data-staat="klaar"] .verstuur__vink { display: block; }
 .verstuur[data-staat="klaar"] .verstuur__vink path { stroke-dashoffset: 0; transition: stroke-dashoffset .5s .25s var(--ease); }
 /* Mobiel menu: groeit als een cirkel open vanuit de menuknop (--mx/--my zet main.js) */
 @media (max-width: 820px) and (prefers-reduced-motion: no-preference) {

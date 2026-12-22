@@ -241,8 +241,15 @@
 
   /* ================= Menu ================= */
   const nav = $('.nav'), toggle = $('.nav__toggle'), menu = $('#menu'), fab = $('.fab');
+  // Het menu groeit als een cirkel open vanuit het midden van de menuknop en krimpt er ook naar terug (zie site.css)
+  function zetMenuOorsprong() {
+    const r = toggle.getBoundingClientRect();
+    menu.style.setProperty('--mx', `${r.left + r.width / 2}px`);
+    menu.style.setProperty('--my', `${r.top + r.height / 2}px`);
+  }
   function sluitMenu() {
     if (!toggle) return;
+    zetMenuOorsprong();
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', t('Menu openen', 'Open menu'));
     menu.classList.remove('is-open');
@@ -251,10 +258,7 @@
   if (toggle && menu) {
     toggle.addEventListener('click', () => {
       const open = toggle.getAttribute('aria-expanded') !== 'true';
-      // Het menu groeit als een cirkel open vanuit het midden van deze knop (zie site.css)
-      const r = toggle.getBoundingClientRect();
-      menu.style.setProperty('--mx', `${r.left + r.width / 2}px`);
-      menu.style.setProperty('--my', `${r.top + r.height / 2}px`);
+      zetMenuOorsprong();
       toggle.setAttribute('aria-expanded', open);
       toggle.setAttribute('aria-label', open ? t('Menu sluiten', 'Close menu') : t('Menu openen', 'Open menu'));
       menu.classList.toggle('is-open', open);
@@ -1044,7 +1048,8 @@
       const wrap = document.createElement('span'); wrap.className = 'verstuur__tekst';
       wrap.append(tekst(fKnop.textContent.trim()), tekst(t('Versturen', 'Sending'), true), tekst(t('Aanvraag ontvangen', 'Request received'), true));
       fKnop.replaceChildren(wrap);
-      fKnop.insertAdjacentHTML('beforeend', '<svg class="verstuur__vink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="verstuur__balk" aria-hidden="true"></span>');
+      wrap.lastChild.insertAdjacentHTML('beforeend', '<svg class="verstuur__vink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
+      fKnop.insertAdjacentHTML('beforeend', '<span class="verstuur__balk" aria-hidden="true"></span>');
       fKnop.classList.add('verstuur');
     }
     const fDatum = boekForm.elements.datum;
@@ -1189,18 +1194,16 @@
           window.dataLayer.push({ event: 'generate_lead' });
         } catch { /* Een meetfout mag geen tweede verzending uitlokken. */ }
         knop.dataset.staat = 'klaar';
-        // Even het vinkje laten zien voordat het bedankblok verschijnt
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await new Promise(r => setTimeout(r, 1100));
-        toonBedankt(velden);
         telVerzonden();
         if (gekozenLijst) meet('aanvraag-met-lijst');
         if (d.inkopen === 'service') meet('aanvraag-inkoop');
         if (d.via === 'gooi') meet('aanvraag-gooi');
-        // Bevestiging naar de klant; mislukt dat, dan merkt de klant niets (jouw mail is al binnen)
-        if (bevestigingAan) {
-          const gelukt = await stuurBevestiging(d);
-          if (gelukt) $('#form-klaar-mail').hidden = false;
-        }
+        // Bevestiging naar de klant meteen starten; mislukt dat, dan merkt de klant niets (jouw mail is al binnen)
+        const bevestiging = stuurBevestiging(d);
+        // Even het vinkje laten zien voordat het bedankblok verschijnt; alleen dit blok wacht daarop
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await new Promise(r => setTimeout(r, 1100));
+        toonBedankt(velden);
+        if (await bevestiging) $('#form-klaar-mail').hidden = false;
         boekForm.reset(); cocktailsZelf = false;
         if (formKop) formKop.innerHTML = formKopHtml;
         $('#form-spoed').hidden = true;
