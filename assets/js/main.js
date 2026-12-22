@@ -7,6 +7,20 @@
   // Taal: en/index.html heeft lang="en", de rest van de site is Nederlands
   const EN = document.documentElement.lang === 'en';
   const t = (nl, en) => EN ? en : nl;
+
+  // De homepage had vroeger 'pagina's' achter een # (/#cocktails, /#boeken). Die staan nu op een eigen adres.
+  const VERHUISD = EN
+    ? { cocktails: 'cocktails/', over: 'about/', reviews: 'reviews/', boeken: 'quote/', prijzen: 'prices/', calculator: 'prices/#calculator', boodschappen: 'prices/#boodschappen', faq: 'faq/' }
+    : { cocktails: 'cocktails/', over: 'over-mij/', reviews: 'ervaringen/', boeken: 'offerte/', prijzen: 'tarieven/', calculator: 'tarieven/#calculator', faq: 'faq/' };
+  if (/^\/(en\/)?(index\.html)?$/.test(location.pathname)) {
+    let oudId = '';
+    try { oudId = decodeURIComponent(location.hash.slice(1)); } catch { /* ongeldige tekens */ }
+    if (Object.hasOwn(VERHUISD, oudId)) {
+      const [pad, anker] = VERHUISD[oudId].split('#');
+      location.replace((EN ? '/en/' : '/') + pad + location.search + (anker ? '#' + anker : ''));
+      return;
+    }
+  }
   const LOCALE = t('nl-NL', 'en-GB');
 
   /* ================= Gegevens (hier pas je de inhoud aan) ================= */
@@ -140,6 +154,21 @@
   };
 
   const params = new URLSearchParams(location.search);
+  const OFFERTE = EN ? '/en/quote/' : '/offerte/';
+  // Opslag voor dit tabblad: waar kwam de bezoeker binnen, en wat gaat er mee naar het offerteformulier
+  const opslag = {
+    lees(k, terug) { try { const v = sessionStorage.getItem(k); return v === null ? terug : JSON.parse(v); } catch { return terug; } },
+    zet(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* opslag geblokkeerd */ } },
+    weg(k) { try { sessionStorage.removeItem(k); } catch { /* opslag geblokkeerd */ } }
+  };
+  // Herkomst: een landingspagina zet data-herkomst op <main>; oude links met ?via= tellen ook nog
+  {
+    const via = params.get('via'), hier = document.querySelector('main[data-herkomst]');
+    const code = /^[a-z0-9-]{1,40}$/i.test(via || '') ? via : hier && hier.dataset.herkomst;
+    if (code && code !== 'calculator') opslag.zet('beck-herkomst', code);
+  }
+  // Gegevens voor het formulier meegeven en naar de offertepagina gaan
+  const naarOfferte = gegevens => { opslag.zet('beck-overname', gegevens); location.href = OFFERTE; };
 
   /* ================= Statistieken (GoatCounter, zonder cookies) ================= */
   // Zet je GoatCounter-code in assets/js/config.js (goatcounter: 'beckontherocks'). Leeg = uit.
@@ -184,7 +213,7 @@
     });
     offerte.addEventListener('reset', () => { gestart = false; });
   }
-  $$('a[href="/?via=gooi#boeken"]').forEach(a => a.dataset.meet = 'gooi-offerte');
+  if ($('main[data-herkomst="gooi"]')) $$('a[href="/offerte/"]').forEach(a => a.dataset.meet = 'gooi-offerte');
   if (gcCode && location.hostname !== 'localhost') {
     // Bewaar uitsluitend nog niet verstuurde kliknamen tot de volgende pagina in dit tabblad.
     addEventListener('pagehide', () => {
@@ -291,50 +320,10 @@
   addEventListener('scroll', fabBoven, { passive: true });
   fabBoven();
 
-  /* ================= Homepage: één pagina tegelijk (via #hash) ================= */
-  const pages = $$('.page');
-  const basisTitel = document.title;
-  if (pages.length) {
-    let huidige = null;
-    // Tarieven en FAQ hebben in het Nederlands eigen pagina's; oude links (/#prijzen, /#faq) sturen door
-    const VERHUISD = { prijzen: 'tarieven/', calculator: 'tarieven/#calculator', faq: 'faq/' };
-    const route = () => {
-      // Een kapotte link (bijv. /#%E0%A) mag de rest van het script niet stoppen: dan gewoon home tonen
-      let id = 'home';
-      try { id = decodeURIComponent(location.hash.slice(1)) || 'home'; } catch { /* ongeldige tekens */ }
-      if (!EN && VERHUISD[id]) { location.replace(VERHUISD[id]); return; }
-      const doel = document.getElementById(id);
-      const page = (doel && doel.closest('.page')) || $('#home');
-      if (page !== huidige) {
-        pages.forEach(p => { p.hidden = p !== page; });
-        page.classList.remove('page--in'); void page.offsetWidth; page.classList.add('page--in');
-        const eerste = huidige === null;
-        huidige = page;
-        document.title = page.id === 'home' ? basisTitel : `${page.dataset.titel || page.id} · Beck on the Rocks`;
-        // Na een paginawissel staat de focus op de kop, zodat toetsenbord en schermlezer op de nieuwe pagina beginnen
-        const kop = !eerste && $('h1', page);
-        if (kop) { kop.tabIndex = -1; kop.focus({ preventScroll: true }); }
-        telBezoek(t('/', '/en/') + (page.id === 'home' ? '' : '#' + page.id), document.title);
-      }
-      // Taalknop: blijf op dezelfde pagina in de andere taal
-      $$('.taal').forEach(a => { a.href = a.dataset.basis + (page.id === 'home' ? '' : '#' + page.id); });
-      $$('#menu a').forEach(a => {
-        if (a.getAttribute('href') === '#' + page.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-      });
-      if (nav) nav.classList.toggle('is-solid', page.id !== 'home');
-      if (page.id === 'boeken') fabRedenen.add('boeken'); else fabRedenen.delete('boeken');
-      zetFab();
-      document.dispatchEvent(new CustomEvent('beck:pagina', { detail: page.id }));
-      if (doel && doel !== page) doel.scrollIntoView();
-      else scrollTo(0, 0);
-    };
-    addEventListener('hashchange', route);
-    route();
-  } else {
-    // Losse pagina (landingspagina, visitekaartje): menu-item van deze pagina markeren
-    $$('#menu a').forEach(a => { const u = new URL(a.href); if (!u.hash && u.pathname === location.pathname) a.setAttribute('aria-current', 'page'); });
-    telBezoek(location.pathname, document.title);
-  }
+  /* ================= Menu: huidige pagina markeren ================= */
+  $$('#menu a').forEach(a => { const u = new URL(a.href); if (!u.hash && u.pathname === location.pathname) a.setAttribute('aria-current', 'page'); });
+  telBezoek(location.pathname, document.title);
+  if ($('#boek-form')) { fabRedenen.add('boeken'); zetFab(); }
 
   /* ================= Scroll-animaties ================= */
   // Zonder JavaScript of met "minder beweging" is alles meteen zichtbaar (zie .js .reveal in site.css)
@@ -347,6 +336,43 @@
     $$('.reveal').forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 80}ms`; io.observe(el); });
   } else $$('.reveal').forEach(el => el.classList.add('is-visible'));
 
+  /* ================= Filmpjes (eerste scherm en filmband) ================= */
+  // Laden pas na de pagina, alleen in beeld, en niet bij "minder beweging" of databesparing: dan blijft de foto staan.
+  (() => {
+    const films = $$('video.film');
+    if (!films.length) return;
+    const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+    if (rustig || !('IntersectionObserver' in window)) return;
+    const pauzeTekst = document.documentElement.lang === 'en' ? ['Pause video', 'Play video'] : ['Pauzeer video', 'Speel video af'];
+    const start = () => {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) {
+            const groot = v.parentElement.clientWidth * (window.devicePixelRatio || 1) > 900;
+            v.src = groot ? v.dataset.groot : v.dataset.klein;
+            v.addEventListener('playing', () => v.classList.add('is-spelend'), { once: true });
+            const knop = v.closest('section').querySelector('[data-film-knop]');
+            if (knop) {
+              knop.hidden = false;
+              knop.setAttribute('aria-pressed', 'false');
+              knop.addEventListener('click', () => {
+                const pauze = !v.paused;
+                v.dataset.gepauzeerd = pauze ? '1' : '';
+                if (pauze) v.pause(); else v.play().catch(() => {});
+                knop.setAttribute('aria-pressed', String(pauze));
+                knop.setAttribute('aria-label', pauzeTekst[pauze ? 1 : 0]);
+              });
+            }
+          }
+          if (!v.dataset.gepauzeerd) v.play().catch(() => {});
+        } else if (v.src) v.pause();
+      }), { rootMargin: '200px 0px' });
+      films.forEach(v => io.observe(v));
+    };
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+  })();
+
   /* ================= Cocktailkaart (menukaart per categorie) ================= */
   const grid = $('#cocktail-grid');
   if (grid) {
@@ -358,11 +384,14 @@
       <section class="menu-groep menu-groep--${cat}" data-cat="${cat}" aria-labelledby="groep-${cat}">
         <h3 class="menu-groep__titel" id="groep-${cat}">${GROEP[cat]}</h3>
         <ul class="menu-lijst">${COCKTAILS.filter(c => c.cat === cat).map(c => `
-          <li class="menu-item" data-c="${c.c1}">
-            <h4>${c.titel || c.naam}</h4>
-            <p>${c.tekst}</p>
-            <p class="menu-item__ing">${c.ing.join(' · ')}</p>
-          </li>`).join('')}
+          <li class="menu-item menu-item--klap" data-c="${c.c1}"><details>
+            <summary><h4>${c.titel || c.naam}</h4><span class="menu-item__op" hidden>✓ ${t('Op je kaart', 'On your menu')}</span></summary>
+            <div class="menu-item__meer">
+              <p>${c.tekst}</p>
+              <p class="menu-item__ing">${c.ing.join(' · ')}</p>
+              <button type="button" class="kaart-knop" data-naam="${c.naam}" aria-pressed="false">${t('+ Zet op mijn kaart', '+ Add to my menu')}</button>
+            </div>
+          </details></li>`).join('')}
         </ul>
       </section>`).join('');
     // Kleur van de stip via CSSOM: de CSP staat geen style-attributen toe
@@ -383,7 +412,9 @@
     if (tekst && !melding) {
       melding = document.createElement('span');
       melding.className = 'veldfout'; melding.id = el.id + '-fout';
-      (el.type === 'checkbox' ? el.closest('label') : el).insertAdjacentElement(el.type === 'checkbox' ? 'beforeend' : 'afterend', melding);
+      const groep = el.dataset.foutBij && document.getElementById(el.dataset.foutBij);
+      if (groep) groep.append(melding);
+      else (el.type === 'checkbox' ? el.closest('label') : el).insertAdjacentElement(el.type === 'checkbox' ? 'beforeend' : 'afterend', melding);
       el.setAttribute('aria-describedby', [el.getAttribute('aria-describedby'), melding.id].filter(Boolean).join(' '));
     }
     if (melding) melding.textContent = tekst;
@@ -395,13 +426,14 @@
   function valideer(form) {
     let eerste = null;
     // Verplichte velden, plus optionele velden die wel zijn ingevuld (bijv. gasten 0 of 40 uur)
-    $$('input, select, textarea', form).filter(el => el.required || (el.type !== 'checkbox' && (el.value.trim() || el.validity.badInput))).forEach(el => {
+    $$('input, select, textarea', form).filter(el => el.required || (el.type !== 'checkbox' && el.type !== 'radio' && el.type !== 'hidden' && (el.value.trim() || el.validity.badInput))).forEach(el => {
       const ok = isGeldig(el);
       zetFout(el, ok ? '' : foutTekst(el));
       if (!ok && el.closest('details')) el.closest('details').open = true; // fout in 'Meer details': blok openklappen
       if (!ok && !eerste) eerste = el;
     });
-    if (eerste) eerste.focus();
+    // Verborgen veld achter keuzeknoppen: focus op de eerste knop van die groep
+    if (eerste) (eerste.closest('[hidden]') && eerste.dataset.foutBij ? $(`#${eerste.dataset.foutBij} input`) || eerste : eerste).focus();
     return !eerste;
   }
   function liveControle(form) {
@@ -461,13 +493,13 @@
 
   /* ================= Prijscalculator ================= */
   const boekForm = $('#boek-form');
-  // Na overname uit de calculator: bovenin het formulier melden wat er al staat (die velden zitten in 'Meer details')
+  // Na overname uit de calculator: bovenin het formulier melden wat er al staat (uren staat bovenaan, cocktails in 'Meer details')
   const formKop = boekForm && $('.form__note--links', boekForm), formKopHtml = formKop ? formKop.innerHTML : '';
   let cocktailsZelf = false; // het aantal cocktails is zelf gekozen (in het formulier of via de calculator)
   const meldOvername = metDatum => {
     if (formKop) formKop.textContent = metDatum
-      ? t('Je uren, cocktails en datum uit de calculator staan al ingevuld. Vul nog je naam, e-mail en het type feest aan.', 'Your hours, cocktails and date from the calculator are already filled in. Just add your name, email and the type of event.')
-      : t('Je uren en cocktails uit de calculator staan al ingevuld. Vul nog je naam, e-mail, de datum en het type feest aan.', 'Your hours and cocktails from the calculator are already filled in. Just add your name, email, the date and the type of event.');
+      ? t('Je uren, cocktails en datum uit de calculator staan al ingevuld. Vul nog je naam, e-mail, de begintijd en het type feest aan.', 'Your hours, cocktails and date from the calculator are already filled in. Just add your name, email, the start time and the type of event.')
+      : t('Je uren en cocktails uit de calculator staan al ingevuld. Vul nog je naam, e-mail, de datum, de begintijd en het type feest aan.', 'Your hours and cocktails from the calculator are already filled in. Just add your name, email, the date, the start time and the type of event.');
   };
   const producten = [
     ['Beefeater London Dry 70 cl', 2199, 'https://www.gall.nl/beefeater-london-dry-70cl-770299.html'],
@@ -515,7 +547,7 @@
     if (!lijst) return;
     const f = boekForm.elements;
     f.gasten.value = lijst.g;
-    f.uren.value = lijst.uren;
+    f.uren.value = lijst.uren; f.uren.dispatchEvent(new Event('input')); // oude foutmelding weghalen
     f.cocktails.value = lijst.soorten;
     cocktailsZelf = true;
     const meer = $('.form__meer', boekForm);
@@ -572,16 +604,13 @@
       if (boekForm) toonLijstBijFormulier(null);
       meet('prijs-offerte');
       if (!boekForm) {
-        // Formulier staat op de homepage: gegevens via de link meegeven
+        // Formulier staat op de offertepagina: gegevens via de opslag meegeven
         e.preventDefault();
-        const q = new URLSearchParams({ via: 'calculator', uren: cU.value, cocktails: cC.value });
-        if (cF.checked) q.set('fruitpers', 'ja');
-        if (cD.value) q.set('datum', cD.value);
-        location.href = `/?${q}#boeken`;
+        naarOfferte({ uren: cU.value, cocktails: cC.value, fruitpers: cF.checked, datum: cD.value || '' });
         return;
       }
       const f = boekForm.elements;
-      f.uren.value = cU.value;
+      f.uren.value = cU.value; f.uren.dispatchEvent(new Event('input')); // oude foutmelding weghalen
       f.cocktails.value = cC.value; cocktailsZelf = true;
       f.fruitpers.checked = cF.checked;
       if (cD.value) f.datum.value = cD.value;
@@ -649,11 +678,7 @@
         const l = lijst(); if (!l || !cD.reportValidity()) return;
         meet('lijst-offerte');
         if (!boekForm) {
-          const q = new URLSearchParams({via:'calculator',uren:cU.value,
-            cocktails:String(l.soorten),lijst:aantallen().join('-')});
-          if (cF.checked) q.set('fruitpers','ja');
-          if (cD.value) q.set('datum',cD.value);
-          location.href = '/?'+q+'#boeken';
+          naarOfferte({ uren: cU.value, cocktails: String(l.soorten), fruitpers: cF.checked, datum: cD.value || '', lijst: aantallen().join('-') });
           return;
         }
         const f = boekForm.elements;
@@ -721,7 +746,7 @@
         // data-eerst="Naam" op het blok: die review staat vooraan (dezelfde die al vast in de HTML staat)
         const eerst = teaser.dataset.eerst;
         if (eerst) lijst.sort((a, b) => (b.naam === eerst) - (a.naam === eerst));
-        const link = `<a href="${location.pathname.startsWith('/cocktail-') ? '/' : ''}#reviews" class="tekstlink">${t('Alle reviews', 'All reviews')}</a>`;
+        const link = `<a href="${t('/ervaringen/', '/en/reviews/')}" class="tekstlink">${t('Alle reviews', 'All reviews')}</a>`;
         teaser.innerHTML = `<div class="teaser__baan">${lijst.map((r, i) => {
           const bron = bronTekst(r);
           return `<div class="teaser__item${i ? '' : ' is-actief'}"${i ? ' inert' : ''}><p>“${esc(r.tekst)}”</p><footer>${esc(r.naam)}${bron ? ' · ' + esc(bron) : ''} · ${link}</footer></div>`;
@@ -889,6 +914,92 @@
     }
   }
 
+  /* ================= Mijn kaart: cocktails kiezen en meenemen naar de aanvraag ================= */
+  const kaart = opslag.lees('beck-kaart', []).filter(n => COCKTAILS.some(c => c.naam === n)).slice(0, 5);
+  const kaartBalk = $('#mijn-kaart');
+  let kaartZin = ''; // wat de kaart zelf in het bericht heeft gezet
+  let kaartAantal = 0; // aantal cocktails dat de kaart het laatst in het formulier zette
+  let voorKaart = null; // aantal cocktails (en of dat zelf gekozen was) vóór de eerste keuze op de kaart
+  const naamVan = naam => { const c = COCKTAILS.find(x => x.naam === naam); return c ? c.titel || c.naam : naam; };
+  // veranderd === true alleen als de kaart zelf wijzigt; bij een paginawissel alleen de weergave bijwerken
+  function toonKaart(veranderd) {
+    const n = kaart.length, namen = kaart.map(naamVan).join(', ');
+    // Knoppen bij de cocktails en bij de quiz-uitslag
+    $$('button[data-naam]').forEach(b => {
+      const op = kaart.includes(b.dataset.naam);
+      b.setAttribute('aria-pressed', op);
+      b.disabled = !op && n >= 5;
+      b.textContent = op ? t('✓ Op mijn kaart', '✓ On my menu') : b.disabled ? t('Kaart is vol (max. 5)', 'Menu is full (max. 5)') : t('+ Zet op mijn kaart', '+ Add to my menu');
+      const label = b.closest('details') && $('.menu-item__op', b.closest('details'));
+      if (label) label.hidden = !op;
+    });
+    if (kaartBalk) {
+      kaartBalk.hidden = !n;
+      $('#mk-namen').textContent = n ? `${namen} (${n}${n >= 5 ? t(', maximaal', ', maximum') : ''})` : '';
+    }
+    if (kaartBalk) { if (n) fabRedenen.add('kaart'); else fabRedenen.delete('kaart'); zetFab(); }
+    if (!boekForm) return;
+    const f = boekForm.elements, info = $('#kaart-samenvatting');
+    if (info) { info.hidden = !n; $('span', info).textContent = n ? t(`Op je kaart: ${namen}.`, `On your menu: ${namen}.`) : ''; }
+    // Aantal cocktails volgt de kaart. Kaart weer leeg: terug naar wat er vóór de kaart stond,
+    // tenzij de bezoeker het aantal intussen zelf heeft aangepast. Via 'input', zodat een voorbeeldlijst vervalt.
+    if (veranderd !== true) return;
+    if (n && !kaartAantal) voorKaart = { waarde: f.cocktails.value, zelf: cocktailsZelf };
+    let aantal = null;
+    if (n) { aantal = String(n); cocktailsZelf = true; }
+    else if (kaartAantal && voorKaart && f.cocktails.value === String(kaartAantal)) { aantal = voorKaart.waarde; cocktailsZelf = voorKaart.zelf; }
+    if (aantal && f.cocktails.value !== aantal) { f.cocktails.value = aantal; f.cocktails.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (!n) voorKaart = null;
+    kaartAantal = n;
+    // De keuze gaat als zin in het bericht mee, zo leest de offertegenerator hem gewoon in
+    const zin = n ? t(`Graag op de kaart: ${namen}.`, `On my menu please: ${namen}.`) : '';
+    const b = f.bericht;
+    if (kaartZin && b.value.startsWith(kaartZin)) b.value = (zin + b.value.slice(kaartZin.length)).replace(/^\n/, '');
+    else if (zin) b.value = b.value ? `${zin}\n${b.value}` : zin;
+    kaartZin = zin;
+  }
+  function wisselKaart(naam, aan = !kaart.includes(naam)) {
+    const i = kaart.indexOf(naam);
+    if (aan && i < 0 && kaart.length < 5) { kaart.push(naam); meet('kaart-erop'); }
+    if (!aan && i >= 0) kaart.splice(i, 1);
+    opslag.zet('beck-kaart', kaart);
+    toonKaart(true);
+  }
+  if (grid) grid.addEventListener('click', e => { const b = e.target.closest('.kaart-knop'); if (b) wisselKaart(b.dataset.naam); });
+  // Binnengekomen met een kaart (van de cocktailpagina): meteen tonen, en op de offertepagina in het formulier zetten
+  if (kaart.length) toonKaart(true);
+  if (kaartBalk) $('#mk-offerte').addEventListener('click', () => meet('kaart-offerte'));
+
+  /* ================= Prijsvenster: klik op "vanaf €300" in de hero ================= */
+  const venster = $('#prijsvenster');
+  if (venster && typeof venster.showModal === 'function') {
+    const pvUren = () => +(($('input[name="pv-uren"]:checked', venster) || {}).value || 4);
+    const pvReken = () => {
+      const u = pvUren();
+      const regels = [
+        [t(`${u} uur achter de bar × ${dienst(TARIEF.uur)}`, `${u} hours behind the bar × ${dienst(TARIEF.uur)}`), u * TARIEF.uur],
+        [t(`Voorbereiding (${TARIEF.voorbereiding} uur, altijd)`, `Preparation (${TARIEF.voorbereiding} hour, always)`), TARIEF.voorbereiding * TARIEF.uur],
+        [t('Cocktailkaart (3 cocktails) & materialen', 'Cocktail menu (3 cocktails) & equipment'), TARIEF.menu]
+      ];
+      $('#pv-regels').innerHTML = regels.map(([l, b]) => `<li><span>${l}</span><b>${dienst(b)}</b></li>`).join('');
+      $('#pv-totaal').textContent = dienst(regels.reduce((som, r) => som + r[1], 0));
+    };
+    venster.addEventListener('change', pvReken);
+    $$('[data-prijsvenster]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); pvReken(); venster.showModal(); }));
+    // Klik naast het venster of op een link erin: venster dicht
+    venster.addEventListener('click', e => { if (e.target === venster || e.target.closest('a')) venster.close(); });
+    $('#pv-offerte').addEventListener('click', e => {
+      meet('prijsvenster-offerte');
+      if (boekForm) {
+        boekForm.elements.uren.value = pvUren();
+        boekForm.elements.uren.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
+      e.preventDefault();
+      naarOfferte({ uren: String(pvUren()) });
+    });
+  }
+
   /* ================= Quiz ================= */
   const quiz = $('#quiz-form');
   if (quiz) {
@@ -899,7 +1010,6 @@
     const SFEER = EN
       ? { strand: 'With your toes in the sand:', lounge: 'Sunk deep into a jazz lounge:', feest: 'Between two dances:' }
       : { strand: 'Met je tenen in het zand,', lounge: 'Lekker weggezakt bij de jazz,', feest: 'Tussen twee dansjes door,' };
-    let quizZin = ''; // wat de quiz zelf in het bericht heeft gezet
     quiz.addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(quiz);
@@ -913,13 +1023,11 @@
       if (f.get('q2') === 'strand' && f.get('q3') === 'ja' && f.get('q1') === 'zoet') naam = 'Piña Colada';
       const c = COCKTAILS.find(x => x.naam === naam);
       res.innerHTML = `<p class="eyebrow">${t('Jouw match', 'Your match')}</p><h3>${c.titel || c.naam}</h3><p>${SFEER[f.get('q2')]} ${c.tekst.charAt(0).toLowerCase() + c.tekst.slice(1)}</p>`
-        + `<a class="btn btn--small" href="#boeken">${t('Zet hem op jouw kaart', 'Put it on your menu')}</a>`;
+        + `<button type="button" class="btn btn--small" data-naam="${c.naam}" aria-pressed="false"></button>`;
       res.hidden = false; res.focus();
-      // De uitslag gaat mee naar het aanvraagformulier, als daar nog geen bericht staat
-      $('a', res).addEventListener('click', () => {
-        const b = boekForm && boekForm.elements.bericht;
-        if (b && (!b.value || b.value === quizZin)) b.value = quizZin = t(`Graag de ${c.titel || c.naam} op de kaart.`, `I'd like the ${c.titel || c.naam} on the menu.`);
-      });
+      // De uitslag gaat op "mijn kaart" en zo mee naar het aanvraagformulier (tekst en status zet toonKaart)
+      $('button', res).addEventListener('click', () => wisselKaart(c.naam));
+      toonKaart();
     });
   }
 
@@ -949,26 +1057,82 @@
       spoed.hidden = !toon;
       if (toon) { spoed.innerHTML = ''; requestAnimationFrame(() => { spoed.innerHTML = spoedHtml; }); }
     });
-    // Vanaf een landingspagina: /?soort=Bedrijfsborrel#boeken vult het type feest alvast in,
-    // net als de vaste paginacodes (?via=privefeest, bedrijfsfeest, kerst en de Engelse varianten)
+    // Herkomst (landingspagina, FAQ, tarieven, visitekaartje) gaat in het verborgen veld 'via' mee in de aanvraag.
+    // Vanaf een landingspagina staat het type feest alvast goed; ?soort=Bedrijfsborrel werkt ook nog.
+    const herkomst = opslag.lees('beck-herkomst', '');
+    if (boekForm.elements.via) boekForm.elements.via.defaultValue = /^[a-z0-9-]{1,40}$/i.test(herkomst) ? herkomst : '';
     const VIA_SOORT = { privefeest: 'Privéfeest', private: 'Privéfeest', bedrijfsfeest: 'Bedrijfsfeest', corporate: 'Bedrijfsfeest', kerst: 'Bedrijfsborrel', christmas: 'Bedrijfsborrel' };
-    const soort = params.get('soort') || VIA_SOORT[params.get('via')] || '';
+    const soort = params.get('soort') || VIA_SOORT[herkomst] || '';
     if (soort && [...boekForm.elements.soort.options].some(o => o.value === soort)) boekForm.elements.soort.value = soort;
     boekForm.elements.cocktails.addEventListener('change', () => { cocktailsZelf = true; });
-    // Vanuit de calculator op /tarieven/: uren, cocktails, fruitpers en datum alvast invullen
-    if (params.get('via') === 'calculator') {
-      const f = boekForm.elements;
-      if (/^\d{1,2}$/.test(params.get('uren') || '')) f.uren.value = params.get('uren');
-      if (/^[1-5]$/.test(params.get('cocktails') || '')) { f.cocktails.value = params.get('cocktails'); cocktailsZelf = true; }
-      f.fruitpers.checked = params.get('fruitpers') === 'ja';
-      if (/^\d{4}-\d{2}-\d{2}$/.test(params.get('datum') || '')) { f.datum.value = params.get('datum'); f.datum.dispatchEvent(new Event('input')); }
-      const meer = $('.form__meer', boekForm); if (meer) meer.open = true;
-      if (f.uren.value) meldOvername(!!f.datum.value && f.datum.checkValidity());
-      const raw = params.get('lijst') || '';
+    // Vanuit de calculator, de voorbeeldlijst of het prijsvenster: uren (en cocktails, fruitpers, datum) alvast invullen.
+    // Oude links met ?via=calculator&uren=... werken ook nog.
+    const overname = opslag.lees('beck-overname', null);
+    opslag.weg('beck-overname');
+    const oud = params.get('via') === 'calculator'
+      ? { uren: params.get('uren'), cocktails: params.get('cocktails'), fruitpers: params.get('fruitpers') === 'ja', datum: params.get('datum'), lijst: params.get('lijst') } : null;
+    const mee = overname && typeof overname === 'object' ? overname : oud;
+    if (mee) {
+      const f = boekForm.elements, tekst = v => String(v ?? '');
+      if (/^\d{1,2}$/.test(tekst(mee.uren))) f.uren.value = tekst(mee.uren);
+      const metCalc = /^[1-5]$/.test(tekst(mee.cocktails));
+      if (metCalc) { f.cocktails.value = tekst(mee.cocktails); cocktailsZelf = true; f.fruitpers.checked = !!mee.fruitpers; }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(tekst(mee.datum))) { f.datum.value = tekst(mee.datum); f.datum.dispatchEvent(new Event('input')); }
+      if (metCalc) {
+        const meer = $('.form__meer', boekForm); if (meer) meer.open = true;
+        if (f.uren.value) meldOvername(!!f.datum.value && f.datum.checkValidity());
+      }
+      const raw = tekst(mee.lijst);
       if (/^\d{1,5}(-\d{1,5}){3}$/.test(raw)) {
         const l = rekenLijst(raw.split('-').map(Number), +f.uren.value);
         if (l) toonLijstBijFormulier(l);
       }
+    }
+
+    // Keuzeknoppen: zetten het echte veld (select soort, input uren). "Anders" en "6+" tonen het veld zelf.
+    const soortKeuze = $('#soort-keuze'), urenKeuze = $('#uren-keuze');
+    if (soortKeuze && urenKeuze) {
+      const f = boekForm.elements;
+      const knoppen = fs => $$('input[type="radio"]', fs);
+      const veldVan = fs => $('[data-keuze-veld]', fs);
+      let soortAnders = false, urenAnders = false;
+      const zetGroep = (fs, waarde, anders) => {
+        const r = knoppen(fs).find(x => x.value === waarde);
+        const open = anders || (!!waarde && !r);
+        knoppen(fs).forEach(x => { x.checked = r ? x === r : open && x.value === '*'; });
+        veldVan(fs).hidden = !open;
+      };
+      const urenPrijs = $('#uren-prijs');
+      const syncSoort = () => zetGroep(soortKeuze, f.soort.value, soortAnders);
+      const syncUren = () => {
+        zetGroep(urenKeuze, f.uren.value, urenAnders);
+        const u = parseFloat(f.uren.value);
+        urenPrijs.hidden = !(u >= 1 && u <= 24);
+        if (!urenPrijs.hidden) urenPrijs.textContent = t(
+          `Indicatie: vanaf ${dienst((u + TARIEF.voorbereiding) * TARIEF.uur + TARIEF.menu)} voor ${u} uur, met voorbereiding en cocktailkaart. Reiskosten komen erbij.`,
+          `Estimate: from ${dienst((u + TARIEF.voorbereiding) * TARIEF.uur + TARIEF.menu)} for ${u} ${u === 1 ? 'hour' : 'hours'}, with preparation and cocktail menu. Travel is extra.`);
+      };
+      soortKeuze.addEventListener('change', e => {
+        if (e.target.name !== 'soort-snel') return;
+        soortAnders = e.target.value === '*';
+        if (!soortAnders) f.soort.value = e.target.value;
+        else if (knoppen(soortKeuze).some(x => x.value === f.soort.value)) f.soort.value = '';
+        syncSoort();
+        f.soort.dispatchEvent(new Event('change', { bubbles: true })); // oude foutmelding weghalen
+        if (soortAnders) f.soort.focus();
+      });
+      f.soort.addEventListener('change', e => { if (e.isTrusted) syncSoort(); });
+      urenKeuze.addEventListener('change', e => {
+        if (e.target.name !== 'uren-snel') return;
+        urenAnders = e.target.value === '*';
+        if (!urenAnders) f.uren.value = e.target.value;
+        else if (!(+f.uren.value >= 6)) f.uren.value = '6';
+        f.uren.dispatchEvent(new Event('input', { bubbles: true }));
+        if (urenAnders) f.uren.focus();
+      });
+      f.uren.addEventListener('input', syncUren);
+      boekForm.addEventListener('reset', () => setTimeout(() => { soortAnders = urenAnders = false; syncSoort(); syncUren(); kaart.length = 0; opslag.weg('beck-kaart'); kaartZin = ''; kaartAantal = 0; voorKaart = null; toonKaart(true); }));
+      syncSoort(); syncUren();
     }
 
     // Vaste HTML uit de pagina (met de maillink), geen invoer van de bezoeker
@@ -999,7 +1163,7 @@
         'Cocktails op de kaart': cocktailsGekozen ? d.cocktails : `${d.cocktails} (standaard)`, 'Fruitpers': d.fruitpers ? 'ja' : 'nee', 'Glazen via Rutger': d.glazen ? 'ja' : 'nee',
         'Spoedboeking': isSpoed(d.datum) ? 'ja (binnen 1 maand)' : 'nee', 'Bericht': d.bericht || '-',
         // Alleen een gewone paginacode (privefeest, bedrijfsfeest, calculator), geen vrije tekst uit de link in je mail
-        ...(/^[a-z0-9-]{1,40}$/i.test(params.get('via') || '') ? { 'Via pagina': params.get('via') } : {}),
+        ...(/^[a-z0-9-]{1,40}$/i.test(d.via || '') ? { 'Via pagina': d.via } : {}),
         ...(campagne ? { 'Via campagne': campagne } : {}),
         ...(EN ? { 'Taal': 'Engels (antwoord in het Engels)' } : {})
       };
@@ -1031,7 +1195,7 @@
         telVerzonden();
         if (gekozenLijst) meet('aanvraag-met-lijst');
         if (d.inkopen === 'service') meet('aanvraag-inkoop');
-        if (params.get('via') === 'gooi') meet('aanvraag-gooi');
+        if (d.via === 'gooi') meet('aanvraag-gooi');
         // Bevestiging naar de klant; mislukt dat, dan merkt de klant niets (jouw mail is al binnen)
         if (bevestigingAan) {
           const gelukt = await stuurBevestiging(d);

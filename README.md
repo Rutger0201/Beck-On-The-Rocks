@@ -6,17 +6,17 @@ Gewone HTML, CSS en JavaScript: geen build-stap nodig. Open `index.html` in je b
 of zet de map op een host als Netlify, Vercel of GitHub Pages.
 
 ## Opbouw
-- `index.html`: homepage met de onderdelen Over mij, Cocktails, Offerte aanvragen en Reviews (via de footer).
-  Elk onderdeel is een `<div class="page">` en opent via een #-link, bijvoorbeeld `/#cocktails`. Het menu linkt
-  daarnaast naar de losse pagina's hieronder (Privéfeesten, Bedrijfsfeesten, Tarieven, FAQ).
-- `cocktail-bartender-privefeest/` en `cocktail-bartender-bedrijfsfeest/`: losse landingspagina's voor
-  Google, met eigen titel, beschrijving, FAQ en structured data. De knoppen gaan naar het aanvraagformulier
-  met `?via=privefeest` of `?via=bedrijfsfeest`; dat zie je terug in de mail als *Via pagina*.
-- `cocktail-bartender-gooi/`: regiopagina voor 't Gooi (Hilversum, Bussum, Naarden, Laren, Blaricum, Huizen), met `?via=gooi`.
-  Bewust één regiopagina en geen pagina per plaats. De uitgelichte review op home en de landingspagina's staat vast in de HTML
-  (`#review-teaser`, `data-eerst="Naam"`): wijzigt of vervalt die review in `reviews/`, pas dan ook die tekst aan.
-- `tarieven/` en `faq/`: eigen pagina's voor de tarieven (met calculator) en veelgestelde vragen, zodat Google ze apart
-  kan tonen. Oude links (`/#prijzen`, `/#faq`) sturen automatisch door. In de Engelse versie staan ze nog als onderdeel van `en/`.
+- `index.html` (en `en/index.html`): korte homepage. Alle andere onderdelen zijn losse pagina's met een eigen adres:
+  `cocktails/`, `over-mij/`, `ervaringen/` (reviews), `offerte/` (het enige offerteformulier), `tarieven/` en `faq/`;
+  in het Engels `en/cocktails/`, `en/about/`, `en/reviews/`, `en/quote/`, `en/prices/` en `en/faq/`.
+  Oude #-links van de homepage (`/#cocktails`, `/#boeken`, `/en/#prijzen` ...) sturen automatisch door (bovenaan `assets/js/main.js`).
+- Herkomst: een pagina met `<main data-herkomst="...">` (landingspagina's, tarieven, FAQ) onthoudt in dit tabblad waar de bezoeker
+  binnenkwam. Het formulier zet dat in het verborgen veld `via`; in de mail zie je het als *Via pagina*. Oude links met `?via=` werken nog.
+  Calculator, prijsvenster en "Mijn kaart" geven hun gegevens via sessionStorage mee aan `/offerte/` (geen parameters in de link).
+- `cocktail-bartender-privefeest/`, `cocktail-bartender-bedrijfsfeest/` en `cocktail-bartender-gooi/`: landingspagina's voor Google,
+  alleen gelinkt in de footer. Bewust één regiopagina en geen pagina per plaats. De uitgelichte review op home en de landingspagina's
+  staat vast in de HTML (`#review-teaser`, `data-eerst="Naam"`): wijzigt of vervalt die review in `reviews/`, pas dan ook die tekst aan.
+- Prijzen staan volledig op `tarieven/` (en `en/prices/`); de FAQ verwijst daarheen.
 - `privacy/`: privacyverklaring, gelinkt in de footer en bij elk formulier. Gebruik je een nieuwe dienst
   (ander formulier, mailprogramma, statistieken), pas deze tekst dan aan.
 - `cookies/`: cookieverklaring (de site plaatst geen cookies; lijst van wat in de browser wordt bewaard), gelinkt in de footer.

@@ -13,6 +13,78 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/"/>
   </url>
   <url>
+    <loc>https://beckontherocks.nl/cocktails/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/cocktails/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/cocktails/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/cocktails/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/en/cocktails/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/cocktails/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/cocktails/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/cocktails/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/over-mij/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/over-mij/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/over-mij/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/over-mij/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/over-mij/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/ervaringen/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/ervaringen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/ervaringen/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/en/reviews/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/ervaringen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/ervaringen/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/offerte/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/offerte/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/quote/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/offerte/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/en/quote/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/offerte/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/quote/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/offerte/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/tarieven/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/tarieven/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/tarieven/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/en/prices/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/tarieven/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/tarieven/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/faq/"/>
+  </url>
+  <url>
+    <loc>https://beckontherocks.nl/en/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://beckontherocks.nl/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beckontherocks.nl/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beckontherocks.nl/faq/"/>
+  </url>
+  <url>
     <loc>https://beckontherocks.nl/cocktail-bartender-privefeest/</loc>
   </url>
   <url>
@@ -26,11 +98,5 @@
   </url>
   <url>
     <loc>https://beckontherocks.nl/cookies/</loc>
-  </url>
-  <url>
-    <loc>https://beckontherocks.nl/tarieven/</loc>
-  </url>
-  <url>
-    <loc>https://beckontherocks.nl/faq/</loc>
   </url>
 </urlset>
