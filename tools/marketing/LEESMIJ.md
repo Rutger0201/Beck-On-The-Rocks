@@ -11,7 +11,7 @@ Er wordt niets gepubliceerd zonder jouw akkoord: alleen posts die je goedkeurt, 
 | Vaste momenten per jaar (kerstborrels, Koningsdag, ...) | `tools/marketing/kalender.json` |
 | Vaste ideeën zonder datum (reviews vragen, Google-profiel, ...) | `tools/marketing/ideeen.json` |
 | Regels voor alcoholreclame en 18+ | `assets/data/marketing-regels.json` |
-| Wekelijks onderzoek van Claude | `assets/data/marketing-onderzoek.enc.json` |
+| Maandelijks onderzoek van Claude | `assets/data/marketing-onderzoek.enc.json` |
 | Wat je goedkeurt, aanpast of afwijst | `assets/data/marketing-status.enc.json` |
 | De gekozen kansen, resultaten en advies (dit leest de adminpagina) | `assets/data/marketing.enc.json` |
 | Antwoorden van de AI | `assets/data/marketing-ai.enc.json` |
@@ -72,9 +72,9 @@ op de adminpagina met Actions: Read and write.
 **Synchroniseren**: zie het tabblad Instellingen op de adminpagina (GitHub-token met Contents en Actions: Read and write,
 alleen voor deze repository).
 
-## Wekelijks onderzoek (Claude)
+## Maandelijks onderzoek (Claude)
 
-Een geplande taak in het Claude-project draait elke maandagochtend. Die zoekt op het web, schrijft het resultaat als
+Een geplande taak in het Claude-project draait elke maand op de 28e. Die zoekt op het web, schrijft het resultaat als
 JSON (formaat hieronder) en slaat het zo op:
 
 ```
@@ -85,6 +85,7 @@ git add assets/data/marketing-onderzoek.enc.json && git commit -m "Marketingonde
 git push -f origin marketing-onderzoek
 ```
 
+Onderzoek telt 35 dagen mee (`ONDERZOEK_GELDIG` in `__main__.py`), zodat het de maand tot de volgende run dekt.
 Het script weigert onderzoek met ontbrekende velden of met teksten die tegen de alcoholregels ingaan.
 Een push naar de branch `marketing-onderzoek` start *Marketing bijwerken*, die het onderzoek naar `main` haalt.
 

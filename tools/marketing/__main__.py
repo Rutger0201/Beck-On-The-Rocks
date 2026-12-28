@@ -4,7 +4,7 @@
 Bronnen (alle optioneel behalve de kalender):
   tools/marketing/kalender.json         vaste momenten per jaar (kerstborrels, Koningsdag, ...)
   tools/marketing/ideeen.json           vaste ideeën zonder datum, met een pauze na gebruik
-  assets/data/marketing-onderzoek.enc.json   wekelijks onderzoek van Claude (zie tools/marketing/LEESMIJ.md)
+  assets/data/marketing-onderzoek.enc.json   maandelijks onderzoek van Claude (zie tools/marketing/LEESMIJ.md)
   assets/data/marketing-status.enc.json      wat je op de adminpagina hebt goedgekeurd, afgewezen of gepubliceerd
 
 Uitvoer: assets/data/marketing.enc.json, versleuteld met de publieke sleutel uit assets/data/marketing-sleutel.json.
@@ -46,7 +46,7 @@ SITE = 'https://beckontherocks.nl'
 DAGEN = 30
 MAX_KANSEN = 20
 MIN_SCORE = 35
-ONDERZOEK_GELDIG = 21     # dagen dat een onderzoeksrun meetelt
+ONDERZOEK_GELDIG = 35     # dagen dat een onderzoeksrun meetelt
 TREND_GELDIG = 60         # dagen dat een bron van een trend meetelt
 BEWAAR_NA = 7             # afgehandelde kansen blijven zo lang zichtbaar in de kalender
 SOORTEN = ('snel', 'structureel', 'betaald')
@@ -398,7 +398,7 @@ def bijwerken():
 
 
 def versleutel_onderzoek(pad):
-    """Voor de wekelijkse Claude-run: controleert het onderzoek en slaat het versleuteld op."""
+    """Voor de maandelijkse Claude-run: controleert het onderzoek en slaat het versleuteld op."""
     onderzoek = json.loads(Path(pad).read_text())
     fouten = []
     if not dag(onderzoek.get('gemaakt')):

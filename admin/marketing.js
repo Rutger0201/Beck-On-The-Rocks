@@ -850,7 +850,7 @@
     }
     const trends = m.data.trends || [];
     if (!trends.length) {
-      doos.append(el('p', 'm-leeg', 'Nog geen onderzoek. Elke maandag zoekt Claude naar trends, zoekwoorden, concurrenten en kansen in de regio; de resultaten met bronnen verschijnen hier.'));
+      doos.append(el('p', 'm-leeg', 'Nog geen onderzoek. Elke maand zoekt Claude naar trends, zoekwoorden, concurrenten en kansen in de regio; de resultaten met bronnen verschijnen hier.'));
       return;
     }
     const groep = { trend: 'Trends', seo: 'Zoekwoorden en SEO', concurrent: 'Wat anderen doen', doelgroep: 'Doelgroepen en regio', kans: 'Kansen' };
