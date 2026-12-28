@@ -83,7 +83,7 @@
     const fout = t => { note.textContent = t; note.classList.add('is-fout'); };
     if ((d.opmerking.match(/https?:\/\/|www\./gi) || []).length > 2) return fout('Je bericht bevat te veel links. Haal ze weg, of mail me je bericht.');
     if (!d.naam.trim()) return fout('Vul je naam in.');
-    if (keuze === 'akkoord' && !d.akkoord) return fout('Vink aan dat je akkoord gaat met de offerte en de afspraken.');
+    if (keuze === 'akkoord' && !d.akkoord) return fout('Vink aan dat je akkoord gaat met de offerte, de afspraken en de algemene voorwaarden.');
     if (keuze === 'vraag' && !d.opmerking.trim()) return fout('Schrijf je vraag of wijziging in het tekstvak.');
 
     const opm = d.opmerking.trim();

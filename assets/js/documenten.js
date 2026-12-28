@@ -421,7 +421,7 @@
         <p class="slot">Ik kijk ernaar uit om op jullie feest achter de bar te staan. Vragen? Mail me gerust.</p>
         <div class="akkoord">
           <h3>Voor akkoord</h3>
-          <p class="akkoord__zin">Met mijn handtekening ga ik akkoord met deze offerte en de afspraken hierboven.</p>
+          <p class="akkoord__zin">Met mijn handtekening ga ik akkoord met deze offerte, de afspraken hierboven en de algemene voorwaarden op <a href="https://beckontherocks.nl/voorwaarden/">beckontherocks.nl/voorwaarden</a>.</p>
           <div class="akkoord__lijnen"><span>Naam</span><span>Datum</span><span>Handtekening</span></div>
         </div>`;
     } else {

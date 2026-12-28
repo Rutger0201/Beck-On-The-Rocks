@@ -19,6 +19,8 @@ of zet de map op een host als Netlify, Vercel of GitHub Pages.
 - Prijzen staan volledig op `tarieven/` (en `en/prices/`); de FAQ verwijst daarheen.
 - `privacy/`: privacyverklaring, gelinkt in de footer en bij elk formulier. Gebruik je een nieuwe dienst
   (ander formulier, mailprogramma, statistieken), pas deze tekst dan aan.
+- `voorwaarden/`: algemene voorwaarden, gelinkt in de footer, bij online akkoord en op de offerte. Bedragen en termijnen gelijk houden met
+  `tarieven.json`, `assets/js/documenten.js` en `assets/js/akkoord.js`.
 - `cookies/`: cookieverklaring (de site plaatst geen cookies; lijst van wat in de browser wordt bewaard), gelinkt in de footer.
   Ga je iets nieuws in localStorage/sessionStorage zetten of een dienst van derden inladen, pas deze tekst dan aan.
 - `kaart/`: digitaal visitekaartje (niet in Google) voor je NFC-tag en QR-code, met
