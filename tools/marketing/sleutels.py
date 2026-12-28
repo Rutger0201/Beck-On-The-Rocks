@@ -1,7 +1,7 @@
 """Versleuteling voor het marketingcentrum.
 
 Een sleutelpaar (ECDH P-256) in assets/data/marketing-sleutel.json:
-  publiek  iedereen mag ermee versleutelen (de Action, de wekelijkse Claude-run, je browser)
+  publiek  iedereen mag ermee versleutelen (de Action, de maandelijkse Claude-run, je browser)
   geheim   alleen te openen met ADMIN_WACHTWOORD (PBKDF2 + AES-GCM, net als de eventlijst)
 
 Een versleuteld bestand: {versie, epk, iv, data}. Per bestand een nieuwe tijdelijke sleutel (epk);
